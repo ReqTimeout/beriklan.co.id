@@ -3,11 +3,12 @@
   "type": "module",
   "version": "0.0.1",
   "scripts": {
-    "dev": "astro dev",
-    "build": "python3 scripts/gen_keyword_stats.py && node scripts/embed_redirects.mjs && astro build && node scripts/sitemap_per_type.js",
-    "preview": "astro preview",
-    "astro": "astro",
-    "sitemap": "node scripts/sitemap_per_type.js"
+    "dev": "npm --prefix web run dev",
+    "build": "npm --prefix web run build",
+    "preview": "npm --prefix web run preview",
+    "test:build-meta": "npm --prefix web run test:build-meta",
+    "astro": "npm --prefix web run astro",
+    "sitemap": "npm --prefix web run sitemap"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.3",

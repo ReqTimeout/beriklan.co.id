@@ -130,6 +130,17 @@ Detailed execution plan: `SEO-AUTOMATION-REMEDIATION-PLAN.md`.
 - Live static pages still contradict the approved Core Offer.
 - Production is not reproducible from Git because `web/` is ignored while root and `web/` contain different Worker/config/source trees.
 
+### Socio.my control-plane review
+
+Detailed adaptation: `SEO-AUTOMATION-REMEDIATION-PLAN.md` → **Socio.my SEO control-plane adaptation**.
+
+**Verdict:** adapt the monitoring-and-control architecture, not the SMM content model, host-specific code, or current results. The review was read-only; no socio.my or beriklan.co.id production system was changed.
+
+- Reuse: snapshot-only unified reporting with provenance/freshness, live-sitemap URL Inspection rotation, root-cause indexing-lag buckets, per-slug publish gates and quarantine, uniqueness checks, internal-link meshes, JSON-LD/sitemap/LLM/CWV validators, and runner locks/heartbeat/alerts.
+- Improve before reuse: D1/live-sitemap authority, separate `unknown` from failures, truthful partial-failure status, fail-closed critical validators, transactional publication with post-deploy verification, full canonical-path checks, parameterized hosts, and unique cron/run identities.
+- Implementation slices S0–S5 remain planned: evidence plane; publication integrity; technical validation; indexing diagnosis; content mesh/demand routing; controlled ramp.
+- Automatic publishing-volume increases stay disabled until the remediation and approval gates pass.
+
 ### Remediation phases
 - [ ] Phase 0: Containment, fresh census, and rollback evidence.
 - [ ] Phase 1: Prevent unpublished drafts from being served as indexable or submitted.
@@ -140,6 +151,7 @@ Detailed execution plan: `SEO-AUTOMATION-REMEDIATION-PLAN.md`.
 - [ ] Phase 6: Add unique cron identities, truthful partial-failure status, and D1 overload alerts.
 - [ ] Phase 7: Add content-quality, metadata, offer, and originality gates before publication.
 - [ ] Phase 8: Complete WhatsApp attribution and connect organic traffic to qualified leads.
+- [ ] Cross-cutting S0–S5: Implement the improved socio.my-style control plane only after its phase dependencies and approval gates pass.
 
 ### Mandatory approval gates
 - Explicit approval before any production mutation.
@@ -147,11 +159,12 @@ Detailed execution plan: `SEO-AUTOMATION-REMEDIATION-PLAN.md`.
 - Explicit approval before deployment or cron changes.
 - Explicit approval before deindexing/consolidating existing URLs.
 - Explicit approval before resuming programmatic publishing at scale.
+- Explicit approval before enabling S0–S5 control-plane jobs, automatic halt recovery, or any production write from the unified report.
 
 ### Definition of done
-Zero draft indexing incidents; reproducible production; one consistent Core Offer; valid News/city/FAQ/canonical/contact data; correct classification and queue coverage; reliable cron monitoring; quality-gated new content; and attributable qualified organic WhatsApp leads.
+Zero draft indexing incidents; reproducible production; one consistent Core Offer; valid News/city/FAQ/canonical/contact data; correct classification and queue coverage; reliable cron monitoring; quality-gated new content; attributable qualified organic WhatsApp leads; and a provenance-aware SEO control plane with truthful failure semantics and no automatic volume increase before approval.
 
 ---
 
 **Maintainer:** Beriklan Digital Agency + Codex AI
-**Versi:** 1.1 — SEO automation remediation plan recorded
+**Versi:** 1.2 — socio.my SEO control-plane adaptation recorded

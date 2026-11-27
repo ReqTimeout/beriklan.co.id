@@ -4,6 +4,10 @@
 
 **PLANNED — NOT EXECUTED**
 
+**Document version:** 1.2 — socio.my control-plane adaptation recorded.
+
+The read-only socio.my SEO review is complete. Its reusable patterns and required improvements are documented below; no adaptation has been implemented.
+
 This document records the confirmed findings from the read-only SEO automation audit and the required remediation sequence. It does not authorize production changes, D1 mutations, content replacement, deployment, or rollback.
 
 The active Cloudflare Worker version observed during the audit was `ce79c0c4-ecb0-4a9e-adb8-21c9cc509de5`, created October 26, 2026. Re-verify the active version immediately before any live change.
@@ -398,6 +402,165 @@ Guardrail KPIs:
 
 ---
 
+## Socio.my SEO control-plane adaptation
+
+### Review verdict
+
+**ADAPT THE CONTROL PLANE; DO NOT COPY SOCIO.MY'S CONTENT MODEL, HOST-SPECIFIC CODE, OR CURRENT RESULTS.**
+
+The useful asset in the sibling `socio.my` monorepo is not its SMM catalog or publishing volume. It is the control layer around SEO operations: evidence collection, source freshness, indexing diagnosis, publishing gates, validation, measurement, and alerting.
+
+The review was read-only. No socio.my runner, queue, state, repository, deployment, or production endpoint was changed. No beriklan.co.id production system was changed.
+
+Reference modules reviewed:
+
+- `socio.my/repo/seo/run-all-report.mjs` — snapshot-only unified report, provenance, freshness, and action list.
+- `socio.my/repo/seo/inspect-index.mjs` and `index-lag-report.mjs` — live-sitemap corpus rotation and root-cause indexing buckets.
+- `socio.my/repo/seo/ramp-gate.mjs` — measured indexing policy with minimum sample, discovery hold, and rollback.
+- `socio.my/repo/seo/gsc-analytics.mjs` and `content-gap-finder.mjs` — query-to-page attribution and content opportunities.
+- `socio.my/repo/seo/lib/publish-gate.mjs`, `publish.mjs`, and `qc-uniqueness.mjs` — per-slug validation, quarantine, and near-duplicate detection.
+- `socio.my/repo/seo/internal-linker.mjs` and `mesh-build.mjs` — internal-link and related-content meshes.
+- `socio.my/repo/seo/jsonld-validate.mjs`, `fix-sitemap.mjs`, `llms.mjs`, and `cwv-audit.mjs` — post-build technical validation and AI/Core Web Vitals surfaces.
+- `socio.my/repo/runner/daily.mjs`, `weekly.mjs`, `health-check.mjs`, and `runner/lib/run-status.mjs` — orchestration, locks, stage status, heartbeat, and alert deduplication.
+
+The inspected runner snapshot is evidence that monitoring is necessary, not a success benchmark: 2,945 live sitemap URLs after deduplication, 2,837 measured, 643 indexed, 1,409 not indexed, and 108 still unmeasured. The measured index rate was 22.66%. The 108 unmeasured URLs must remain separate from `not indexed`.
+
+### Adaptation principles
+
+1. Copy the decision architecture, not the source files verbatim.
+2. Treat D1 published state and the live sitemap as authoritative; local runner state is a cache.
+3. Never combine `unknown`, `not_discovered`, and `not_indexed` into one failure bucket.
+4. Fail closed for critical pipeline stages; quarantine an individual bad slug instead of blocking the entire cycle.
+5. Parameterize host, environment, paths, and business data. No `socio.my`, SMM, Malay, Malaysian pricing, or locale rules may survive in beriklan code or artifacts.
+6. Preserve the Cloudflare Worker/D1/R2 serving contract. VPS jobs monitor and orchestrate; they do not replace the Worker.
+7. Use VPS cron for external monitoring. Do not introduce GitHub Actions.
+8. Keep automatic volume increases disabled until the existing remediation and approval gates pass.
+
+### Reusable components and beriklan adaptations
+
+| Socio.my component | Reusable pattern | Required beriklan.co.id adaptation | Phase | Priority |
+|---|---|---|---|---|
+| Unified report | One snapshot-only report with source status, timestamps, site provenance, metrics, and evidence-based actions | Build from D1, live sitemap, cron logs, GSC snapshots, and publication transactions; no API calls or production writes during report generation | 6 | P0 |
+| URL Inspection rotation | Read the live sitemap, deduplicate, inspect never-measured URLs first, checkpoint progress, then rotate older checks | Use `sc-domain:beriklan.co.id`; reconcile the corpus to D1; persist failed URL IDs; return `degraded` on partial failure | 5, 6 | P0 |
+| Index-lag report | Classify non-indexed URLs by actionable cause instead of resubmitting everything | Add beriklan buckets for draft leakage, canonical mismatch, service misclassification, soft 404, thin content, and commercial-page priority | 4, 5, 6 | P0 |
+| Ramp gate | Hold on insufficient sample or discovery gap; reduce volume on quality deterioration; keep a manual halt | Make the gate advisory during remediation. Default to hold. Any increase above the current 15/day cap requires explicit approval | 0, 6 | P1 |
+| GSC analytics | Search Analytics query and query+page attribution, low-CTR detection, and query gaps | Use repeated `dimensions` parameters, retain window/provenance, map queries to service/city/pillar/article intent, and return failure on API errors | 7, 8 | P1 |
+| Publish gate and quarantine | Shared lint, per-slug checks, candidate pool larger than quota, and quarantine instead of deadlock | Add Core Offer, publication status, service/city classification, canonical, schema, and internal-link checks; use the same validator in generation and publication | 1, 5, 7 | P0 |
+| Uniqueness gate | Normalized shingles, cosine, overlap, exact-title collisions, and cluster awareness | Calibrate against beriklan's Indonesian agency corpus; keep normalized five-gram overlap as a guardrail; critical tool errors must block publication | 7 | P0 |
+| Internal-link mesh | Published-only reciprocal related links and money-page contextual links | Build from D1-published rows only; include service/city/pillar-to-article routes; detect orphans and broken links; review exact-match anchors | 7 | P1 |
+| JSON-LD validator | Parse built HTML, validate required fields and coverage, and fail the build on errors | Validate full canonical path, duplicate FAQPage nodes, visible-offer equivalence, LocalBusiness URL/path agreement, and News XML separately | 4 | P0 |
+| Sitemap repair | Honest `lastmod`, preserved image/hreflang children, and complete sitemap index | Derive `lastmod` from real D1 content changes; compute index freshness from child sitemaps; parameterize host; never stamp unchanged content with build time | 4 | P1 |
+| LLM artifacts | Exclude drafts, use live URLs, avoid empty-sitemap overwrites, and chunk large output | Generate from D1-published content plus the approved offer source; keep chunks at or below 900 KB; remove stale parts; no drafts or fabricated metrics | 1, 3 | P1 |
+| Core Web Vitals audit | Mobile post-deploy smoke test for LCP, CLS, FCP, TBT, and TTFB | Cover homepage, service, city, pillar, blog, and order templates; treat local results as lab data and supplement with field data where available | 2, 4 | P1 |
+| Runner reliability | Anti-double-run locks, staged execution, atomic status files, heartbeat, and deduplicated alerts | Give every cron a unique job/run ID; keep daily/weekly history; use D1/sitemap counts; alert on stale, partial, failed, and notification-failed states | 6 | P0 |
+| GEO/LLM checks | Rotating query samples with grounded evidence and visible error counts | Optional later layer using approved Core Offer facts; do not copy socio.my seed queries, scores, or provider assumptions | 8 | P2 |
+
+### Improvements required before reuse
+
+| socio.my weakness or risk | Required improvement for beriklan.co.id |
+|---|---|
+| Partial URL Inspection failures can still exit successfully when at least one URL succeeds | Persist every failed URL and error; return `degraded` or failed status; never report `ok:true` with failures |
+| The main GSC Search Analytics catch can return exit code 0 after an API failure | Return nonzero or an explicit degraded result; preserve the last good snapshot and label it stale |
+| Some status/health calculations include `unknown` in the discovery gap | Exclude unmeasured URLs from both discovery-gap and index-rate denominators; publish numerator, denominator, and sample size |
+| Health and reports can rely on stale `state.published` | Recompute published counts from D1 and reconcile them to the live sitemap; local state is only a cache |
+| Uniqueness tool errors are treated as non-blocking warnings | Treat missing corpus, parser failure, or timeout as a critical gate failure; quarantine the slug and alert |
+| Draft state and queue status change before build/deploy confirmation | Use a staged publication transaction: prepared, validated, deployed, live-verified, then committed; roll back or retain draft state on failure |
+| JSON-LD URL validation compares host but not full path | Compare normalized canonical path as well as host; detect duplicate page-level entities and schema/content contradictions |
+| Sitemap-index generation hardcodes the socio.my host and build date | Derive host from configuration and freshness from actual child-sitemap/content timestamps |
+| Internal linking uses simplistic keyword substitution | Route through service/city/intent metadata and semantic relevance; validate anchors and reciprocal links |
+| A shared pipeline-status file can obscure daily versus weekly runs | Store append-only run history keyed by unique job ID; heartbeat checks the expected job, not whichever job wrote last |
+| Automatic recovery can lift a transient halt | Keep manual halt owner-controlled; require a reason and explicit reset; automatic recovery must never override a manual halt |
+| Core Web Vitals values are local lab estimates | Label them as lab data; do not present them as CrUX field metrics; use field data when available |
+| LLM artifacts are generated from source files rather than beriklan's D1 publication state | Generate only from confirmed D1-published URLs and the approved offer data; refuse empty or cross-domain input |
+| Report freshness thresholds are generic | Define per-source freshness SLOs and prevent stale GSC, sitemap, or publication snapshots from driving automated decisions |
+
+### Target control architecture
+
+```text
+VPS monitor / cron
+  -> read D1 publication state + live sitemap + GSC snapshots + cron logs
+  -> reconcile corpus and denominators
+  -> unified snapshot report + prioritized action manifest
+  -> heartbeat and deduplicated alerts
+
+VPS generator / publisher
+  -> shared per-slug validation
+  -> offer, metadata, schema, canonical, uniqueness, and link gates
+  -> quarantine failures; prepare only accepted slugs
+  -> D1 publication transaction
+  -> live verification
+  -> enqueue confirmed URLs for IndexNow / sitemap discovery
+
+GSC URL Inspection rotation
+  -> indexed / not_indexed / not_discovered / blocked / unknown
+  -> root-cause lag manifest
+  -> remediation backlog
+  -> advisory ramp/hold/rollback policy
+```
+
+The Cloudflare Worker remains the serving authority. The VPS control plane must not bypass Worker publication endpoints, mutate D1 directly during reporting, or change cron schedules without approval.
+
+### Required report and state contract
+
+Every generated artifact must include:
+
+- `site`, `environment`, `schema_version`, `job_id`, `generated_at`, and `source`.
+- `status`: `ok`, `degraded`, or `failed`.
+- Source-level provenance, timestamp, freshness limit, and domain validation.
+- For every rate: numerator, denominator, sample size, unknown count, and observation window.
+- For every action: priority, owner, reason, evidence, source references, and bounded URL samples.
+- For every external call: attempted, succeeded, failed, skipped, and remaining counts.
+- No credentials, tokens, or sensitive response bodies.
+
+A report generator must be safe to run repeatedly and must not call external APIs, alter the publishing queue, change ramp configuration, or write production data.
+
+### Implementation slices
+
+| Slice | Scope | Dependency | Exit gate |
+|---|---|---|---|
+| S0 — Evidence plane | Unified report, D1/sitemap reconciliation, source freshness, truthful partial failures, unique cron identities | Phase 0 baselines | Report reproduces current state without mutation and exposes every stale/missing/degraded source |
+| S1 — Publication integrity | Shared validation gate, quarantine, transactional publication, post-deploy verification, indexing enqueue after confirmation | Phases 1, 2, and 5 | No failed build/deploy can leave a slug marked published or submitted |
+| S2 — Technical validation | JSON-LD, canonical, News XML, sitemap freshness, LLM artifact, and CWV validators | Canonical source tree and Core Offer | Clean build fails on confirmed schema/discovery defects; no cross-domain artifacts |
+| S3 — Indexing diagnosis | Live-sitemap inspection rotation, root-cause lag buckets, remediation manifests | S0 and valid GSC credentials | Every failed inspection is traceable; unknown is excluded from failure denominators |
+| S4 — Content mesh and demand routing | D1-published internal-link mesh, orphan detection, GSC query-to-page routing, commercial intent scoring | S1, S2, and Phase 7 quality gates | No draft links; commercial pages receive relevant article links; opportunities retain GSC provenance |
+| S5 — Controlled ramp | Advisory hold/rollback policy and owner-approved manual halt | S0–S4 and explicit approval | Auto-increase remains disabled; rollback is deterministic and audited |
+
+### Acceptance criteria for the adaptation
+
+- [ ] The unified report is snapshot-only, repeatable, and cannot mutate D1, R2, queue state, cron settings, or deployments.
+- [ ] Published URL counts reconcile between D1 and the live sitemap, with every delta explained.
+- [ ] `unknown` URLs are reported separately and excluded from index-rate and discovery-gap denominators.
+- [ ] Every partial inspection failure records the failed URL IDs and produces a degraded or failed status.
+- [ ] GSC Search Analytics failures cannot appear as successful empty reports.
+- [ ] No cron response can contain `ok:true` together with a nonempty error list.
+- [ ] Every job has a unique identity, lock, stage status, run history, and heartbeat expectation.
+- [ ] No article is marked published or queued for indexing until validation, deployment, and live verification succeed.
+- [ ] Critical validation-tool failures block the affected slug and create an actionable quarantine record.
+- [ ] JSON-LD validation checks full canonical paths, duplicate entities, required fields, and visible offer consistency.
+- [ ] Sitemap `lastmod` reflects real content changes; sitemap-index freshness reflects its children.
+- [ ] LLM artifacts contain only confirmed published URLs, use the approved Core Offer, and respect chunk-size limits.
+- [ ] Internal links reference only published URLs; orphan and broken-link reports exist for commercial and article templates.
+- [ ] Mobile lab smoke tests cover every major template and are not mislabeled as field Core Web Vitals.
+- [ ] No socio.my host, SMM copy, Malaysian pricing, Malay locale rules, or seed queries remain in beriklan implementation or generated artifacts.
+- [ ] Automatic publishing-volume increases remain disabled until all required approval gates are satisfied.
+
+### Explicit exclusions
+
+Do not copy:
+
+- socio.my product copy, prices, currency, route names, Malay/English rules, or SMM keyword seeds.
+- Hardcoded hosts, container paths, project names, or deployment commands.
+- `state.published` as the authoritative published corpus.
+- Legacy Google Indexing API submission for blog posts; URL Inspection reads status and does not force indexing.
+- Current socio.my index rates, queue sizes, or publishing cadence as beriklan targets.
+- Automatic halt recovery, automatic volume increases, or deployment behavior that bypasses owner approval.
+
+### Approval boundary
+
+This section documents an adaptation plan only. Implementing S0–S5, enabling new VPS jobs, changing cron schedules, mutating D1/R2, altering publication state, or deploying any validator requires the explicit approvals already listed in this document.
+
+---
+
 ## Execution order
 
 1. Containment and rollback evidence.
@@ -410,7 +573,7 @@ Guardrail KPIs:
 8. Content quality.
 9. Attribution and commercial measurement.
 
-Do not skip directly to content generation or indexing volume increases.
+Do not skip directly to content generation or indexing volume increases. The read-only S0 evidence plane should be established alongside Phases 0–6 before any automated publishing or ramp decision is enabled.
 
 ## Required approval gates
 
@@ -420,6 +583,7 @@ Do not skip directly to content generation or indexing volume increases.
 - Approval before deindexing or consolidating existing URLs.
 - Approval before changing cron schedules.
 - Approval before resuming programmatic publishing at scale.
+- Approval before enabling the S0–S5 control-plane jobs, automatic halt recovery, or any production write from the unified report.
 
 ## Definition of done
 

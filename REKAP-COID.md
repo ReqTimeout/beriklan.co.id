@@ -113,11 +113,18 @@
 
 ---
 
-## 6. SEO AUTOMATION REMEDIATION — PLANNED
+## 6. SEO AUTOMATION REMEDIATION — IN PROGRESS
 
 Detailed execution plan: `SEO-AUTOMATION-REMEDIATION-PLAN.md`.
 
-**Status:** PLANNED, not executed. This section does not authorize production changes, D1 mutations, content replacement, deployment, or rollback.
+**Status:** IN PROGRESS — PHASE 2 SCOPED CHECKPOINT COMMITTED. Indexed-URL safety hold remains active. No deletion, deindexing, push, or deployment was performed. Full production-source parity and fresh dependency installation remain pending.
+
+### Phase 2 scoped commit — 28 November 2026
+- Canonical commit `3c95a0c6d3726d8760a7f81a72cb78e67b5c3383`: build provenance, health metadata, metadata tests, and one canonical cron.
+- Root commit `712d2c84bb433e9ef6405bd239201a3ef527aa30`: `.gitmodules`, gitlink `web`, root delegation, and Wrangler mirror.
+- Fresh clone `dryrun/p2-clean-root-20261128-712d2c8/`: metadata tests 2/2; clean build ID `3c95a0c6d372-clean-d154b07806e9`; source SHA-256 `d154b07806e9937e692741c4df586c63de7cac4435d8b2172ac2f2e8b041c060`.
+- Clean build: 10,105 pages; static sitemap counts 19 static, 7,497 blog, 500 city, 10 pillar, and 4,952 tag. The live 17,820 blog-sitemap URLs are Worker/D1-generated and remain a separate parity gate.
+- No push or deployment. Publish canonical `3c95a0c` before any future root gitlink push.
 
 ### Audit baseline
 - `posts_meta`: 17,630; pending indexing: 12,762; publishing cap: 15/day.
@@ -128,7 +135,7 @@ Detailed execution plan: `SEO-AUTOMATION-REMEDIATION-PLAN.md`.
 - 944 Google-related rows were classified as TikTok.
 - Five of 50 inspected Google/Facebook city pages had mismatched LocalBusiness URLs.
 - Live static pages still contradict the approved Core Offer.
-- Production is not reproducible from Git because `web/` is ignored while root and `web/` contain different Worker/config/source trees.
+- Root now pins `web/` as a submodule, but full production-equivalent reproduction remains pending because earlier mixed Worker/content/config changes are outside the Phase 2-only commit.
 
 ### Socio.my control-plane review
 
@@ -144,7 +151,7 @@ Detailed adaptation: `SEO-AUTOMATION-REMEDIATION-PLAN.md` → **Socio.my SEO con
 ### Remediation phases
 - [ ] Phase 0: Containment, fresh census, and rollback evidence.
 - [ ] Phase 1: Prevent unpublished drafts from being served as indexable or submitted.
-- [ ] Phase 2: Select one canonical source tree and unify build/Wrangler configuration.
+- [ ] Phase 2: Select one canonical source tree and unify build/Wrangler configuration. **Scoped checkpoint committed and clean-build verified; full production-source parity, fresh install, push, and deployment gates remain pending.**
 - [ ] Phase 3: Align visible pages, schema, AEO, order flow, and generator prompts with the Core Offer.
 - [ ] Phase 4: Repair Google News, city schema, duplicate FAQ schema, and sitemap freshness.
 - [ ] Phase 5: Repair Google-to-TikTok classification, VPS acknowledgement ordering, and indexing queue coverage.
@@ -167,4 +174,4 @@ Zero draft indexing incidents; reproducible production; one consistent Core Offe
 ---
 
 **Maintainer:** Beriklan Digital Agency + Codex AI
-**Versi:** 1.2 — socio.my SEO control-plane adaptation recorded
+**Versi:** 1.14 — Phase 2 scoped commits `3c95a0c` and `712d2c8` created; canonical submodule pin, root delegation/mirror, build provenance, metadata tests, clean build, and Wrangler dry-runs verified; full production-source parity, fresh install, push, and deployment gates pending

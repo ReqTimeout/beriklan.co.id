@@ -2,9 +2,9 @@
 
 ## Status
 
-**PLANNED — NOT EXECUTED**
+**IN PROGRESS — PHASE 2 SCOPED CHECKPOINT COMMITTED; FULL PRODUCTION-SOURCE PARITY AND DEPLOYMENT GATES REMAIN**
 
-**Document version:** 1.2 — socio.my control-plane adaptation recorded.
+**Document version:** 1.14 — Phase 2 scoped commits `3c95a0c` and `712d2c8` are verified from a fresh local clone. Full production-source parity, fresh dependency installation, push, and deployment remain gated.
 
 The read-only socio.my SEO review is complete. Its reusable patterns and required improvements are documented below; no adaptation has been implemented.
 
@@ -120,27 +120,34 @@ SEO success must be measured by qualified organic demand and accurate commercial
 
 ### 2.1 Select one canonical source tree
 
-- [ ] Decide whether root `src/` or ignored `web/src/` is canonical.
-- [ ] Move the complete chosen source tree under version control.
-- [ ] Remove or quarantine the duplicate tree.
-- [ ] Ensure `offer.json`, Worker code, static pages, scripts, and configuration are committed together.
+- [x] Decide whether root `src/` or ignored `web/src/` is canonical: `web/` is canonical.
+- [ ] Move the complete production-equivalent source tree under version control: the Phase 2 checkpoint is committed as `3c95a0c`, but earlier mixed changes and `offer.json` remain outside this scope.
+- [x] Quarantine the duplicate root tree non-destructively: root commands delegate to pinned `web/` and root Wrangler mirrors canonical paths.
+- [ ] Ensure `offer.json`, the complete production Worker, static pages, scripts, and configuration are committed together.
 
 ### 2.2 Unify build and deployment configuration
 
-- [ ] Keep one Wrangler config for `beriklanweb`.
-- [ ] Keep one package build script.
-- [ ] Ensure the committed cron schedule matches the intended live schedule.
-- [ ] Prevent accidental reactivation of legacy cron expressions.
-- [ ] Expose a committed source hash or build ID in `/api/health`.
+- [x] Keep one active Wrangler behavior for `beriklanweb`: canonical `web/wrangler.jsonc` plus the root compatibility mirror.
+- [x] Keep one package build implementation: root delegates to pinned `web/`.
+- [x] Commit only the intended `0 * * * *` cron; retain legacy root expressions as disabled comments.
+- [x] Expose generated build ID, source SHA-256, Git commit, and dirty state in `/api/health`.
 
 ### 2.3 Add deployment gates
 
-- [ ] Clean-clone install and build succeeds.
-- [ ] `node --check` passes for the canonical Worker.
-- [ ] Wrangler dry-run succeeds.
-- [ ] Static route count does not regress.
+- [ ] Clean-clone install and build succeeds: the pinned checkpoint clean-builds with the existing dependency tree; fresh `npm ci` remains unverified.
+- [x] `node --check` passes for the committed Worker, generator, and metadata tests.
+- [x] Wrangler dry-run succeeds with expected bindings and no upload.
+- [x] Static route count does not regress within Phase 2 scope: no page/data/static-build input changed; clean output is 10,105 pages.
 - [ ] Homepage, service, city, blog, API, sitemap, and News smoke tests pass.
 - [ ] The active version and rollback anchor are recorded before deployment.
+
+### 2.4 Scoped commit and clean-clone verification — 28 November 2026
+
+- Canonical commit: `3c95a0c6d3726d8760a7f81a72cb78e67b5c3383`.
+- Root commit: `712d2c84bb433e9ef6405bd239201a3ef527aa30`; `.gitmodules` and gitlink `web` pin the canonical commit.
+- Fresh clone: `dryrun/p2-clean-root-20261128-712d2c8/`; metadata tests pass 2/2; clean build ID `3c95a0c6d372-clean-d154b07806e9`; source SHA-256 `d154b07806e9937e692741c4df586c63de7cac4435d8b2172ac2f2e8b041c060`.
+- Clean build: 10,105 pages; static sitemap counts 19 static, 7,497 blog, 500 city, 10 pillar, and 4,952 tag. The live 17,820 blog-sitemap URLs are Worker/D1-generated and remain a separate parity gate.
+- Clean-root Wrangler dry-run reads 20,535 assets and exits before upload. No push or deployment occurred. Publish canonical `3c95a0c` before any future root gitlink push.
 
 ### Acceptance criteria
 

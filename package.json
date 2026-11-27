@@ -7,7 +7,10 @@
     "build": "python3 scripts/gen_keyword_stats.py && node scripts/embed_redirects.mjs && astro build && node scripts/sitemap_per_type.js",
     "preview": "astro preview",
     "astro": "astro",
-    "sitemap": "node scripts/sitemap_per_type.js"
+    "sitemap": "node scripts/sitemap_per_type.js",
+    "prebuild": "node scripts/generate_build_meta.mjs",
+    "pretest:build-meta": "node scripts/generate_build_meta.mjs",
+    "test:build-meta": "node --test tests/build-meta.test.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.3",

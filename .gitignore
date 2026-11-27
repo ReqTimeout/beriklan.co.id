@@ -3,6 +3,7 @@ node_modules/
 dist/
 .astro/
 .cache/
+src/build-meta.js
 
 # Env
 .env

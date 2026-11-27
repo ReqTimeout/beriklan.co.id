@@ -7,6 +7,7 @@
 
 import { checkPolicyViolation } from "./policy_filter.js";
 import { matchRedirect } from "./redirects.generated.mjs";
+import { BUILD_META } from "./build-meta.js";
 
 export default {
   async fetch(request, env, ctx) {
@@ -804,7 +805,10 @@ async function handleHealth(env) {
     return new Response(JSON.stringify({
       status: "ok",
       worker: "beriklanweb",
-      build: "v-2026-08-01-enrich-faq-mesh",
+      build: BUILD_META.id,
+      source_sha256: BUILD_META.source_sha256,
+      git_commit: BUILD_META.git_commit,
+      source_dirty: BUILD_META.source_dirty,
       pending_count: pending,
       trending_articles: trending,
       counts,

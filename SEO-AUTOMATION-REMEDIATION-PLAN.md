@@ -2,9 +2,9 @@
 
 ## Status
 
-**IN PROGRESS — PHASE 2 SCOPED CHECKPOINT COMMITTED; PHASE 3 LOCAL CONTROL PLANE COMMITTED; IMPLEMENTATION AND PRODUCTION GATES REMAIN**
+**IN PROGRESS — PHASE 2 SCOPED CHECKPOINT COMMITTED; PHASE 3 LOCAL CONTROL PLANE COMMITTED; PHASE 4 P4-A THROUGH P4-F LOCAL REMEDIATION AND COMMITS COMPLETE; ASTRO CHECK BACKLOG AND ALL PRODUCTION GATES REMAIN**
 
-**Document version:** 1.18 — Phase 2 scoped commits `3c95a0c` and `712d2c8` remain verified. Phase 3 now has a repeatable Core Offer audit, a 570-surface remediation matrix, complete article-candidate slug manifests, a canonical offer schema, a read-only validator, 29 passing regression tests, validation/drift artifacts, and a fail-closed safe-gate manifest. Under explicit local-commit approval, nested `web/` commit `0d2da74` tracks the offer source/schema and root commit `4246dec` records the Phase 3 scripts, artifacts, trackers, and gitlink. The canonical offer passes; `services.json` drift remains explicit. No Phase 3 UI, Worker, content, production, `noindex`, deletion, push, or deployment change has been made. Full production-source parity, fresh dependency installation, live deployment, and the indexed-URL safety hold remain gated.
+**Document version:** 1.24 — Phase 4 P4-A through P4-F are implemented, validated on the exact staged tree, and committed locally in nested `web/` as `5555db25ccaba0a170538d03c580eeaf7e750438`; the root commit containing this record pins that gitlink and the Phase 4 root scripts. The exact tree passes focused tests, a 10,105-page static build, rendered LocalBusiness/schema validation for 541 canonicals, and sitemap validation for 10,097 unique URLs. `astro check` reports 595 pre-existing diagnostics versus 606 on clean HEAD, with zero added and 11 removed. Phase 2 scoped commits `3c95a0c` and `712d2c8` remain verified. Phase 3 control-plane commit `4246dec` remains intact; unrelated Phase 3/D2/D4 working-tree changes are excluded from the Phase 4 root commit. R2 fallback sanitation, city/article generator execution, visible UI/price changes, push, deployment, production mutation, deletion, and `noindex` changes remain gated.
 
 The read-only socio.my SEO review is complete. Its reusable patterns and required improvements are documented below. S0 is implemented and validated locally; no S0–S5 production job, automatic recovery, ramp, or write path has been enabled.
 
@@ -376,42 +376,274 @@ Evidence: `dryrun/seo-evidence/seo-evidence-20261127T153121Z-fffc7923/`.
 
 ## Phase 4 — Repair schema and discovery defects
 
+### 4.0 Read-only preflight and approval matrix — 28 November 2026
+
+**Status:** historical census and defect classification complete. At preflight, no Phase 4 implementation had been approved or performed. P4-A through P4-F were subsequently implemented and verified locally; see §4.5 and §4.6. Fresh build and rendered-output validation are recorded in §4.6; `astro check` exposes a separate unrelated type-error backlog. Evidence was produced by `dryrun/p4_preflight_scan.py` (SHA-256 `26b0788680723f7c3cd02db4c54aa9868334a84c21b0e35815fc3692496a1cb0`), which makes no network calls and writes no files. The current `web/dist/` is a fresh local build of the working tree and is validation evidence only, not a deployment.
+
+Timestamped tracker backups were created before this record:
+
+```text
+SEO-AUTOMATION-REMEDIATION-PLAN.md.bak-p4-preflight-20261128-195058
+REKAP-COID.md.bak-p4-preflight-20261128-195058
+```
+
+#### Corrected route and source census
+
+- Current source contains 434 Astro page files: 380 city pages, five View Live platform indexes, 10 pillars, 13 `/jasa-*/` service roots, and 26 other pages.
+- The 380 city pages are 250 service-city pages across 10 services × 25 cities, plus 130 View Live city pages across five platforms × 26 cities.
+- The old broad city regex returned 395 because it also included the five View Live platform indexes and 10 pillars. The existing `sitemap-city.xml` contains 385 URLs: 250 service cities + 130 View Live cities + five View Live platform indexes.
+- All 250 service-city pages use `LocalSchema`. The 130 View Live city pages use `Layout` schema props instead, so `LocalSchema` component coverage is not total city-schema coverage.
+- Current source has 261 `LocalSchema` pages, 88 `pageUrl` mismatches, and 75 final-breadcrumb URL mismatches.
+- Scope-aware Layout parsing found duplicate `faq` and `service` props on 135 View Live pages: all five platform indexes and all 130 city pages. The View Live root is not in that duplicate-prop set. The earlier broad regex result of 402 files was invalid and is discarded.
+
+#### City schema defects
+
+- 75 generated pages still point to `/jasa-iklan-google/medan/`: 25 `jasa-kelola-instagram`, 25 `jasa-kelola-tiktok`, and 25 `jasa-pembuatan-website` pages. These 75 also retain incorrect breadcrumb URLs.
+- The remaining 13 copied-page `pageUrl` defects are:
+  - Digital Marketing: Jakarta, Makassar, Sidoarjo → Bandung (3).
+  - Facebook: Jakarta, Makassar, Sidoarjo → Bandung (3).
+  - Google: Jakarta, Sidoarjo → Makassar (2).
+  - Instagram: Sidoarjo → Jakarta (1).
+  - TikTok: Makassar, Sidoarjo → Jakarta (2).
+  - YouTube: Sidoarjo → Jakarta (1).
+  - Landing Page: Sidoarjo → Jakarta (1).
+- `scripts/gen_missing_city_pages.py` replaces city/service data and canonicals but not `pageUrl` or breadcrumbs. It also targets root `src/`, not canonical `web/src/`; no canonical `web/scripts/gen_missing_city_pages.py` currently exists. Generator ownership/delegation therefore requires an explicit decision before future regeneration is enabled.
+- The generator still contains visible three-month minimum-contract assumptions. Those are commercial/UI corrections, not schema-only URL repairs.
+
+#### FAQ, pillar, and order schema defects
+
+- Ten source pages have duplicate FAQ emitters: nine service roots combine Layout `faq` with `PAASection`; the Landing Page root combines `LocalSchema faqs` with `PAASection`.
+- Removing one emitter alone is insufficient if both visible FAQ sections remain. The approved repair must produce one FAQPage representing all visible Q/A, or separately approve consolidation/removal of visible FAQ content.
+- The stale-build scanner reports 10 duplicate-FAQ pages and 10 visible/schema count mismatches under its `<details>`-only logic. That mismatch metric is provisional because `FaqAccordion.svelte`, static `.faq-item` blocks, and native `<details>` require different visible-content extraction.
+- Nine pillar pages still call `LocalSchema` with obsolete `pageType`, `description`, `url`, and `serviceSlug` props. The Landing Page pillar already uses the current `type`, `service`, `pageUrl`, and `breadcrumbs` contract.
+- `/order/` already has four visible static FAQ items but no Layout `faq`, `breadcrumb`, or `service` props and no `LocalSchema`. Its meta description also contains malformed phone copy `0811-919-328`.
+
+#### Price, telephone, contract, and host candidates
+
+- Exact stale range `Rp 12.000 - Rp 175.000` occurs 262 times in 132 files: twice on each of 130 View Live city pages, once in `LocalSchema.astro`, and once in `kontak.astro`.
+- View Live has separate visible pricing from Rp 12.000 to Rp 175.000. Omitting a generic schema `priceRange`, replacing it, or changing visible View Live pricing are different decisions; no replacement value is approved.
+- Current stale-term line matches are 262 price-range, 236 `minimum contract`, 121 malformed-phone, and 11 long-contract lines. These are candidate line counts, not unique defects: compliant negative statements, article content, and Worker normalization code are included.
+- `LocalSchema.astro` and `kontak.astro` already use `+62811919328`. The homepage still uses `+62-811-9193-328`.
+- Current homepage source uses `https://www.beriklan.co.id/` as canonical and contains four apex-`www` literals in its breadcrumb/LocalBusiness data.
+- The research report passes relative canonical `/riset/laporan-industri-iklan-digital-indonesia-2026/` from `research-data.js`; this confirms the stale-build relative canonical is still present in current source.
+- Exact lowercase `https://www.beriklan.co.id` occurs 6,161 times across 159 source files, including 4,186 in `posts.json` and 827 in `posts-meta.json`. This is a normalization candidate set, not a confirmed JSON-LD defect total; article text and legitimate external social URLs must not be mass-replaced.
+
+#### Existing stale-build schema baseline
+
+- 558 non-blog HTML pages were scanned: 407 pages with FAQ schema, 417 FAQPage nodes, 252 LocalBusiness nodes, 88 LocalBusiness path mismatches, and 251 stale LocalBusiness price ranges.
+- The baseline contains 1,215 non-apex JSON-LD URL string values. Two canonical URL issues were found: the homepage `www` canonical and the research report relative canonical. Both are confirmed in current source. The stale View Live root canonical-path mismatch was already corrected by approved D4 work and is not counted as a current defect.
+- All 10 pillars lack Service and BreadcrumbList in the stale baseline. `/order/` has zero FAQPage, BreadcrumbList, and Service nodes.
+
+#### Sitemap and News findings
+
+- Existing sitemap URL counts: page 16; post 7,497; blog pagination 312; blog tag 1,754; blog 7,497; city 385; harga 120; pillar 10; services 10; static 8. Both active indexes reference nine children; legacy `sitemap_index.xml` references four.
+- No scanned sitemap has an intra-file duplicate `<loc>`, foreign host, or XML parse failure. Cross-file duplication totals 7,512 URLs: 7,497 shared by `post-sitemap.xml` and `sitemap-blog.xml`, nine shared by `page-sitemap.xml` and `sitemap-services.xml`, and six shared by `page-sitemap.xml` and `sitemap-static.xml`.
+- `/jasa-pembuatan-landing-page/` exists only in legacy `page-sitemap.xml`; it is absent from the active index's child sitemaps. The active Python generator explicitly excludes it from `is_service()`, and no other generated bucket includes it.
+- The active generator stamps non-blog child sitemaps and index entries with build time. The existing blog index entry is `2026-10-16T03:18:08+00:00` while the child maximum is `2026-08-09T21:00:11.345Z`.
+- Legacy `page-sitemap.xml`, `post-sitemap.xml`, and `sitemap_index.xml` remain in stale `dist/`. Whether all survive a fresh build is unverified because no full build is approved.
+- Worker News source contains one `<news:publication_date>` and zero `<news:publicationDate>` tags. Nonempty XML declares the News namespace and emits publication/name/language/title elements. Two empty/error responses return a standard sitemap without the News namespace and HTTP 200.
+- All 7,497 local `posts.json` dates are valid for the current minute-level UTC formatting logic; the confirmed defect is the element name, not local date parsing.
+
+#### Approval-gated implementation batches
+
+| Batch | Exact proposed scope | Explicit exclusions |
+|---|---|---|
+| P4-A News | Correct the News publication-date element; add Worker regression assertions for namespace, required elements, valid dates, draft exclusion, and agreed empty/error behavior. | Deployment, cron, D1/R2/GSC mutation, publishing changes. |
+| P4-B City schema | Correct 88 `pageUrl` values and 75 breadcrumb URLs; add a post-build LocalBusiness path validator; decide canonical generator ownership and fix generator URL/breadcrumb substitution in source only. | Generator execution, visible copy/pricing changes, route deletion, redirects, deployment. |
+| P4-C FAQ/page schema | Consolidate 10 duplicate-FAQ sources into one FAQPage matching all visible Q/A; add `/order/` FAQ/Breadcrumb/Service schema from existing visible content; migrate nine pillars to the current `LocalSchema` API. | Visible FAQ removal/consolidation, UI redesign, phone-copy changes unless separately approved. |
+| P4-D View Live source | Repair duplicate `faq`/`service` props on 135 pages; normalize owned `www` schema/breadcrumb URLs; decide schema-only treatment of the generic price range. | Visible price, performance, safety, or claim changes; article-content replacement. |
+| P4-E Sitemaps/validators | Include Landing Page in the active index; derive index freshness from child sitemaps; add URL-count, duplicate, canonical-host, and legacy-endpoint policy checks to the build chain. | Full build, generator execution beyond source edits, deployment, URL removal. |
+| P4-F Canonical/contact/content | Correct homepage canonical/owned JSON-LD host and telephone; make the research canonical absolute; separately approve generator contract copy and remaining contact normalization. | Mass article rewrite, broad `www` replacement, UI copy changes outside the exact approved list. |
+
+At preflight, no batch was approved. P4-A through P4-F were subsequently implemented and verified locally; see §4.5 and §4.6. Full build and rendered validators are complete; `astro check` was executed and reports unrelated diagnostics in untouched files. City/article generator execution, staging, commit, push, deployment, rollback, Worker/D1/R2/GSC/article/cron mutation, deletion, redirect, and new/changed `noindex` behavior remain separately gated.
+
 ### 4.1 Google News sitemap
 
-- [ ] Replace `news:publication_date` with `news:publicationDate`.
-- [ ] Validate the XML namespace and every required News element.
-- [ ] Confirm all entries contain valid publication dates.
+- [x] Replace `news:publication_date` with `news:publicationDate`.
+- [x] Validate the XML namespace and every required News element.
+- [x] Confirm all entries contain valid publication dates.
 
 ### 4.2 City-page schema
 
-- [ ] Add a post-build validator comparing each page path with LocalBusiness `url`.
-- [ ] Correct the five confirmed Google/Facebook city mismatches.
-- [ ] Scan all 385 city URLs for the same defect.
-- [ ] Remove `Rp 12.000 - Rp 175.000`.
-- [ ] Correct stale telephone and contract assumptions.
-- [ ] Regenerate city pages from validated data instead of manual copy/paste.
+- [x] Add a post-build validator comparing each page path with LocalBusiness `url`.
+- [x] Correct the 88 confirmed city `pageUrl` mismatches and 75 final-breadcrumb URL mismatches.
+- [x] Scan all 380 city pages, keeping the five View Live platform indexes separately classified.
+- [x] Remove the stale generic `LocalSchema` price range without changing View Live route-level pricing. The separate View Live schema-price decision remains deferred; see §4.5.
+- [ ] Correct stale telephone and contract assumptions in existing visible city-page copy. Generator source was corrected in P4-F; a broad visible UI rewrite remains outside the approved scope.
+- [ ] Regenerate city pages from validated data instead of manual copy/paste, after canonical generator ownership is decided. Source-only generator repair is complete; execution remains gated.
+- [x] Repair duplicate `faq`/`service` props on the 135 View Live platform/city Layout invocations.
 
 ### 4.3 FAQ and page schema
 
-- [ ] Keep at most one FAQPage per page.
-- [ ] Make FAQ schema match visible FAQ content exactly.
-- [ ] Remove the duplicate FAQPage emitted by `PAASection.astro` or the duplicate Layout FAQ source.
-- [ ] Add BreadcrumbList and FAQPage schema to `/order/`.
-- [ ] Add Service and BreadcrumbList schema to pillar pages.
+- [x] Keep at most one FAQPage per page.
+- [x] Make FAQ schema match visible FAQ content exactly at source-data-flow level.
+- [x] Remove the duplicate FAQPage emitted by `PAASection.astro` or the duplicate Layout FAQ source.
+- [x] Add BreadcrumbList, FAQPage, and Service schema to `/order/` from existing visible content.
+- [x] Add Service and BreadcrumbList schema to pillar pages.
 
 ### 4.4 Sitemap freshness
 
-- [ ] Generate sitemap-index `lastmod` from actual child-sitemap freshness.
-- [ ] Keep the dynamic blog sitemap duplicate-free.
-- [ ] Add automated checks for sitemap URL count and canonical host consistency.
+- [x] Generate sitemap-index `lastmod` from actual child-sitemap freshness.
+- [x] Keep the dynamic blog sitemap duplicate-free.
+- [x] Add automated checks for sitemap URL count, cross-file duplicates, canonical host consistency, and Landing Page inclusion in the active index.
 
 ### Acceptance criteria
 
-- Zero invalid News date tags.
-- Zero city LocalBusiness URL mismatches.
-- Zero duplicate FAQPage blocks.
-- Order and pillar schema coverage is complete.
-- Sitemap index metadata is fresh.
+- [x] Zero invalid News date tags.
+- [x] Zero city LocalBusiness URL mismatches.
+- [x] Zero duplicate FAQPage source emitters and zero duplicate Layout schema props.
+- [x] Order and pillar schema coverage is complete.
+- [x] Sitemap index metadata is fresh, and the Landing Page root is reachable through an active index child.
+
+### 4.5 P4-A through P4-D local implementation and validation — 28 November 2026
+
+**Status:** complete locally for P4-A, P4-B, P4-C, and P4-D. P4-E/P4-F and fresh-build validation were subsequently completed; see §4.6. No fresh build had been run at this checkpoint.
+
+Timestamped tracker backups created before this record:
+
+```text
+SEO-AUTOMATION-REMEDIATION-PLAN.md.bak-p4-abcd-20261128-205324
+REKAP-COID.md.bak-p4-abcd-20261128-205324
+```
+
+#### Implemented scope
+
+- **P4-A News:** `web/src/worker-entry.js` now emits `news:publicationDate`; regression coverage checks the News namespace, required elements, valid UTC dates, draft exclusion, and empty/error behavior.
+- **P4-B city schema:** 88 service-city files have route-correct `pageUrl` values and 75 final-breadcrumb corrections. Archive comparison confirms exactly 88 changed service-city files and no changed lines outside `pageUrl`/`breadcrumbs`. `web/scripts/validate_local_schema.py` validates built LocalBusiness `url`/`@id` paths and is wired into the build script. Root `scripts/gen_missing_city_pages.py` now targets `web/src` and rewrites schema routes; no generator was executed.
+- **P4-C FAQ/page schema:** nine service roots and the Landing Page root now have one combined FAQPage source through `PAASection`; `/order/` uses one `orderFaqs` source for visible content and FAQ/Breadcrumb/Service schema; nine pillars use the current `LocalSchema` API. Archive diffs show no visible FAQ removal or rewriting, apart from Order's text-preserving move to shared data. The shared generic `LocalSchema` price range was removed.
+- **P4-D View Live:** all 135 platform/city files have one `faq`, one `service`, and one `breadcrumb` prop. Archive-exact transformation confirms 135 duplicate `faq` removals, 135 duplicate `service` removals, and 805 owned `www` URL normalizations. Canonical, Service URL, and final breadcrumb URL match the route on all 135 files.
+
+#### Validation evidence
+
+```text
+astro_pages=434
+duplicate_layout_schema_prop_pages=0
+local_schema_pages=261
+local_schema_pageurl_mismatches=0
+local_schema_breadcrumb_mismatches=0
+potential_duplicate_faq_source_files=0
+order_faq_breadcrumb_service_props=true
+pillars_on_current_contract=10/10
+news_legacy_publication_date_tags=0
+news_publicationDate_tags=1
+valid_post_dates=7497
+invalid_post_dates=0
+publication_news_tests=25/25
+view_live_verified_files=135
+view_live_route_url_matches=135
+astro_files_parsed=464
+python_scripts_parsed=4
+worker_node_syntax=pass
+generator_route_rewrite_test=pass
+scoped_git_diff_check=pass
+```
+
+Protected archive/verifier hashes:
+
+```text
+p4d_repair_view_live.py
+b068d892c09bf38ee52cbded25e18b53df9f58149ce20dba7b4971219efea9c5
+
+p4b-city-sources-before-20261128-201629.tar.gz
+a4319815f837a03e84434b16079e2e0e33776ce6124c13524fb38502b2d5608b
+
+p4cd-sources-before-20261128.tar.gz
+d39bd291025c02e2b4f78b7d1ea26fe5e1f4126d918d89caa90f34a4bad5d74f
+
+p4cd-sources-before-20261128-203223.tar.gz
+ab5905dfa46e8a71affef41fe75030a965c62b68749550bb0a8e452a4ff91ebc
+
+p4c-pillars-before-20261128.tar.gz
+114c3720e397175d0a07e03a5c0e933aadbb8c22915959f2fa0fccb12a77dec8
+```
+
+#### Deferred gates
+
+- The 130 View Live city schemas retain their existing `Rp 12.000 - Rp 175.000` `priceRange`; the five platform indexes retain their existing `Rp 25.000 - Rp 175.000` range. No schema-only omission/replacement or visible-price change was approved for these route-level values.
+- At the P4-A–P4-D checkpoint, `kontak.astro`, malformed phone copy, generator contract copy, homepage canonical/contact normalization, research canonical, and broad article-host cleanup remained outside scope. P4-F subsequently completed the approved homepage, research, Order, Worker, generator, and contact-policy items; broad article-host cleanup remains excluded.
+- P4-E sitemap freshness/duplication/Landing Page inclusion and P4-F canonical/contact/content work were pending at this checkpoint and were subsequently completed in §4.6.
+- Fresh-dist validation was pending at this checkpoint and was subsequently completed in §4.6. City/article generator execution, staging, commit, push, deployment, rollback, D1/R2/GSC/article/cron mutation, deletion, redirects, and `noindex` changes remain unapproved.
+
+### 4.6 P4-E/P4-F exact staged-tree validation and local commit — 28 November 2026
+
+**Status:** P4-E and P4-F are complete and verified locally. The exact staged tree passed the focused gates, full static build, and both fail-closed rendered validators, and was committed in nested `web/` as `5555db25ccaba0a170538d03c580eeaf7e750438`. The root commit containing this record pins that web commit and the Phase 4 root scripts. Push, deployment, and production actions remain gated.
+
+Timestamped source and tracker backups created before this batch:
+
+```text
+dryrun/p4ef-web-sources-before-20261128-215512.tar.gz
+dryrun/p4ef-root-sources-before-20261128-215512.tar.gz
+SEO-AUTOMATION-REMEDIATION-PLAN.md.bak-p4ef-20261128-222908
+REKAP-COID.md.bak-p4ef-20261128-222908
+```
+
+#### Implemented scope
+
+- **P4-E sitemaps:** Landing Page is included in `sitemap-services.xml`; index `lastmod` values are derived from child URL freshness; the dynamic Worker blog sitemap deduplicates committed/published slugs and junk artifacts; `validate_sitemaps.py` fails the build on URL-count, duplicate, host, trailing-slash, built-page, freshness, required-child, alias, Landing Page, or legacy-endpoint policy defects.
+- **P4-F canonical/contact:** the homepage uses the apex canonical and owned entity/image URLs with E.164 telephone; the research report renders an absolute apex canonical; Order metadata uses the approved display telephone; the Worker D1 response path normalizes malformed WhatsApp, `tel:`, JSON-LD telephone, title, excerpt, SERP, and display values; LLM discovery and email-footer copy use the approved contact and no-minimum-contract wording. R2 fallback sanitation is explicitly excluded from this batch.
+- **Generators and regressions:** both root and `web/` generator copies emit `+62811919328` and no-minimum-contract monthly-evaluation copy. Focused Node/Python suites cover sitemap policy, rendered canonicals/schema, D1 blog normalization and response identity, dynamic sitemap deduplication, source policy, and offer-contract/auditor phone-pattern parity.
+
+#### Exact staged-tree validation evidence
+
+```text
+validation_tree=c0afe5dc09266d883d4e0b4046931ebb517eddf7
+validation_commit=6028476b85206d7562344360f16d4d5a2a6a3a93
+build_status=pass
+build_pages=10105
+build_fingerprint=6028476b8520-clean-8838061135ea
+rendered_schema_status=pass
+rendered_non_blog_pages=541
+rendered_canonicals=541
+rendered_local_business_nodes=252
+rendered_valid_telephone_nodes=1585
+rendered_faqpage_nodes=408
+sitemap_status=pass
+sitemap_static_children=8
+sitemap_dynamic_children=1
+sitemap_total_urls=10097
+sitemap_unique_urls=10097
+sitemap_freshness_checks=8
+sitemap_service_urls=11
+landing_page_active_occurrences=1
+active_legacy_endpoint_references=0
+build_meta_tests=2/2
+source_policy_node_tests=11/11
+rendered_schema_tests=7/7
+offer_contract_tests=16/16
+offer_gate=OfferContractTests
+sitemap_policy_tests=10/10
+worker_node_syntax=pass
+scoped_diff_check=pass
+astro_check_status=fail_preexisting_diagnostics
+astro_check_baseline_errors=606
+astro_check_staged_errors=595
+astro_check_added_diagnostics=0
+astro_check_removed_diagnostics=11
+root_head_before_commit=2f5f7b1232a8eabe87293637caf24385eb87aab0
+web_commit=5555db25ccaba0a170538d03c580eeaf7e750438
+web_commit_files=267
+```
+
+Rendered spot checks confirm `https://beriklan.co.id/` on the homepage, `https://beriklan.co.id/riset/laporan-industri-iklan-digital-indonesia-2026/` on the research report, `https://beriklan.co.id/order/` on Order, `https://beriklan.co.id/jasa-view-live/` on the View Live root, and `https://beriklan.co.id/jasa-pembuatan-landing-page/` on Landing Page. Homepage ProfessionalService, Organization ContactPoint, and LocalBusiness telephone values render as `+62811919328`. The active index references eight static children plus `/news.xml`; the blog child and News entry use the newest local post timestamp rather than build time.
+
+The exact tree was validated in detached worktrees with lockfile-installed dependencies. The existing `@astrojs/check@0.9.12` binary was invoked against both clean HEAD and the staged tree without changing package manifests or lockfiles. Clean HEAD reports 606 errors; the staged tree reports 595, with zero added file/error-code diagnostics and 11 removed diagnostics. The remaining 595 diagnostics are pre-existing and outside Phase 4 scope. The full legacy offer suite is not the Phase 4 gate: the gate runs `OfferContractTests`; legacy `ServicesComparisonTests` retains pre-existing failures against the committed HEAD web data. The build retains non-blocking `/whatsapp.svg` resolution and stale Browserslist-data warnings.
+
+Protected source-archive hashes:
+
+```text
+p4ef-web-sources-before-20261128-215512.tar.gz
+ced868153ca9266fe0023d19596bd71271a2f17e9ef6fd37813bd4c5fdd25faf
+
+p4ef-root-sources-before-20261128-215512.tar.gz
+aa47159ea39f06041e93f590366a09ef31b870e2629ca317c38c7cbc5d10ab50
+```
+
+#### Deferred gates
+
+- The 130 View Live city schemas retain `Rp 12.000 - Rp 175.000`; five platform indexes retain `Rp 25.000 - Rp 175.000`. Route-level schema-price treatment and visible-price changes remain deferred.
+- Existing visible city-page/UI contract copy, broad article-host cleanup, mass article rewrites, city/article generator execution, and R2 fallback sanitation remain outside this batch.
+- The 595 pre-existing `astro check` diagnostics are a separate type-remediation backlog; this batch adds none and removes 11.
+- The approved local web commit and scoped root commit are complete. Push, deployment, rollback, D1/R2/GSC/article/cron mutation, deletion, redirects, and new/changed `noindex` behavior remain unapproved.
 
 ---
 

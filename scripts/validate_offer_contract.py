@@ -77,7 +77,7 @@ FORBIDDEN_PATTERNS = {
     ),
     "three_month_contract": re.compile(r"\b(?:kontrak|komitmen)\b[^.\n]{0,40}\b3\s+bulan\b|\bminimum\s+3\s+bulan\b", re.I),
     "www_entity": re.compile(r"https?://www\.beriklan\.co\.id", re.I),
-    "malformed_phone": re.compile(r"\+62-22-XXXXXXX|(?:\+62[\s-]?)?0?811-919-328", re.I),
+    "malformed_phone": re.compile(r"\+62-22-XXXXXXX|(?:\+62[\s-]?)?0?811-919-328|\+62[\s-]81-1919-328|\+62-811-9193-328|081-1919-328", re.I),
 }
 
 

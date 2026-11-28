@@ -456,8 +456,8 @@ def main():
                  "a": "Ya. Copywriting original Bahasa Indonesia, design kustom, foto/video dari stock library gratis atau shooting opsional berbayar."},
                 {"q": "Bagaimana laporan bulanan?",
                  "a": "Laporan via WhatsApp/email setiap awal bulan dengan metric reach, engagement, follower growth, dan rekomendasi content bulan depan."},
-                {"q": "Berapa lama kontrak minimum?",
-                 "a": "Minimum 3 bulan untuk hasil optimal. Setelah 3 bulan, evaluasi bulanan dengan opsi break dengan notice 30 hari."},
+                {"q": "Berapa lama kontrak?",
+                 "a": "Tanpa kontrak minimum. Evaluasi hasil dilakukan setiap bulan, dan Anda dapat berhenti tanpa penalti."},
             ]
         elif "website" in slug:
             category = "build"
@@ -494,8 +494,8 @@ def main():
                  "a": "Strategi marketing online end-to-end: ads (Meta, Google, TikTok, YouTube) + organic content (Instagram, TikTok) + landing page + analytics. Bisa pilih paket atau full."},
                 {"q": "Berapa biaya keseluruhan?",
                  "a": "Tergantung scope dan channel. Konsultasi awal untuk audit bisnis + rekomendasi strategi + estimasi budget + ROI projection."},
-                {"q": "Berapa lama komitmen kontrak?",
-                 "a": "Minimum 3 bulan untuk setup awal + learning phase. Setelah 3 bulan evaluasi, bisa lanjut bulanan."},
+                {"q": "Berapa lama kontrak?",
+                 "a": "Tanpa kontrak minimum. Evaluasi hasil dilakukan setiap bulan, dan Anda dapat berhenti tanpa penalti."},
                 {"q": "Bagaimana jika belum pernah pakai iklan?",
                  "a": "Sempurna. Kami handle dari setup akun ad platform, verification, pixel installation, hingga campaign launch. Anda tinggal setujui strategi."},
                 {"q": "Apakah ada garansi hasil?",

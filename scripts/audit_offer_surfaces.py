@@ -46,7 +46,7 @@ PATTERNS = {
     "price_mention": re.compile(r"\bRp\s?\d[\d.,–\-\s]*(?:jt|juta|rb|ribu|bln|bulan)?", re.I),
     "schema_price": re.compile(r"\b(?:priceRange|lowPrice|highPrice)\b", re.I),
     "www_canonical": re.compile(r"https?://www\.beriklan\.co\.id", re.I),
-    "placeholder_phone": re.compile(r"\+62-22-XXXXXXX|(?:\+62[\s-]?)?0?811-919-328", re.I),
+    "placeholder_phone": re.compile(r"\+62-22-XXXXXXX|(?:\+62[\s-]?)?0?811-919-328|\+62[\s-]81-1919-328|\+62-811-9193-328|081-1919-328", re.I),
     "offer_import": re.compile(r"(?:from\s+['\"][^'\"]*offer\.json['\"]|require\(['\"][^'\"]*offer\.json['\"]\))", re.I),
 }
 

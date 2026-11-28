@@ -19,7 +19,8 @@ import os
 import re
 import sys
 
-WEB = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+WEB = os.path.join(ROOT, "web")
 TEMPLATE = os.path.join(WEB, "src/pages/jasa-iklan-google/medan/index.astro")
 CITIES = os.path.join(WEB, "src/data/cities.json")
 CONTENT = os.path.join(WEB, "src/data/city-content.json")
@@ -51,9 +52,9 @@ SERVICE_DATA = {
         "category": "organic",
         "eyebrow": "Manajemen Instagram · Bandung · Sejak 2016",
         "tiers": [
-            {"name": "Starter", "priceLabel": "2.500.000", "duration": "30 hari", "tagline": "Untuk akun baru yang butuh ritme posting dan identitas visual konsisten.", "features": ["12 posting + 30 story/bulan", "Content calendar bulanan", "Copywriting original Bahasa Indonesia", "Design graphic custom (template branded)", "Hashtag research & optimization", "Laporan bulanan via WhatsApp"], "priceNote": "belum termasuk ad spend boost opsional", "disclaimer": "Minimum 3 bulan untuk hasil optimal."},
-            {"name": "Growth", "priceLabel": "4.500.000", "duration": "30 hari", "highlight": True, "tagline": "Untuk akun aktif yang ingin naik follower dan engagement rate signifikan.", "features": ["16 posting + 60 story/bulan", "4 reels editing + captioning", "Community management (reply DM + comment)", "Monthly analytics & strategy review", "Kolaborasi micro-influencer lokal (opsional)", "Laporan mingguan via WhatsApp"], "priceNote": "belum termasuk ad spend boost opsional", "disclaimer": "Minimum 3 bulan."},
-            {"name": "Premium", "priceLabel": "7.500.000", "duration": "30 hari", "tagline": "Untuk brand yang butuh produksi konten full-service + brand building.", "features": ["20 posting + 90 story + 8 reels/bulan", "Full production: 2× shooting on-location/bulan", "Dedicated content manager", "Brand guidelines update", "Ads creative support untuk tim paid ads", "Laporan mingguan + review bulanan video call"], "priceNote": "belum termasuk ad spend", "disclaimer": "Minimum 3 bulan."},
+            {"name": "Starter", "priceLabel": "2.500.000", "duration": "30 hari", "tagline": "Untuk akun baru yang butuh ritme posting dan identitas visual konsisten.", "features": ["12 posting + 30 story/bulan", "Content calendar bulanan", "Copywriting original Bahasa Indonesia", "Design graphic custom (template branded)", "Hashtag research & optimization", "Laporan bulanan via WhatsApp"], "priceNote": "belum termasuk ad spend boost opsional", "disclaimer": "Tanpa kontrak minimum. Evaluasi hasil secara bulanan."},
+            {"name": "Growth", "priceLabel": "4.500.000", "duration": "30 hari", "highlight": True, "tagline": "Untuk akun aktif yang ingin naik follower dan engagement rate signifikan.", "features": ["16 posting + 60 story/bulan", "4 reels editing + captioning", "Community management (reply DM + comment)", "Monthly analytics & strategy review", "Kolaborasi micro-influencer lokal (opsional)", "Laporan mingguan via WhatsApp"], "priceNote": "belum termasuk ad spend boost opsional", "disclaimer": "Tanpa kontrak minimum."},
+            {"name": "Premium", "priceLabel": "7.500.000", "duration": "30 hari", "tagline": "Untuk brand yang butuh produksi konten full-service + brand building.", "features": ["20 posting + 90 story + 8 reels/bulan", "Full production: 2× shooting on-location/bulan", "Dedicated content manager", "Brand guidelines update", "Ads creative support untuk tim paid ads", "Laporan mingguan + review bulanan video call"], "priceNote": "belum termasuk ad spend", "disclaimer": "Tanpa kontrak minimum."},
         ],
         "why_features": [
             {"icon": "🎨", "title": "Konsistensi Visual", "desc": "Feed Instagram Anda terlihat profesional dan kohesif, membangun trust audiens lokal yang scroll cepat di mobile."},
@@ -71,7 +72,7 @@ SERVICE_DATA = {
             {"q": "Berapa posting per minggu?", "a": "Tergantung paket: 3-5 posting/minggu untuk akun reguler, 4-5 posting/minggu untuk akun aktif Growth. Kami sesuaikan dengan ritme niche Anda."},
             {"q": "Apakah konten original?", "a": "Ya. Copywriting original Bahasa Indonesia, design kustom sesuai brand guidelines, foto/video dari stock library gratis atau shooting opsional berbayar."},
             {"q": "Bagaimana laporan bulanan?", "a": "Laporan via WhatsApp/email setiap awal bulan dengan metric reach, engagement, follower growth, top-performing content, dan rekomendasi strategi bulan depan."},
-            {"q": "Berapa lama kontrak minimum?", "a": "Minimum 3 bulan untuk hasil optimal (Instagram adalah marathon, bukan sprint). Setelah 3 bulan, evaluasi bulanan dengan opsi break dengan notice 30 hari."},
+            {"q": "Berapa lama kontrak?", "a": "Tanpa kontrak minimum. Evaluasi hasil dilakukan setiap bulan, dan Anda dapat berhenti tanpa penalti."},
         ],
     },
     "jasa-kelola-tiktok": {
@@ -79,9 +80,9 @@ SERVICE_DATA = {
         "category": "organic",
         "eyebrow": "Manajemen TikTok · Bandung · Sejak 2016",
         "tiers": [
-            {"name": "Starter", "priceLabel": "2.500.000", "duration": "30 hari", "tagline": "Untuk akun baru yang ingin mulai viral di FYP dengan konten yang relevan.", "features": ["12 video pendek (15-30 detik)", "Script writing + hashtag research", "Editing dengan caption & sound trending", "Posting 3-4×/minggu", "Laporan bulanan via WhatsApp"], "priceNote": "belum termasuk talent fee / shooting on-location", "disclaimer": "Minimum 3 bulan."},
-            {"name": "Growth", "priceLabel": "4.500.000", "duration": "30 hari", "highlight": True, "tagline": "Untuk akun aktif yang target masuk FYP dan membangun komunitas organik.", "features": ["16 video pendek + 4× live session", "Riset trending sound + format mingguan", "Reply komentar + DM community management", "Kolaborasi dengan kreator lokal (opsional)", "Laporan mingguan dengan insight performa"], "priceNote": "belum termasuk talent fee opsional", "disclaimer": "Minimum 3 bulan."},
-            {"name": "Premium", "priceLabel": "7.500.000", "duration": "30 hari", "tagline": "Untuk brand yang butuh full production team + strategi TikTok end-to-end.", "features": ["20 video + 8× live session + shooting on-location 2×/bulan", "Dedicated content strategist", "TikTok Shop integration (opsional)", "Ads creative support", "Laporan mingguan + review bulanan video call"], "priceNote": "belum termasuk ad spend Spark Ads", "disclaimer": "Minimum 3 bulan."},
+            {"name": "Starter", "priceLabel": "2.500.000", "duration": "30 hari", "tagline": "Untuk akun baru yang ingin mulai viral di FYP dengan konten yang relevan.", "features": ["12 video pendek (15-30 detik)", "Script writing + hashtag research", "Editing dengan caption & sound trending", "Posting 3-4×/minggu", "Laporan bulanan via WhatsApp"], "priceNote": "belum termasuk talent fee / shooting on-location", "disclaimer": "Tanpa kontrak minimum."},
+            {"name": "Growth", "priceLabel": "4.500.000", "duration": "30 hari", "highlight": True, "tagline": "Untuk akun aktif yang target masuk FYP dan membangun komunitas organik.", "features": ["16 video pendek + 4× live session", "Riset trending sound + format mingguan", "Reply komentar + DM community management", "Kolaborasi dengan kreator lokal (opsional)", "Laporan mingguan dengan insight performa"], "priceNote": "belum termasuk talent fee opsional", "disclaimer": "Tanpa kontrak minimum."},
+            {"name": "Premium", "priceLabel": "7.500.000", "duration": "30 hari", "tagline": "Untuk brand yang butuh full production team + strategi TikTok end-to-end.", "features": ["20 video + 8× live session + shooting on-location 2×/bulan", "Dedicated content strategist", "TikTok Shop integration (opsional)", "Ads creative support", "Laporan mingguan + review bulanan video call"], "priceNote": "belum termasuk ad spend Spark Ads", "disclaimer": "Tanpa kontrak minimum."},
         ],
         "why_features": [
             {"icon": "🎬", "title": "FYP-First Content", "desc": "Konten dioptimasi untuk algoritma FYP TikTok: hook 3 detik, sound trending, dan pattern yang memicu watch-time."},
@@ -166,6 +167,38 @@ def _replace_balanced(text: str, marker: str, replacement: str) -> str:
     return text[:idx] + replacement + text[end:]
 
 
+def rewrite_schema_routes(
+    text: str,
+    service_slug: str,
+    service_name: str,
+    city_name: str,
+    city_slug: str,
+) -> str:
+    """Point LocalSchema URL props at the generated service-city route."""
+    page_url = f"/{service_slug}/{city_slug}/"
+    text, page_url_count = re.subn(
+        r'pageUrl="[^"]*"',
+        f'pageUrl="{page_url}"',
+        text,
+    )
+    if page_url_count != 1:
+        raise ValueError(f"Expected one LocalSchema pageUrl, found {page_url_count}")
+
+    breadcrumbs = [
+        ["Beranda", "/"],
+        [service_name, f"/{service_slug}/"],
+        [city_name, page_url],
+    ]
+    rewritten = _replace_balanced(
+        text,
+        "breadcrumbs={",
+        "breadcrumbs={" + json.dumps(breadcrumbs, ensure_ascii=False) + "}",
+    )
+    if rewritten == text:
+        raise ValueError("LocalSchema breadcrumbs prop not found")
+    return rewritten
+
+
 def build_city_page(template_text: str, city: dict, service_slug: str) -> str:
     """Build a city page by substituting the template's city/service data."""
     svc = SERVICE_DATA[service_slug]
@@ -246,7 +279,7 @@ def build_city_page(template_text: str, city: dict, service_slug: str) -> str:
         f'cityContentMap["{service_slug}/{city["slug"]}/"]',
         text,
     )
-    return text
+    return rewrite_schema_routes(text, service_slug, svc["name"], name, city["slug"])
 
 
 def clone_service_page(service_slug: str, city: dict) -> str:
@@ -281,7 +314,10 @@ def clone_service_page(service_slug: str, city: dict) -> str:
         f'canonical="https://beriklan.co.id/{service_slug}/{slug}/"',
         src_text,
     )
-    return src_text
+    service_name = re.search(r'\["([^"]+)", "/' + re.escape(service_slug) + r'/"\]', src_text)
+    if not service_name:
+        raise ValueError(f"Service breadcrumb label not found for {service_slug}")
+    return rewrite_schema_routes(src_text, service_slug, service_name.group(1), name, slug)
 
 
 def city_name_for(slug: str) -> str:

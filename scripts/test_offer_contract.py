@@ -6,6 +6,7 @@ import unittest
 from pathlib import Path
 
 import validate_offer_contract as contract
+import audit_offer_surfaces as audit
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -80,6 +81,40 @@ class OfferContractTests(unittest.TestCase):
                 offer = copy.deepcopy(self.offer)
                 offer["retainers"][0]["note"] = claim
                 self.assert_fails_with(offer, f"forbidden {name} pattern")
+
+    def test_all_malformed_phone_variants_fail(self):
+        cases = [
+            "0811-919-328",
+            "081-1919-328",
+            "+62-81-1919-328",
+            "+62-811-9193-328",
+            "+62 811-919-328",
+            "+62-811-919-328",
+        ]
+        for claim in cases:
+            with self.subTest(claim=claim):
+                offer = copy.deepcopy(self.offer)
+                offer["retainers"][0]["note"] = claim
+                self.assert_fails_with(offer, "forbidden malformed_phone pattern")
+
+    def test_correct_phone_formats_are_accepted(self):
+        cases = ["+62811919328", "+62 811-9193-328", "0811-9193-328"]
+        for claim in cases:
+            with self.subTest(claim=claim):
+                offer = copy.deepcopy(self.offer)
+                offer["retainers"][0]["note"] = claim
+                self.assertEqual(self.validate(offer), {"status": "pass", "errors": []})
+
+    def test_offer_auditor_phone_pattern_matches_contract_policy(self):
+        malformed = ["0811-919-328", "081-1919-328", "+62-81-1919-328", "+62-811-9193-328"]
+        for claim in malformed:
+            with self.subTest(claim=claim):
+                self.assertRegex(claim, contract.FORBIDDEN_PATTERNS["malformed_phone"])
+                self.assertRegex(claim, audit.PATTERNS["placeholder_phone"])
+        for claim in ["+62811919328", "+62 811-9193-328", "0811-9193-328"]:
+            with self.subTest(claim=claim):
+                self.assertNotRegex(claim, contract.FORBIDDEN_PATTERNS["malformed_phone"])
+                self.assertNotRegex(claim, audit.PATTERNS["placeholder_phone"])
 
     def test_negative_ad_spend_statement_is_accepted(self):
         offer = copy.deepcopy(self.offer)

@@ -1,0 +1,332 @@
+{
+  "meta": {
+    "version": "1.0",
+    "updated": "2026-10-01",
+    "currency": "IDR",
+    "principle": "Semua angka = fee pengelolaan (jasa). Budget iklan SELALU terpisah, dibayar klien langsung ke Meta/Google/TikTok di akun milik klien, tanpa markup.",
+    "floorRetainerAds": 2500000,
+    "priceNoteGlobal": "di luar budget iklan — dibayar langsung ke platform",
+    "waBase": "https://wa.me/62811919328",
+    "waTemplate": "Halo Beriklan, saya ingin audit gratis untuk {service} (fee Rp {fee}/bln, di luar budget iklan). Mohon info."
+  },
+  "retainers": [
+    {
+      "service": "jasa-iklan-facebook",
+      "name": "Meta Ads (FB+IG)",
+      "note": "IG Ads tidak dijual berdiri sendiri — sudah include di Meta Ads.",
+      "tiers": [
+        {
+          "name": "Meta Ads",
+          "fee": 3500000,
+          "feeLabel": "3.500.000",
+          "budgetSuggested": 5000000,
+          "budgetLabel": "≥ Rp 5jt/bln",
+          "scope": ["Riset audience + targeting presisi", "Setup & optimasi campaign FB+IG", "Iterasi creative yang teruji", "Dashboard real-time + laporan mingguan", "Akses penuh ke akun iklan Anda"],
+          "highlight": true
+        }
+      ]
+    },
+    {
+      "service": "jasa-iklan-google",
+      "name": "Google Ads (1 retainer, tier per surface)",
+      "trustBuilder": "Akun baru & budget <5jt/bln? Kami sarankan Search dulu, bukan PMax — PMax butuh data konversi. Kami bilang begitu meski berarti fee lebih kecil.",
+      "tiers": [
+        {
+          "name": "Search & Shopping",
+          "fee": 2500000,
+          "feeLabel": "2.500.000",
+          "budgetSuggested": 3000000,
+          "budgetLabel": "≥ Rp 3jt/bln",
+          "scope": ["Riset keyword + struktur campaign", "Setup Search & Shopping", "Optimasi mingguan", "Laporan mingguan bahasa manusia"]
+        },
+        {
+          "name": "Search + PMax (rekomendasi)",
+          "fee": 3500000,
+          "feeLabel": "3.500.000",
+          "budgetSuggested": 5000000,
+          "budgetLabel": "≥ Rp 5jt/bln",
+          "scope": ["Semua tier Search & Shopping", "Setup Performance Max + feed", "Optimasi lintas surface", "Laporan mingguan bahasa manusia"],
+          "highlight": true
+        },
+        {
+          "name": "Full-Funnel (+Display, YouTube, A/B multi-surface)",
+          "fee": 5000000,
+          "feeLabel": "5.000.000",
+          "budgetSuggested": 8000000,
+          "budgetLabel": "≥ Rp 8jt/bln",
+          "scope": ["Semua tier Search + PMax", "Display & YouTube remar/targeting", "A/B testing multi-surface", "Laporan mingguan + review strategi bulanan"]
+        }
+      ]
+    },
+    {
+      "service": "jasa-iklan-tiktok",
+      "name": "TikTok Ads",
+      "note": "Produksi kreatif = kantong ke-3 (line terpisah & opsional), tidak dicampur fee maupun budget.",
+      "tiers": [
+        {
+          "name": "Core",
+          "fee": 2500000,
+          "feeLabel": "2.500.000",
+          "budgetSuggested": 3000000,
+          "budgetLabel": "≥ Rp 3jt/bln",
+          "scope": ["1–2 campaign aktif", "Setup pixel + event tracking", "Optimasi mingguan", "Laporan mingguan"]
+        },
+        {
+          "name": "Creative Engine",
+          "fee": 4000000,
+          "feeLabel": "4.000.000",
+          "budgetSuggested": 5000000,
+          "budgetLabel": "≥ Rp 5jt/bln",
+          "scope": ["3–5 campaign aktif", "4 konsep kreatif per bulan", "Testing Spark Ads / UGC-style", "Laporan mingguan + review kreatif"],
+          "highlight": true
+        }
+      ]
+    },
+    {
+      "service": "jasa-iklan-youtube",
+      "name": "YouTube Ads",
+      "note": "Produksi kreatif = kantong ke-3 (line terpisah & opsional), tidak dicampur fee maupun budget.",
+      "tiers": [
+        {
+          "name": "Core",
+          "fee": 2500000,
+          "feeLabel": "2.500.000",
+          "budgetSuggested": 3000000,
+          "budgetLabel": "≥ Rp 3jt/bln",
+          "scope": ["Setup in-stream & discovery", "Targeting audience + topic", "Optimasi mingguan", "Laporan mingguan"]
+        },
+        {
+          "name": "Creative Engine",
+          "fee": 4000000,
+          "feeLabel": "4.000.000",
+          "budgetSuggested": 5000000,
+          "budgetLabel": "≥ Rp 5jt/bln",
+          "scope": ["Semua tier Core", "Konsep video ads per bulan", "A/B bumper + skippable", "Laporan mingguan + review kreatif"],
+          "highlight": true
+        }
+      ]
+    },
+    {
+      "service": "jasa-iklan-instagram",
+      "name": "Instagram Ads",
+      "note": "Tidak dijual berdiri sendiri — include di Meta Ads 3,5jt.",
+      "tiers": [
+        {
+          "name": "Via Meta Ads",
+          "fee": 3500000,
+          "feeLabel": "3.500.000",
+          "budgetSuggested": 5000000,
+          "budgetLabel": "≥ Rp 5jt/bln",
+          "scope": ["Placement IG Feed/Reels/Story", "Creative IG-native", "Optimasi mingguan", "Laporan mingguan"],
+          "highlight": true
+        }
+      ]
+    },
+    {
+      "service": "jasa-seo",
+      "name": "SEO",
+      "note": "Efek 3–6 bulan, tanpa janji ranking.",
+      "tiers": [
+        {
+          "name": "SEO Retainer",
+          "fee": 2500000,
+          "feeLabel": "2.500.000",
+          "budgetSuggested": 0,
+          "budgetLabel": "—",
+          "scope": ["Audit teknis + on-page", "Riset keyword + content plan", "Optimasi bulanan bertahap", "Laporan progres bulanan"],
+          "highlight": true
+        }
+      ]
+    },
+    {
+      "service": "jasa-digital-marketing",
+      "name": "Combo Meta + Google",
+      "note": "Multi-channel (hemat Rp 1jt dibanding satuan).",
+      "tiers": [
+        {
+          "name": "Combo Meta + Google",
+          "fee": 6000000,
+          "feeLabel": "6.000.000",
+          "budgetSuggested": 10000000,
+          "budgetLabel": "≥ Rp 10jt total",
+          "scope": ["Meta Ads full (3,5jt)", "Google Search + PMax (3,5jt)", "Strategi lintas channel", "Laporan gabungan mingguan"],
+          "highlight": true
+        }
+      ]
+    },
+    {
+      "service": "jasa-kelola-instagram",
+      "name": "Kelola Instagram (organik)",
+      "tiers": [
+        {
+          "name": "Starter",
+          "fee": 2500000,
+          "feeLabel": "2.500.000",
+          "budgetSuggested": 0,
+          "budgetLabel": "boost opsional",
+          "scope": ["Konten rutin mingguan", "Caption + hashtag", "Laporan engagement bulanan"]
+        },
+        {
+          "name": "Growth",
+          "fee": 3500000,
+          "feeLabel": "3.500.000",
+          "budgetSuggested": 0,
+          "budgetLabel": "boost opsional",
+          "scope": ["Semua tier Starter + frekuensi lebih tinggi", "Reels + story interaktif", "Manajemen komentar/DM dasar"],
+          "highlight": true
+        },
+        {
+          "name": "Premium",
+          "fee": 0,
+          "feeLabel": "custom",
+          "budgetSuggested": 0,
+          "budgetLabel": "boost opsional",
+          "scope": ["Strategi konten custom", "Produksi konten premium", "Community management penuh"]
+        }
+      ]
+    },
+    {
+      "service": "jasa-kelola-tiktok",
+      "name": "Kelola TikTok (organik)",
+      "tiers": [
+        {
+          "name": "Starter",
+          "fee": 2500000,
+          "feeLabel": "2.500.000",
+          "budgetSuggested": 0,
+          "budgetLabel": "Spark Ads opsional",
+          "scope": ["Konten video rutin", "Hook + caption optimasi", "Laporan views bulanan"]
+        },
+        {
+          "name": "Growth",
+          "fee": 4500000,
+          "feeLabel": "4.500.000",
+          "budgetSuggested": 0,
+          "budgetLabel": "Spark Ads opsional",
+          "scope": ["Semua tier Starter + frekuensi lebih tinggi", "Serial konten + tren", "Live support dasar"],
+          "highlight": true
+        },
+        {
+          "name": "Premium",
+          "fee": 7500000,
+          "feeLabel": "7.500.000",
+          "budgetSuggested": 0,
+          "budgetLabel": "Spark Ads opsional",
+          "scope": ["Strategi konten custom", "Produksi video premium", "Kelola akun end-to-end"]
+        }
+      ]
+    },
+    {
+      "service": "jasa-buzzer-live",
+      "name": "Buzzer Live",
+      "tiers": [
+        {
+          "name": "Buzzer Live per sesi (1 jam)",
+          "fee": 25000,
+          "feeLabel": "25rb – 175rb",
+          "budgetSuggested": 0,
+          "budgetLabel": "—",
+          "scope": ["Talent live TikTok/Shopee/YouTube/IG/Twitch", "Script + rundown sesi", "Report views & interaksi"],
+          "highlight": true
+        }
+      ]
+    }
+  ],
+  "onetime": [
+    {
+      "service": "jasa-pembuatan-landing-page",
+      "name": "Landing Page",
+      "fee": 2000000,
+      "feeLabel": "2.000.000",
+      "unit": "sekali bayar",
+      "detail": "7–14 hari; copy+form+WA+mobile+pixel; hak pakai selamanya",
+      "scope": ["Copywriting konversi", "Form + tombol WhatsApp", "Mobile-first + pixel tracking"],
+      "highlight": true
+    },
+    {
+      "service": "jasa-pembuatan-website",
+      "name": "Website company profile",
+      "fee": 5000000,
+      "feeLabel": "5.000.000 – 8.000.000",
+      "unit": "sekali bayar",
+      "detail": "domain+hosting 1th, SSL, SEO-ready, email resmi, support 30 hari"
+    },
+    {
+      "service": "jasa-pembuatan-website",
+      "name": "Toko online",
+      "fee": 8000000,
+      "feeLabel": "8.000.000 – 15.000.000",
+      "unit": "sekali bayar",
+      "detail": "domain+hosting 1th, SSL, SEO-ready, email resmi, support 30 hari"
+    },
+    {
+      "service": "jasa-pembuatan-website",
+      "name": "Custom",
+      "fee": 0,
+      "feeLabel": "quote",
+      "unit": "konsultasi",
+      "detail": "Hubungi untuk kebutuhan khusus"
+    }
+  ],
+  "bundles": [
+    {
+      "name": "Paket Start",
+      "contents": "Landing Page + Kelola Ads (Meta/Google)",
+      "firstMonth": 4900000,
+      "firstMonthLabel": "4.900.000",
+      "monthly": 3500000,
+      "monthlyLabel": "3.500.000",
+      "saveLabel": "hemat 600rb dari satuan",
+      "disclaimer": "Termasuk management fee. Budget iklan terpisah, dibayar langsung ke platform."
+    },
+    {
+      "name": "Paket Grow",
+      "contents": "Landing Page + Ads + SEO",
+      "firstMonth": 6900000,
+      "firstMonthLabel": "6.900.000",
+      "monthly": 5500000,
+      "monthlyLabel": "5.500.000",
+      "saveLabel": "hemat 1,1jt + 500rb/bln",
+      "highlight": true,
+      "disclaimer": "Termasuk management fee. Budget iklan terpisah, dibayar langsung ke platform."
+    },
+    {
+      "name": "Paket Full",
+      "contents": "Website + Ads + SEO",
+      "firstMonth": 9900000,
+      "firstMonthLabel": "9.900.000",
+      "monthly": 5500000,
+      "monthlyLabel": "5.500.000",
+      "saveLabel": "hemat 1,1jt (website mulai 5jt)",
+      "disclaimer": "Termasuk management fee. Budget iklan terpisah, dibayar langsung ke platform."
+    }
+  ],
+  "feeVsPercent": {
+    "headline": "Agency lazim memungut 10–20% dari budget iklan Anda — makin besar spend, makin besar fee mereka. Kami flat. Fee naik hanya kalau scope kerja bertambah, bukan kalau dompet Anda terbuka.",
+    "rows": [
+      { "budget": 10000000, "budgetLabel": "Rp 10jt", "percent": "Rp 1–2jt/bln", "flat": "Rp 3,5jt tetap" },
+      { "budget": 30000000, "budgetLabel": "Rp 30jt", "percent": "Rp 3–6jt/bln", "flat": "Rp 3,5jt tetap" },
+      { "budget": 50000000, "budgetLabel": "Rp 50jt", "percent": "Rp 5–10jt/bln", "flat": "Rp 3,5jt tetap" }
+    ]
+  },
+  "trustRails": [
+    "Minimum kerja 1 bulan",
+    "Berhenti kapan saja tanpa penalti",
+    "Tanpa kontrak minimum",
+    "Tanpa markup budget iklan",
+    "Laporan tiap Senin bahasa manusia",
+    "Akun iklan 100% milik klien",
+    "Audit awal gratis",
+    "Konsultasi 15 menit gratis"
+  ],
+  "process": [
+    { "when": "Hari 1", "title": "Dengar", "desc": "Brief 30 menit — dengarkan target Anda, akses akun, kumpulkan materi." },
+    { "when": "Hari 2–4", "title": "Diagnosa", "desc": "Audit campaign + Brief Strategi prioritas yang terukur." },
+    { "when": "Hari 5–10", "title": "Bangun", "desc": "Kreatif, copy, landing page, tracking — semua disiapkan." },
+    { "when": "Hari 11+", "title": "Jalan & rawat", "desc": "Campaign tayang, optimasi mingguan, laporan tiap Senin." }
+  ],
+  "faqHonest": {
+    "q": "Apakah fee sudah termasuk budget iklan?",
+    "a": "BELUM. Fee = biaya jasa pengelolaan. Budget iklan Anda bayar langsung ke platform di akun milik Anda sendiri — tanpa markup, tanpa biaya tersembunyi."
+  }
+}

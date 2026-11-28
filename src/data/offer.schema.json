@@ -1,0 +1,196 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://beriklan.co.id/schemas/offer.schema.json",
+  "title": "Beriklan Core Offer",
+  "description": "Canonical commercial offer contract. All prices are management fees unless explicitly marked one-time; ad spend is always separate.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "meta",
+    "retainers",
+    "onetime",
+    "bundles",
+    "feeVsPercent",
+    "trustRails",
+    "process",
+    "faqHonest"
+  ],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "updated",
+        "currency",
+        "principle",
+        "floorRetainerAds",
+        "priceNoteGlobal",
+        "waBase",
+        "waTemplate"
+      ],
+      "properties": {
+        "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+$" },
+        "updated": { "type": "string", "format": "date" },
+        "currency": { "const": "IDR" },
+        "principle": { "type": "string", "minLength": 40 },
+        "floorRetainerAds": { "type": "integer", "minimum": 0 },
+        "priceNoteGlobal": { "type": "string", "minLength": 1 },
+        "waBase": { "const": "https://wa.me/62811919328" },
+        "waTemplate": { "type": "string", "minLength": 1 }
+      }
+    },
+    "retainers": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": { "$ref": "#/$defs/retainer" }
+    },
+    "onetime": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": { "$ref": "#/$defs/onetime" }
+    },
+    "bundles": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": { "$ref": "#/$defs/bundle" }
+    },
+    "feeVsPercent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["headline", "rows"],
+      "properties": {
+        "headline": { "type": "string", "minLength": 1 },
+        "rows": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["budget", "budgetLabel", "percent", "flat"],
+            "properties": {
+              "budget": { "type": "integer", "minimum": 1 },
+              "budgetLabel": { "type": "string", "minLength": 1 },
+              "percent": { "type": "string", "minLength": 1 },
+              "flat": { "type": "string", "minLength": 1 }
+            }
+          }
+        }
+      }
+    },
+    "trustRails": {
+      "type": "array",
+      "minItems": 8,
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "process": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["when", "title", "desc"],
+        "properties": {
+          "when": { "type": "string", "minLength": 1 },
+          "title": { "type": "string", "minLength": 1 },
+          "desc": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "faqHonest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["q", "a"],
+      "properties": {
+        "q": { "type": "string", "minLength": 1 },
+        "a": { "type": "string", "minLength": 20 }
+      }
+    }
+  },
+  "$defs": {
+    "tier": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "fee", "feeLabel", "budgetSuggested", "budgetLabel", "scope"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "fee": { "type": "integer", "minimum": 0 },
+        "feeLabel": { "type": "string", "minLength": 1 },
+        "budgetSuggested": { "type": "integer", "minimum": 0 },
+        "budgetLabel": { "type": "string", "minLength": 1 },
+        "scope": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "highlight": { "type": "boolean" }
+      }
+    },
+    "retainer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["service", "name", "tiers"],
+      "properties": {
+        "service": { "type": "string", "pattern": "^jasa-[a-z0-9-]+$" },
+        "name": { "type": "string", "minLength": 1 },
+        "note": { "type": "string", "minLength": 1 },
+        "trustBuilder": { "type": "string", "minLength": 1 },
+        "tiers": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/tier" }
+        }
+      }
+    },
+    "onetime": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["service", "name", "fee", "feeLabel", "unit", "detail"],
+      "properties": {
+        "service": { "type": "string", "pattern": "^jasa-[a-z0-9-]+$" },
+        "name": { "type": "string", "minLength": 1 },
+        "fee": { "type": "integer", "minimum": 0 },
+        "feeLabel": { "type": "string", "minLength": 1 },
+        "unit": { "type": "string", "minLength": 1 },
+        "detail": { "type": "string", "minLength": 1 },
+        "scope": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "highlight": { "type": "boolean" }
+      }
+    },
+    "bundle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "contents",
+        "firstMonth",
+        "firstMonthLabel",
+        "monthly",
+        "monthlyLabel",
+        "saveLabel",
+        "disclaimer"
+      ],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "contents": { "type": "string", "minLength": 1 },
+        "firstMonth": { "type": "integer", "minimum": 1 },
+        "firstMonthLabel": { "type": "string", "minLength": 1 },
+        "monthly": { "type": "integer", "minimum": 1 },
+        "monthlyLabel": { "type": "string", "minLength": 1 },
+        "saveLabel": { "type": "string", "minLength": 1 },
+        "disclaimer": { "type": "string", "minLength": 20 },
+        "highlight": { "type": "boolean" }
+      }
+    }
+  }
+}

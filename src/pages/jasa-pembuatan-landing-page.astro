@@ -7,6 +7,7 @@ import SiteBuilderMock from '../components/SiteBuilderMock.svelte';
 import PricingCards from '../components/PricingCards.svelte';
 import FaqAccordion from '../components/FaqAccordion.svelte';
 import PAASection from '../components/PAASection.astro';
+import LocalSchema from '../components/LocalSchema.astro';
 import RelatedServices from '../components/RelatedServices.svelte';
 import FeatureGrid from '../components/FeatureGrid.svelte';
 import StepGrid from '../components/StepGrid.svelte';
@@ -17,6 +18,8 @@ import Footer from '../components/Footer.svelte';
 import relatedMap from '../data/related-services.json';
 import { MessageCircle, ArrowRight, Target, Sparkles, Repeat, MapPin, Database, Users, Check, TrendingUp } from 'lucide-svelte';
 
+const SERVICE_SLUG = 'jasa-pembuatan-landing-page';
+const SERVICE_NAME = 'Jasa Landing Page';
 const waLink = "https://wa.me/62811919328?text=Halo%20Beriklan%2C%20saya%20tertarik%20dengan%20paket%20promo%20Landing%20Page%20%2B%20Google%20Ads.%20Mohon%20info%20lebih%20lanjut.";
 
 const tiers = [
@@ -77,13 +80,6 @@ import ServiceArticleLinks from '../components/ServiceArticleLinks.astro';
 ---
 
 <Layout title="Landing Page + Google Ads Bundle — Beriklan" description="Paket promo eksklusif: 1 landing page profesional + 1 bulan Google Ads. Copywriting persuasif, form integrasi, tracking analytics — siap generate leads dari hari pertama. Limited slot per bulan." canonical="https://beriklan.co.id/jasa-pembuatan-landing-page/"
-    faq={[
-            { question: 'Berapa harga landing page?', answer: 'Mulai dari Rp 1.000.000 (single page) atau Rp 1.500.000 (paket landing page + Google Ads setup).' },
-            { question: 'Berapa lama pengerjaan?', answer: '3-5 hari kerja untuk landing page sederhana. 7-10 hari untuk yang kompleks dengan copywriting dan A/B testing.' },
-            { question: 'Apakah termasuk copywriting?', answer: 'Ya, copywriter kami yang handle headline, body text, dan CTA. Anda tinggal review dan approve.' },
-            { question: 'Apakah ada A/B testing?', answer: 'Bisa. Setup 2-3 variasi headline/CTA, lalu test mana yang convert lebih tinggi.' },
-            { question: 'Apakah bisa integrasi dengan WhatsApp?', answer: 'Ya, default semua landing page kami ada WhatsApp button yang langsung chat ke nomor bisnis Anda.' }
-        ]}
     breadcrumb={[
         { name: "Beranda", url: "https://www.beriklan.co.id/" },
         { name: "Jasa Pembuatan Landing Page", url: "https://www.beriklan.co.id/jasa-pembuatan-landing-page/" }
@@ -439,7 +435,7 @@ import ServiceArticleLinks from '../components/ServiceArticleLinks.astro';
 
 
     <!-- ====================== PAA (People Also Ask) ====================== -->
-    <PAASection service="jasa-pembuatan-landing-page" pageUrl="https://beriklan.co.id/jasa-pembuatan-landing-page/" />
+    <PAASection service="jasa-pembuatan-landing-page" pageUrl="https://beriklan.co.id/jasa-pembuatan-landing-page/" faqs={faqs} />
 
     <RelatedServices items={relatedItems} pillarHref="/jasa-pembuatan-landing-page/pilar/" pillarLabel="Panduan Lengkap Pembuatan Landing Page" client:visible />
 
@@ -484,6 +480,18 @@ import ServiceArticleLinks from '../components/ServiceArticleLinks.astro';
     <ServiceArticleLinks service="jasa-pembuatan-landing-page" serviceName="Landing Page" limit={8} />
 
     <Footer />
+    <LocalSchema
+        type="service-only"
+        service={{
+            slug: SERVICE_SLUG,
+            name: SERVICE_NAME,
+            description: 'Jasa Landing Page profesional dengan copywriting, form WhatsApp, implementasi mobile-first, dan pixel tracking. Sekali bayar dengan hak pakai selamanya.',
+        }}
+        tiers={tiers}
+        howSteps={steps}
+        pageUrl="/jasa-pembuatan-landing-page/"
+        breadcrumbs={[["Beranda", "/"], ["Jasa Landing Page", "/jasa-pembuatan-landing-page/"]]}
+    />
 </Layout>
 
 <style>

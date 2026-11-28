@@ -5,7 +5,7 @@ Replaces the auto-generated sitemap from @astrojs/sitemap plugin with
 a hand-crafted split that maps to SEO strategy:
 
   1. sitemap-static.xml     - homepage, blog index, order, privacy, terms
-  2. sitemap-services.xml   - 10 main service pages (/jasa-*/)
+  2. sitemap-services.xml   - top-level service pages (/jasa-*/)
   3. sitemap-city.xml       - 250+ city service pages
   4. sitemap-pillar.xml     - 10 cluster/pillar hub pages
   5. sitemap-blog.xml       - 1966 blog posts
@@ -21,8 +21,8 @@ Reads dist/ to enumerate URLs (post-build). Idempotent.
 """
 import os, re, sys, json, datetime, glob
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-WEB = os.path.join(ROOT, 'web')
+# Script lives in web/scripts/, so web root = parent of scripts dir
+WEB = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIST = os.path.join(WEB, 'dist')
 SITE = 'https://beriklan.co.id'
 
@@ -85,16 +85,15 @@ def is_static(u):
     return u in ('/', '/blog/', '/order/', '/privacy-policy/', '/terms-of-service/') or re.match(r'^/kalkulator-[\w-]+/$', u) is not None
 
 def is_service(u):
-    # /jasa-*/ but not /jasa-*/something
-    # hide dulu landing page dari search (menu disederhanakan ke "Website" saja)
-    if u == '/jasa-pembuatan-landing-page/':
-        return False
+    # Top-level /jasa-*/ routes, including Landing Page.
     if re.match(r'^/jasa-[\w-]+/$', u):
         return True
     return False
 
 def is_city(u):
-    # /jasa-*/[city]/  OR  /jasa-*/[city]/pilar/ (no - the pillar ends in /pilar/)
+    # /jasa-*/[city]/  OR  /jasa-view-live/[platform]/[city]/ (2-level)
+    if re.match(r'^/jasa-view-live/[\w-]+/[\w-]+/$', u):
+        return True
     if re.match(r'^/jasa-[\w-]+/[\w-]+/$', u):
         return True
     return False
@@ -167,6 +166,22 @@ def lastmod_for(u, key):
         return lm
     return NOW
 
+def lastmod_key(value):
+    try:
+        parsed = datetime.datetime.fromisoformat(value.replace('Z', '+00:00'))
+    except (AttributeError, TypeError, ValueError):
+        return datetime.datetime.min.replace(tzinfo=datetime.timezone.utc)
+    if parsed.tzinfo is None:
+        parsed = parsed.replace(tzinfo=datetime.timezone.utc)
+    return parsed.astimezone(datetime.timezone.utc)
+
+def newest_lastmod(values):
+    valid = [value for value in values if value]
+    return max(valid, key=lastmod_key) if valid else NOW
+
+child_lastmod = {}
+news_lastmod = newest_lastmod(slug_lastmod.values())
+
 PRIORITY = {
     'static': '1.0',
     'services': '0.9',
@@ -211,8 +226,13 @@ def build_index_xml():
         if buckets[k]:
             parts.append('  <sitemap>')
             parts.append(f'    <loc>{xml_escape(SITE + f"/sitemap-{k}.xml")}</loc>')
-            parts.append(f'    <lastmod>{NOW}</lastmod>')
+            parts.append(f'    <lastmod>{child_lastmod[k]}</lastmod>')
             parts.append('  </sitemap>')
+    # News sitemap — served by Worker (dynamic D1 query for recent published posts).
+    parts.append('  <sitemap>')
+    parts.append(f'    <loc>{xml_escape(SITE + "/news.xml")}</loc>')
+    parts.append(f'    <lastmod>{news_lastmod}</lastmod>')
+    parts.append('  </sitemap>')
     parts.append('</sitemapindex>')
     return '\n'.join(parts) + '\n'
 
@@ -233,6 +253,7 @@ for k, urls in buckets.items():
     path = os.path.join(DIST, f'sitemap-{k}.xml')
     with open(path, 'w') as f:
         f.write(build_sitemap_xml(urls, k))
+    child_lastmod[k] = newest_lastmod(lastmod_for(u, k) for u in urls)
     written.append((k, len(urls), path))
 
 # Write sitemap-index.xml
@@ -248,7 +269,7 @@ with open(sitemap_xml_path, 'w') as f:
 print('=== Written ===')
 for k, n, p in written:
     print(f'  sitemap-{k}.xml: {n} URLs')
-print(f'  sitemap-index.xml: {len(written)} sitemaps referenced')
+print(f'  sitemap-index.xml: {len(written) + 1} sitemaps referenced')
 print(f'  sitemap.xml: alias of sitemap-index.xml')
 
 # Remove old default @astrojs/sitemap output (sitemap-0.xml, sitemap-tag.xml, etc.)

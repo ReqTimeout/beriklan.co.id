@@ -253,14 +253,18 @@ const waLink = "https://wa.me/62811919328?text=Halo%20Beriklan%2C%20saya%20terta
     <Footer />
 
     <LocalSchema
-        pageType="service"
+        type="service-only"
         title={PILLAR_TITLE}
-        description={PILLAR_INTRO.slice(0, 160)}
-        url={`https://beriklan.co.id/${SERVICE_SLUG}/pilar/`}
-        serviceSlug={SERVICE_SLUG}
+        service={SERVICE_DATA}
         tiers={SERVICE_DATA && SERVICE_DATA.tiers ? SERVICE_DATA.tiers : []}
         faqs={FAQS}
         howSteps={[]}
+        pageUrl="/jasa-iklan-google/pilar/"
+        breadcrumbs={[
+            ["Beranda", "/"],
+            [SERVICE_NAME, "/jasa-iklan-google/"],
+            ["Panduan Lengkap", "/jasa-iklan-google/pilar/"]
+        ]}
         testimonials={[]}
     />
 </Layout>

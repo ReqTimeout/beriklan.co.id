@@ -457,7 +457,7 @@ const serviceTestimonials = ${testimonials_json};
                 </div>
                 <div class="trust-item-dark" style="animation-delay: 240ms;">
                     <div class="trust-icon-dark">🔄</div>
-                    <h3 class="trust-title-dark">Tanpa minimum contract</h3>
+                    <h3 class="trust-title-dark">Tanpa kontrak minimum</h3>
                     <p class="trust-desc-dark">Sistem kerja bulanan. Anda bebas memutuskan untuk lanjut atau berhenti setiap saat.</p>
                 </div>
             </div>

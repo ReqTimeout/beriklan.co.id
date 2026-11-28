@@ -92,13 +92,6 @@ import ServiceArticleLinks from '../components/ServiceArticleLinks.astro';
 ---
 
 <Layout title="Jasa Iklan Instagram Ads Terpercaya — Beriklan" description="Stories, Reels, Feed Ads — semuanya bisa Anda dapatkan. Tim bersertifikat Meta, creative disesuaikan dengan audiens Indonesia. Mulai Rp 1,75 juta per 30 hari, garansi transparan. Diskusi strategi gratis via WhatsApp." canonical="https://beriklan.co.id/jasa-iklan-instagram/"
-    faq={[
-            { question: 'Berapa biaya Instagram Ads?', answer: 'Mulai dari Rp 1.750.000 per 30 hari. Sudah termasuk setup story ads, reels ads, feed ads, dan optimasi.' },
-            { question: 'Format iklan apa saja?', answer: 'Story Ads, Reels Ads, Feed Ads, Explore Ads, Shop Ads. Semua format Instagram tersedia.' },
-            { question: 'Target audience Instagram Ads yang ideal?', answer: 'Bisa custom interest, lookalike audience dari customer database, atau interest-based (fashion, beauty, fitness, dll).' },
-            { question: 'Apakah Instagram Ads efektif untuk UMKM?', answer: 'Sangat efektif. Instagram 80% pengguna Indonesia aktif di platform. Cocok untuk fashion, F&B, beauty, jasa profesional.' },
-            { question: 'Berapa lama hasil Instagram Ads?', answer: 'Story Ads mulai tayang 24 jam. Reels Ads bisa viral dalam 1-2 minggu. Lead optimal di bulan ke-2.' }
-        ]}
     breadcrumb={[
         { name: "Beranda", url: "https://www.beriklan.co.id/" },
         { name: "Jasa Iklan Instagram", url: "https://www.beriklan.co.id/jasa-iklan-instagram/" }
@@ -454,7 +447,7 @@ import ServiceArticleLinks from '../components/ServiceArticleLinks.astro';
 
 
     <!-- ====================== PAA (People Also Ask) ====================== -->
-    <PAASection service="jasa-iklan-instagram" pageUrl="https://beriklan.co.id/jasa-iklan-instagram/" />
+    <PAASection service="jasa-iklan-instagram" pageUrl="https://beriklan.co.id/jasa-iklan-instagram/" faqs={faqs} />
 
     <RelatedServices items={relatedItems} pillarHref="/jasa-iklan-instagram/pilar/" pillarLabel="Panduan Lengkap Iklan Instagram" client:visible />
 

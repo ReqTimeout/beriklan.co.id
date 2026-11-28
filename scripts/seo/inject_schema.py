@@ -54,7 +54,7 @@ def gen_localbusiness(city: dict[str, Any], services: list[str] = None, page_url
         "name": f"Beriklan Digital Agency — {city['name']}",
         "image": "https://beriklan.co.id/logoweb.webp",
         "url": f"https://beriklan.co.id{base_url if False else base_id}",
-        "telephone": "+62-81-1919-328",
+        "telephone": "+62811919328",
         "email": "info@beriklan.co.id",
         "priceRange": "Rp 12.000 - Rp 175.000",
         "address": {
@@ -73,7 +73,7 @@ def gen_localbusiness(city: dict[str, Any], services: list[str] = None, page_url
         "openingHoursSpecification": hours,
         "contactPoint": {
             "@type": "ContactPoint",
-            "telephone": "+62-81-1919-328",
+            "telephone": "+62811919328",
             "contactType": "customer service",
             "areaServed": ["ID", "MY", "SG"],
             "availableLanguage": ["Indonesian", "English", "Malay"]

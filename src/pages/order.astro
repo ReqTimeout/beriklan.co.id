@@ -10,9 +10,32 @@ import { MessageCircle, Mail, MapPin, Phone, Clock, Sparkles, ArrowRight } from 
 const waLink = "https://wa.me/62811919328?text=Halo%20Beriklan%2C%20saya%20ingin%20berdiskusi%20mengenai%20kebutuhan%20digital%20marketing%20untuk%20bisnis%20saya.";
 const phoneLink = "tel:+62811919328";
 const mailLink = "mailto:info@beriklan.co.id?subject=Konsultasi%20Digital%20Marketing";
+const orderFaqs = [
+    { q: 'Bagaimana sesi konsultasi awal berjalan?', a: 'Sesi konsultasi awal dilakukan via WhatsApp atau video call. Kami ingin memahami kebutuhan Anda terlebih dahulu sebelum membahas paket dan harga.' },
+    { q: 'Apakah saya harus commit setelah konsultasi?', a: 'Tidak ada kewajiban. Setelah konsultasi, kami kirimkan rekomendasi tertulis via email. Anda bebas memutuskan untuk lanjut atau tidak — tanpa tekanan.' },
+    { q: 'Berapa lama respon WhatsApp?', a: 'Pada jam kerja (Senin-Sabtu, 09.00-18.00 WIB), kami merespons dalam 1 jam. Di luar jam kerja, kami balas di pagi hari berikutnya.' },
+    { q: 'Bisa meeting langsung di kantor Bandung?', a: 'Bisa, dengan janji terlebih dahulu. Meeting online via video call adalah opsi yang lebih fleksibel dan efisien bagi banyak klien kami yang berada di luar kota.' },
+];
 ---
 
-<Layout title="Inquiry & Order Jasa Digital Marketing — Beriklan" description="Kirim kebutuhan campaign Anda. Hubungi tim Beriklan: WhatsApp 0811-919-328, email info@beriklan.co.id, atau gunakan form wizard di halaman ini." canonical="https://beriklan.co.id/order/">
+<Layout
+    title="Inquiry & Order Jasa Digital Marketing — Beriklan"
+    description="Kirim kebutuhan campaign Anda. Hubungi tim Beriklan: WhatsApp +62 811-9193-328, email info@beriklan.co.id, atau gunakan form wizard di halaman ini."
+    canonical="https://beriklan.co.id/order/"
+    faq={orderFaqs.map(item => ({ question: item.q, answer: item.a }))}
+    breadcrumb={[
+        { name: 'Beranda', url: 'https://beriklan.co.id/' },
+        { name: 'Inquiry & Order', url: 'https://beriklan.co.id/order/' },
+    ]}
+    service={{
+        name: 'Inquiry & Order Jasa Digital Marketing',
+        description: 'Konsultasi kebutuhan campaign digital marketing melalui WhatsApp, telepon, email, atau form wizard.',
+        url: 'https://beriklan.co.id/order/',
+        serviceType: 'Digital Marketing Consultation',
+        areaServed: 'Indonesia',
+        provider: { name: 'Beriklan.co.id', url: 'https://beriklan.co.id' },
+    }}
+>
 
     <Navbar client:only="svelte" />
     <StickyCTA client:only="svelte" />
@@ -65,7 +88,7 @@ const mailLink = "mailto:info@beriklan.co.id?subject=Konsultasi%20Digital%20Mark
                         <MessageCircle class="w-6 h-6" fill="currentColor" />
                     </div>
                     <p class="contact-label">WhatsApp</p>
-                    <p class="contact-value">+62 81-1919-328</p>
+                    <p class="contact-value">+62 811-9193-328</p>
                     <p class="contact-sub">Respon dalam 1 jam (jam kerja)</p>
                     <span class="contact-arrow">
                         <ArrowRight class="w-4 h-4" />
@@ -176,20 +199,20 @@ const mailLink = "mailto:info@beriklan.co.id?subject=Konsultasi%20Digital%20Mark
 
             <div class="max-w-3xl mx-auto space-y-3 reveal-stagger">
                 <div class="faq-item bg-white border border-gray-100 rounded-xl p-5 md:p-6 shadow-soft">
-                    <h3 class="font-display font-bold text-base md:text-lg text-ink mb-2">Bagaimana sesi konsultasi awal berjalan?</h3>
-                    <p class="text-sm md:text-base text-muted leading-relaxed">Sesi konsultasi awal dilakukan via WhatsApp atau video call. Kami ingin memahami kebutuhan Anda terlebih dahulu sebelum membahas paket dan harga.</p>
+                    <h3 class="font-display font-bold text-base md:text-lg text-ink mb-2">{orderFaqs[0].q}</h3>
+                    <p class="text-sm md:text-base text-muted leading-relaxed">{orderFaqs[0].a}</p>
                 </div>
                 <div class="faq-item bg-white border border-gray-100 rounded-xl p-5 md:p-6 shadow-soft" style="animation-delay: 80ms;">
-                    <h3 class="font-display font-bold text-base md:text-lg text-ink mb-2">Apakah saya harus commit setelah konsultasi?</h3>
-                    <p class="text-sm md:text-base text-muted leading-relaxed">Tidak ada kewajiban. Setelah konsultasi, kami kirimkan rekomendasi tertulis via email. Anda bebas memutuskan untuk lanjut atau tidak — tanpa tekanan.</p>
+                    <h3 class="font-display font-bold text-base md:text-lg text-ink mb-2">{orderFaqs[1].q}</h3>
+                    <p class="text-sm md:text-base text-muted leading-relaxed">{orderFaqs[1].a}</p>
                 </div>
                 <div class="faq-item bg-white border border-gray-100 rounded-xl p-5 md:p-6 shadow-soft" style="animation-delay: 160ms;">
-                    <h3 class="font-display font-bold text-base md:text-lg text-ink mb-2">Berapa lama respon WhatsApp?</h3>
-                    <p class="text-sm md:text-base text-muted leading-relaxed">Pada jam kerja (Senin-Sabtu, 09.00-18.00 WIB), kami merespons dalam 1 jam. Di luar jam kerja, kami balas di pagi hari berikutnya.</p>
+                    <h3 class="font-display font-bold text-base md:text-lg text-ink mb-2">{orderFaqs[2].q}</h3>
+                    <p class="text-sm md:text-base text-muted leading-relaxed">{orderFaqs[2].a}</p>
                 </div>
                 <div class="faq-item bg-white border border-gray-100 rounded-xl p-5 md:p-6 shadow-soft" style="animation-delay: 240ms;">
-                    <h3 class="font-display font-bold text-base md:text-lg text-ink mb-2">Bisa meeting langsung di kantor Bandung?</h3>
-                    <p class="text-sm md:text-base text-muted leading-relaxed">Bisa, dengan janji terlebih dahulu. Meeting online via video call adalah opsi yang lebih fleksibel dan efisien bagi banyak klien kami yang berada di luar kota.</p>
+                    <h3 class="font-display font-bold text-base md:text-lg text-ink mb-2">{orderFaqs[3].q}</h3>
+                    <p class="text-sm md:text-base text-muted leading-relaxed">{orderFaqs[3].a}</p>
                 </div>
             </div>
         </div>

@@ -137,14 +137,6 @@ import ServiceArticleLinks from '../components/ServiceArticleLinks.astro';
 ---
 
 <Layout title="Jasa Pembuatan Website — Landing Page, Compro, Toko Online, Custom SaaS | Beriklan" description="Lepas biaya marketplace. Website sendiri = margin 100% + data pelanggan di tangan Anda + SEO organik tanpa biaya per-klik. Landing Page mulai Rp 1,5jt (domain+hosting 1 tahun). Compro, Toko Online, Custom SaaS — diskusi scope via WhatsApp." canonical="https://beriklan.co.id/jasa-pembuatan-website/"
-    faq={[
-            { question: 'Kenapa butuh website kalau sudah jualan di Shopee/Tokopedia?', answer: 'Lepas biaya komisi 1–5% per transaksi, data pelanggan 100% milik Anda, dan brand bisa ranking di Google. Website sendiri = aset digital permanen yang Anda kendalikan.' },
-            { question: 'Berapa harga buat website?', answer: 'Landing Page mulai Rp 1.500.000 (termasuk domain + hosting 1 tahun). Company Profile, Toko Online, dan Custom SaaS harga disesuaikan kompleksitas — diskusi via WhatsApp untuk estimasi.' },
-            { question: 'Berapa lama pengerjaan website?', answer: 'Landing Page 7–10 hari. Company Profile 14–21 hari. Toko Online 21–30 hari. Custom SaaS per fase setelah workshop spec teknis.' },
-            { question: 'Apakah termasuk domain + hosting?', answer: 'Ya, semua paket sudah termasuk domain (.com/.id/.co.id) + hosting 1 tahun. Perpanjangan tahun berikutnya sekitar Rp 350rb–500rb/tahun.' },
-            { question: 'Bisa update konten sendiri setelah live?', answer: 'Company Profile & Toko Online termasuk CMS + 1 sesi training. Custom SaaS kode sumber diserahkan. Landing Page update via request tim.' },
-            { question: 'Apakah termasuk SEO optimization?', answer: 'Ya, semua paket SEO-friendly: meta tags, schema markup, sitemap, fast loading, mobile responsive, Google Search Console setup.' }
-        ]}
     breadcrumb={[
         { name: "Beranda", url: "https://www.beriklan.co.id/" },
         { name: "Jasa Pembuatan Website", url: "https://www.beriklan.co.id/jasa-pembuatan-website/" }
@@ -544,7 +536,7 @@ import ServiceArticleLinks from '../components/ServiceArticleLinks.astro';
 
 
     <!-- ====================== PAA (People Also Ask) ====================== -->
-    <PAASection service="jasa-pembuatan-website" pageUrl="https://beriklan.co.id/jasa-pembuatan-website/" />
+    <PAASection service="jasa-pembuatan-website" pageUrl="https://beriklan.co.id/jasa-pembuatan-website/" faqs={faqs} />
 
     <RelatedServices items={relatedItems} pillarHref="/jasa-pembuatan-website/pilar/" pillarLabel="Panduan Lengkap Pembuatan Website" client:visible />
 

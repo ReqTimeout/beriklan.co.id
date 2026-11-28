@@ -4,13 +4,18 @@
   "version": "0.0.1",
   "scripts": {
     "dev": "astro dev",
-    "build": "python3 scripts/gen_keyword_stats.py && node scripts/embed_redirects.mjs && astro build && node scripts/sitemap_per_type.js",
-    "preview": "astro preview",
-    "astro": "astro",
-    "sitemap": "node scripts/sitemap_per_type.js",
     "prebuild": "node scripts/generate_build_meta.mjs",
     "pretest:build-meta": "node scripts/generate_build_meta.mjs",
-    "test:build-meta": "node --test tests/build-meta.test.mjs"
+    "test:build-meta": "node --test tests/build-meta.test.mjs",
+    "build": "python3 scripts/gen_keyword_stats.py && node scripts/embed_redirects.mjs && astro build && python3 scripts/build_sitemaps.py && python3 scripts/validate_local_schema.py && python3 scripts/validate_sitemaps.py",
+    "preview": "astro preview",
+    "pretest:source-policy": "node scripts/generate_build_meta.mjs",
+    "test:source-policy": "node --test tests/p4ef-worker.test.mjs tests/p4ef-source-policy.test.mjs && python3 scripts/test_validate_local_schema.py && python3 ../scripts/test_offer_contract.py OfferContractTests",
+    "test:sitemaps": "python3 scripts/test_validate_sitemaps.py",
+    "astro": "astro",
+    "sitemap": "python3 scripts/build_sitemaps.py",
+    "validate:local-schema": "python3 scripts/validate_local_schema.py",
+    "validate:sitemaps": "python3 scripts/validate_sitemaps.py"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.3",

@@ -95,13 +95,6 @@ import ServiceArticleLinks from '../components/ServiceArticleLinks.astro';
     title="Jasa Iklan Facebook Ads #1 Indonesia — Beriklan"
     description="Iklan Facebook yang menghasilkan leads & sales, bukan cuma impressions. Target presisi, creative teruji, ROAS terukur. 9 tahun mengelola Meta Ads untuk UMKM & bisnis Indonesia. Hubungi kami untuk konsultasi."
     canonical="https://beriklan.co.id/jasa-iklan-facebook/"
-    faq={[
-        { question: "Berapa biaya iklan Facebook Ads?", answer: "Paket Beriklan mulai dari Rp 1.750.000 per 30 hari (Standart) dan Rp 3.750.000 per 30 hari (Business). Sudah termasuk biaya ad spend, setup campaign, dan optimasi rutin. Tidak ada kontrak minimum." },
-        { question: "Apa bedanya paket Standart dan Business?", answer: "Paket Standart cocok untuk UMKM dengan 1-2 campaign aktif dan targeting sederhana. Paket Business untuk bisnis yang butuh multiple campaigns (Facebook + Instagram), advanced audience targeting, A/B testing, dan laporan lebih detail mingguan." },
-        { question: "Berapa lama hasil iklan Facebook kelihatan?", answer: "Iklan mulai muncul dalam 24 jam setelah setup. Lead pertama biasanya masuk minggu pertama. Untuk hasil optimal, optimal campaign di bulan pertama, scale up di bulan ke-2." },
-        { question: "Apakah tim Beriklan Certified Meta Business Partner?", answer: "Ya. Tim kami Meta Business Partner bersertifikat, dengan akses langsung ke support Meta dan best practice terbaru dari platform." },
-        { question: "Bagaimana cara tracking leads dari Facebook Ads?", answer: "Kami setup Meta Pixel di website Anda, integrasi dengan WhatsApp button click, dan form submission tracking. Semua leads ter-record di dashboard Meta Ads Manager + laporan mingguan ke Anda." },
-    ]}
     breadcrumb={[
         { name: "Beranda", url: "https://www.beriklan.co.id/" },
         { name: "Jasa Iklan Facebook", url: "https://www.beriklan.co.id/jasa-iklan-facebook/" }
@@ -454,7 +447,7 @@ import ServiceArticleLinks from '../components/ServiceArticleLinks.astro';
     <!-- ====================== RELATED SERVICES ====================== -->
     
     <!-- ====================== PAA (People Also Ask) ====================== -->
-    <PAASection service="jasa-iklan-facebook" pageUrl="https://beriklan.co.id/jasa-iklan-facebook/" />
+    <PAASection service="jasa-iklan-facebook" pageUrl="https://beriklan.co.id/jasa-iklan-facebook/" faqs={faqs} />
 
     <RelatedServices items={relatedItems} pillarHref="/jasa-iklan-facebook/pilar/" pillarLabel="Panduan Lengkap Iklan Facebook" client:visible />
 

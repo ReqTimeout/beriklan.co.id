@@ -4588,7 +4588,7 @@ async function handleLlmsTxt(request, env) {
 
 > Agency performance marketing Indonesia berbasis Bandung sejak 2016. Mengelola campaign iklan Meta (Facebook/Instagram), Google Ads, TikTok Ads, YouTube Ads, dan pembuatan landing page untuk UMKM & bisnis menengah Indonesia. Konsultasi via WhatsApp, laporan mingguan, dashboard real-time.
 
-Kontak: WhatsApp +62 811-919-328 · https://beriklan.co.id/order/
+Kontak: WhatsApp +62 811-9193-328 · https://beriklan.co.id/order/
 
 ## Layanan Utama
 
@@ -4618,10 +4618,10 @@ A: UMKM & bisnis menengah Indonesia, budget iklan Rp 5-50 juta/bulan. Cocok untu
 A: Tiga hal: (1) akses penuh ke akun iklan klien, bukan lewat dashboard agency; (2) laporan mingguan bahasa manusia, bukan PDF generik; (3) diagnostik dulu, baru strategi — tidak langsung eksekusi.
 
 **Q: Apakah ada kontrak minimum?**
-A: Kontrak minimum 3 bulan untuk paket manajemen (supaya ada waktu audit + optimasi). Tidak ada kontrak minimum untuk paket setup saja.
+A: Tidak ada kontrak minimum. Paket manajemen bekerja per bulan, dengan evaluasi hasil secara rutin dan opsi berhenti tanpa penalti.
 
 **Q: Bagaimana cara konsultasi?**
-A: WhatsApp +62 811-919-328 (respon 1 jam jam kerja 09:00-17:00 WIB). Sesi konsultasi gratis 30 menit via chat atau call.
+A: WhatsApp +62 811-9193-328 (respon 1 jam jam kerja 09:00-17:00 WIB). Sesi konsultasi gratis 30 menit via chat atau call.
 
 ## Blog & Panduan
 
@@ -4653,7 +4653,7 @@ async function handleLlmsFullTxt(request, env) {
 
 > Generated: ${new Date().toISOString()}
 > Senior performance marketing partner sejak 2016. Bandung, Indonesia.
-> Email: info@beriklan.co.id · WhatsApp: +62 811-919-328
+> Email: info@beriklan.co.id · WhatsApp: +62 811-9193-328
 
 ## Quick Facts
 - Founded: 2016
@@ -4695,10 +4695,10 @@ A: Setelah akun Meta/Google/TikTok diberikan akses, campaign bisa live dalam 1-3
 A: Tiga hal: (1) akses penuh ke akun iklan klien (bukan lewat dashboard agency); (2) laporan mingguan dalam bahasa manusia; (3) diagnostik dulu baru strategi — bukan langsung eksekusi.
 
 **Q: Apakah ada kontrak minimum?**
-A: Ya, kontrak minimum 3 bulan untuk paket manajemen (agar ada waktu audit + optimasi). Tidak ada kontrak minimum untuk paket setup saja.
+A: Tidak ada kontrak minimum. Paket manajemen bekerja per bulan, dengan evaluasi hasil secara rutin dan opsi berhenti tanpa penalti.
 
 **Q: Bagaimana cara konsultasi pertama?**
-A: Via WhatsApp +62 811-919-328. Respon dalam 1 jam (jam kerja 09:00-17:00 WIB). Sesi konsultasi gratis 30 menit.
+A: Via WhatsApp +62 811-9193-328. Respon dalam 1 jam (jam kerja 09:00-17:00 WIB). Sesi konsultasi gratis 30 menit.
 
 `;
 
@@ -11106,7 +11106,7 @@ ${stepsHTML}
 <p style="margin:0 0 4px;color:#fff;font-weight:700;font-size:13px;">Beriklan Digital Agency</p>
 <p style="margin:0 0 4px;">Performance Marketing Partner sejak 2016</p>
 <p style="margin:0 0 4px;">Jl. Arcamanik Endah No.76, Bandung 40195</p>
-<p style="margin:0 0 4px;"><a href="mailto:info@beriklan.co.id" style="color:#fbbf24;text-decoration:none;">info@beriklan.co.id</a> &middot; +62 81-1919-328</p>
+<p style="margin:0 0 4px;"><a href="mailto:info@beriklan.co.id" style="color:#fbbf24;text-decoration:none;">info@beriklan.co.id</a> &middot; +62 811-9193-328</p>
 <p style="margin:10px 0 0;"><a href="{{unsubscribe_url}}" style="color:#94a3b8;text-decoration:underline;">Berhenti berlangganan</a></p>
 </td></tr>
 
@@ -11183,29 +11183,48 @@ const EMAIL_TEMPLATE_DEFAULTS = [
  }
 
  // ─── WhatsApp number sanitization ────────────────────────────────
- // Nomor resmi: wa.me/62811919328 (+62 811-919-328). Konten AI sering menulis
+ // Nomor resmi: wa.me/62811919328 (+62 811-9193-328). Konten AI sering menulis
  // placeholder (0812-3456-7890, 6281234567890, api.whatsapp.com/send?phone=..., typo
  // 628119193288, dsb). Sanitasi dipanggil di render + publish agar SEMUA halaman
  // konsisten ke nomor benar.
  const WA_CORRECT_LINK = "62811919328";
- const WA_CORRECT_TEXT = "+62 811-919-328";
+ const WA_CORRECT_TEXT = "+62 811-9193-328";
+ const WA_CORRECT_SCHEMA = "+62811919328";
  const WA_WRONG = [
    "6281234567890", "628119193288", "6281385555555", "6281388574212",
    "6281333333333", "6281388888888", "6281212345678", "628123456789",
    "6281234567", "081234567890",
  ];
+ const WA_MALFORMED_TEXTS = [
+   "+62 81-1919-328", "+62-81-1919-328", "+62-811-9193-328",
+   "+62 811-919-328", "081-1919-328", "0811-919-328",
+ ];
+ const WA_PHONE_VARIANTS = [
+   WA_CORRECT_SCHEMA, WA_CORRECT_TEXT, "0811-9193-328", ...WA_MALFORMED_TEXTS,
+ ];
  function sanitizeWaNumber(html) {
    if (!html || typeof html !== "string") return html;
    let out = html;
-   // link variants (wa.me / api.whatsapp.com/send?phone=)
+   // link variants (wa.me / api.whatsapp.com/send?phone= / tel:)
    for (const w of WA_WRONG) {
      out = out.split(`wa.me/${w}`).join(`wa.me/${WA_CORRECT_LINK}`);
      out = out.split(`send?phone=${w}`).join(`send?phone=${WA_CORRECT_LINK}`);
    }
+   for (const value of WA_PHONE_VARIANTS) {
+     out = out.split(`tel:${value}`).join(`tel:${WA_CORRECT_SCHEMA}`);
+     const escaped = value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+     out = out.replace(
+       new RegExp(`(["']telephone["']\\s*:\\s*["'])${escaped}(["'])`, "g"),
+       `$1${WA_CORRECT_SCHEMA}$2`,
+     );
+   }
    // display text variants
    out = out.replace(/0812[- ]?3456[- ]?7890/g, WA_CORRECT_TEXT);
-   out = out.replace(/>081234567890</g, `>0811-919-328<`);
+   out = out.replace(/>081234567890</g, `>${WA_CORRECT_TEXT}<`);
    out = out.replace(/>6281234567890</g, `>${WA_CORRECT_TEXT}<`);
+   for (const value of WA_MALFORMED_TEXTS) {
+     out = out.split(value).join(WA_CORRECT_TEXT);
+   }
    return out;
  }
 
@@ -13878,16 +13897,18 @@ async function handleBlogSitemap(request, env, ctx) {
     const posts = await env.DB.prepare("SELECT slug, iso_date FROM posts_meta ORDER BY iso_date DESC").all();
     const drafts = await env.DB.prepare("SELECT slug, committed_at FROM generated_drafts WHERE status='committed'").all();
     const urls = [];
+    const seenSlugs = new Set();
     const isJunkSlug = (s) => /^(seed|exp)-/.test(s || '');
+    const addUrl = (slug, lastmod) => {
+      if (!slug || isJunkSlug(slug) || seenSlugs.has(slug)) return;
+      seenSlugs.add(slug);
+      urls.push({ loc: slug, lastmod });
+    };
     for (const p of (posts.results || [])) {
-      if (isJunkSlug(p.slug)) continue; // artifact keyword_queue.id — URL /blog/seed-xxx/ 404/duplikat
-      urls.push({ loc: p.slug, lastmod: p.iso_date });
+      addUrl(p.slug, p.iso_date);
     }
     for (const d of (drafts.results || [])) {
-      if (isJunkSlug(d.slug)) continue;
-      if (!urls.find(u => u.loc === d.slug)) {
-        urls.push({ loc: d.slug, lastmod: d.committed_at });
-      }
+      addUrl(d.slug, d.committed_at);
     }
     urls.sort((a, b) => (b.lastmod || '').localeCompare(a.lastmod || ''));
     const xml = `<?xml version="1.0" encoding="UTF-8"?>
@@ -13960,7 +13981,7 @@ ${rows.map(a => `  <url>
         <news:name>Beriklan.co.id</news:name>
         <news:language>id</news:language>
       </news:publication>
-      <news:publication_date>${escHtml((a.iso_date || '').slice(0, 16))}Z</news:publication_date>
+      <news:publicationDate>${escHtml((a.iso_date || '').slice(0, 16))}Z</news:publicationDate>
       <news:title>${escHtml(a.title || a.slug)}</news:title>
       ${a.service ? `<news:keywords>${escHtml(a.service)}${a.city ? ',' + escHtml(a.city) : ''},digital marketing,${escHtml(a.title || '').slice(0, 80)}</news:keywords>` : ''}
     </news:news>
@@ -14468,6 +14489,11 @@ async function renderBlogPost(slug, env) {
       }
     } catch {}
 
+    for (const field of ["title", "excerpt", "seo_title", "seo_description"]) {
+      if (typeof meta[field] === "string") meta[field] = sanitizeWaNumber(meta[field]);
+    }
+    if (typeof content?.content === "string") content.content = sanitizeWaNumber(content.content);
+
     // CTR-fix growth loop: SERP title/description override dari posts_meta (kalau sudah
     // di-rewrite handleGrowthCtrFix). H1 tetap judul asli — yang diubah hanya SERP snippet.
     const seoTitle = (meta.seo_title || "").trim();
@@ -14550,7 +14576,7 @@ async function renderBlogPost(slug, env) {
     const html = prefix + middle + suffix;
 
     return new Response(html, {
-      headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=3600" }
+      headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=3600", "X-Source": "d1" }
     });
   } catch (e) {
     console.error('renderBlogPost error:', e);

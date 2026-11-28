@@ -106,13 +106,6 @@ import ServiceArticleLinks from '../components/ServiceArticleLinks.astro';
 ---
 
 <Layout title="Jasa Digital Marketing Multi-Channel Indonesia — Beriklan" description="Satu tim untuk Meta Ads + Google Ads + TikTok + YouTube + Landing Page. Hemat 30% vs kelola sendiri 5 channel. 9 tahun pengalaman, sertifikat Meta & Google Partner. Hubungi kami untuk konsultasi." canonical="https://beriklan.co.id/jasa-digital-marketing/"
-    faq={[
-            { question: 'Berapa harga jasa digital marketing di Beriklan?', answer: 'Mulai dari Rp 2,5 juta per bulan. Paket sudah termasuk strategi, setup campaign multi-platform, dan laporan mingguan. Tidak ada kontrak minimum.' },
-            { question: 'Apa saja yang termasuk dalam layanan digital marketing?', answer: 'Setup campaign Facebook Ads, Instagram Ads, Google Ads, TikTok Ads. Optimasi mingguan, A/B testing creative, retargeting, dan laporan transparan.' },
-            { question: 'Berapa lama setup digital marketing?', answer: 'Setup awal 3-5 hari kerja. Campaign live dalam 1 minggu pertama. Optimasi rutin mingguan setelah launch.' },
-            { question: 'Apakah tim Beriklan bersertifikat?', answer: 'Ya, tim kami Meta Business Partner dan Google Partner bersertifikat. Akses langsung ke platform support.' },
-            { question: 'Bagaimana cara tracking hasil digital marketing?', answer: 'Kami setup GTM + GA4 + Meta Pixel di website. Anda bisa akses real-time dashboard + laporan mingguan via WhatsApp.' }
-        ]}
     breadcrumb={[
         { name: "Beranda", url: "https://www.beriklan.co.id/" },
         { name: "Jasa Digital Marketing", url: "https://www.beriklan.co.id/jasa-digital-marketing/" }
@@ -468,7 +461,7 @@ import ServiceArticleLinks from '../components/ServiceArticleLinks.astro';
 
 
     <!-- ====================== PAA (People Also Ask) ====================== -->
-    <PAASection service="jasa-digital-marketing" pageUrl="https://beriklan.co.id/jasa-digital-marketing/" />
+    <PAASection service="jasa-digital-marketing" pageUrl="https://beriklan.co.id/jasa-digital-marketing/" faqs={faqs} />
 
     <RelatedServices items={relatedItems} pillarHref="/jasa-digital-marketing/pilar/" pillarLabel="Panduan Lengkap Digital Marketing" client:visible />
 

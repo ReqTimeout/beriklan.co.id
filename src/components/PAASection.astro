@@ -12,8 +12,9 @@
 import paaData from '../data/paa-questions.json';
 import { ChevronDown } from 'lucide-svelte';
 
-const { service, pageUrl = "https://beriklan.co.id" } = Astro.props;
+const { service, pageUrl = "https://beriklan.co.id", faqs = [] } = Astro.props;
 const questions = paaData[service] || [];
+const schemaQuestions = [...faqs, ...questions];
 const sectionId = `paa-${service}`;
 ---
 {questions.length > 0 && (
@@ -45,19 +46,21 @@ const sectionId = `paa-${service}`;
                 </div>
             </div>
         </section>
-
-        <script type="application/ld+json" set:html={JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            "url": pageUrl,
-            "mainEntity": questions.map(item => ({
-                "@type": "Question",
-                "name": item.q,
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": item.a
-                }
-            }))
-        })} />
     </>
+)}
+
+{schemaQuestions.length > 0 && (
+    <script type="application/ld+json" set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "url": pageUrl,
+        "mainEntity": schemaQuestions.map(item => ({
+            "@type": "Question",
+            "name": item.q,
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": item.a
+            }
+        }))
+    })} />
 )}

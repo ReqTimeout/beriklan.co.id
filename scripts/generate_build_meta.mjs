@@ -28,6 +28,8 @@ const fallbackSourceFiles = [
   "scripts/embed_redirects.mjs",
   "scripts/sitemap_per_type.js",
   "scripts/build_sitemaps.py",
+  "scripts/validate_local_schema.py",
+  "scripts/validate_sitemaps.py",
 ];
 
 function git(args) {

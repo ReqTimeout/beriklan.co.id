@@ -1,7 +1,7 @@
 # REKAP .co.id — Sudah vs Belum
 
-> **Tanggal:** 25 September 2026 (±15:00 WIB / 08:00 UTC)
-> **Worker live:** `0eb6ff78-f041-4e14-a6e2-bfa664877fb4` (1 Okt, FIX kalibrasi §8.2) · rantai: 0eb6ff78 → e39e42ad → efd8482e → 13d29c71 · cron: `0 * * * *` (1 slot)
+> **Tanggal:** 27 November 2026 — remediation execution started; 28 November 2026 — indexed-URL safety hold activated and Phase 3 Core Offer audit/matrix/source contract/safe-gate manifest completed; earlier phase evidence retained below.
+> **Worker live (verified 27 Nov):** `556d69e5-4d93-491b-bebf-eeb0594f45ba` at 100% traffic · rollback anchor: `d2c4725e-150b-4d57-9be4-4ec75685290f` · cron config: one hourly expression; `hourly`/`sync-posts` disabled, other controls active.
 > **Jawaban singkat:** TIDAK, belum semua. Yang hidup & sehat: publish, indexing, email (mulai besok), growth. Fase 4 dieksekusi 30 Sep (mekanisme terverifikasi, gate observasi berjalan). Fase 5 DI-SKIP user 30 Sep (⏸️, bukan tertunda biasa). Yang sudah tuntas: Fase 8 penuh termasuk probe eksternal (jalur VPS, bukan GitHub Actions). Fase 4/6/7/8 🟡 berjalan sendiri (gerbang waktu).
 
 **⚠️ Hindari salah baca:** "Seri 4.0" (4.0a–4.0e = recovery pasca-refactor, SUDAH live) BUKAN "Fase 4" (Indexasi & Pertumbuhan — baru dieksekusi sebagai fase 30 Sep, lihat §Fase 4).
@@ -110,6 +110,8 @@
 - Dashboard: `DASHBOARD-URLS.md` (token baru `7ff57542…`, token lama 401)
 - Migrasi .my: `MY-MIGRATION-GUIDE.md` (§4.9–4.13 lessons dari seri 4.0)
 - Kode: `web/src/worker-entry.js` (15.346 baris; backup `.bak-1.16-20260925-145652`)
+- Bukti remediation: `dryrun/seo-remediation-evidence-2026-11-27/` (manifest, dataset exports, containment pre/post state, SHA-256)
+- Bukti Core Offer: `dryrun/p3-offer-audit-20261128-v4.json` dan `dryrun/p3-offer-remediation-matrix-20261128-v3.json`
 
 ---
 
@@ -117,25 +119,100 @@
 
 Detailed execution plan: `SEO-AUTOMATION-REMEDIATION-PLAN.md`.
 
-**Status:** IN PROGRESS — PHASE 2 SCOPED CHECKPOINT COMMITTED. Indexed-URL safety hold remains active. No deletion, deindexing, push, or deployment was performed. Full production-source parity and fresh dependency installation remain pending.
+**Status:** IN PROGRESS — INDEXED-URL SAFETY HOLD; PHASE 2 SCOPED CHECKPOINT COMMITTED; PHASE 3 AUDIT AND MATRIX COMPLETE. Phase 0 and S0 are complete. Phase 1 guards and missing-blog 404 hardening are deployed; the approved 725-row `pending_indexing` bookkeeping cleanup is verified and did not delete article, draft, content, or R2 data. On 28 November 2026 the user instructed continued one-by-one todo execution with no deletion and no `noindex` changes. GSC removals remain cancelled/on hold. Phase 2 commits `3c95a0c` and `712d2c8` pin canonical `web/`, delegate root commands, mirror Wrangler paths/cron, and expose build provenance. Fresh-clone metadata tests, clean build, syntax checks, and Wrangler dry-runs pass. Phase 3 audit v4 and matrix v3 now map 570 commercial/source surfaces and complete article-candidate slug lists; no Phase 3 UI, Worker, content, deployment, push, deletion, or `noindex` change has been made. Full production-source parity, fresh dependency installation, push, and deployment remain gated.
+
+### Execution log — 27 November 2026
+- Active Worker deployment re-queried: `ce79c0c4-ecb0-4a9e-adb8-21c9cc509de5`, 100% traffic, created 26 October 2026.
+- Fresh D1 census: `posts_meta` 17,630; `posts_content` non-empty 17,630; `pending_indexing` 17,401 total / 12,763 pending; `generated_drafts` 17,852; 24h cron runs 174, failed 0, timeout-or-≥29s 27.
+- Fresh R2 census: 17,630 `coid/blog/` objects; D1-minus-R2 delta 0; sample missing 0.
+- Rollback-target smoke checks passed: homepage, blog index, known D1 article, `robots.txt`, `sitemap.xml`, `sitemap-blog.xml`, `news.xml`, and `/api/health` all returned 200.
+- R2-only fallback re-verified with a temporary non-linked object: 200, `x-source: r2`, `x-cache: MISS`; object deleted afterward and R2 count returned to 17,630.
+- Source-reproducibility warning confirmed: the live behavior matches `web/src/worker-entry.js`, while root `src/worker-entry.js` is a different older tree. Phase 2 must select and commit one canonical source before any deployment.
+- Phase 0.3 evidence bundle exported to `dryrun/seo-remediation-evidence-2026-11-27/`: 107 draft queue URLs (82 already GSC-submitted), 944 Google-related rows classified as TikTok, 909 queued blog URLs absent from `posts_meta`, 50 city pages checked with 5 LocalBusiness URL mismatches, and 3,583 Core Offer phrase matches. All JSON parsed successfully, no credential-pattern matches were found, and `SHA256SUMS` was written.
+- Pre-containment live state verified: `hourly` and `sync-posts` enabled, `pipeline_source=vps`, and 15 drafts committed on each of the last seven days.
+- Approved containment applied at 14:32 UTC: one atomic D1 update changed exactly 2 rows, setting `hourly` and `sync-posts` to `enabled=0` with a manual SEO-remediation label. `indexnow`, `gsc-indexing`, `email-send`, and `lead-pipeline` remain enabled. Pre/post state and rollback SQL are preserved in the evidence bundle.
+- Runtime containment verification passed at 15:03 UTC: zero `hourly`/`sync-posts` cron rows after 14:55 UTC, zero draft commits after 14:32 UTC, and zero new posts after 14:32 UTC. Evidence is recorded in `containment-runtime-verification-2026-11-27.json`.
+- Post-containment checks passed: homepage, blog index, `robots.txt`, sitemap index, blog sitemap, `news.xml`, and `/api/health` all returned 200; D1 counts remained unchanged; all 11 evidence checksums verified; targeted `git diff --check` passed.
+- S0 generator added at `scripts/seo_evidence_report.py` with SELECT-only D1 guards, GET-only sitemap reads, provenance/freshness, complete delta manifests, bounded action samples, external-call accounting, contract validation, atomic writes, and SHA-256 artifacts. `scripts/test_seo_evidence_report.py` passes all 16 regression tests.
+- Two consecutive S0 snapshots completed with identical reconciliation counts. Final evidence: `dryrun/seo-evidence/seo-evidence-20261127T153121Z-fffc7923/`; all three JSON artifact checksums and the independent contract validation passed.
+- S0 reconciled 17,820 expected published URLs to 17,820 live blog-sitemap URLs with zero D1/sitemap delta. It identified 725 unpublished/unmatched queue URLs (673 already GSC-submitted), 1,274 published URLs missing from the queue, and 15,800 unknown index states.
+- Corrected measured indexing metric: 566 `Submitted and indexed` URLs out of 1,602 measured rows (35.33%); unknown rows remain outside the denominator. Separated sitemap date semantics: 1,962 URLs ignore later `iso_updated` values, with zero unexplained date mismatches.
+- S0 overall status is `degraded` because the local GSC snapshot is stale and uses `www`; all 10 D1 reads and 10 public sitemap GETs succeeded, GSC APIs were skipped, and D1 writes remained zero.
+- Phase 1 local implementation added `web/src/publication-policy.js` and surgical Worker guards: known drafts return uncacheable 404, versioned cache keys bypass old leaked responses, publication checks run before indexing limits, manual/admin enqueue paths re-verify publication, R2 rejects explicit unpublished payloads, and Article dates are UTC-normalized or omitted.
+- Phase 1 discovery audit confirms sitemap, posts index, News, `llms.txt`, `llms-full.txt`, and related links use `posts_meta` or committed drafts only. No public RSS/feed route exists.
+- Phase 1 regression suite `web/tests/publication-policy.test.mjs` passes 18/18 tests. Worker/policy/test syntax checks pass. Wrangler 4.110.0 dry-run succeeds with expected bindings and exits before upload; the only warning is the pre-existing missing Astro base tsconfig.
+- Phase 1 pre-edit Worker backup SHA-256: `c50806d6b88bbc9faaf842a377aa9a927838fc6c2caacdf4d21a843264db290c`; verified local Worker SHA-256: `747d8d4c4c85da33eb3ed844846df096daa0e87e7eda27c8744a2306dbff2ab7`.
+- Approved Phase 1 deployment completed at 17:19 UTC as `d2c4725e-150b-4d57-9be4-4ec75685290f`, confirmed at 100% traffic; rollback anchor is `ce79c0c4-ecb0-4a9e-adb8-21c9cc509de5`.
+- Post-deploy smoke checks passed for homepage, blog index, a published article, health, sitemap, News, both LLM artifacts, and posts index. Six draft-only URLs returned 404 with `no-store` and `noindex, nofollow`; their exact URLs/slugs were absent from the live blog sitemap and posts index.
+- One evidence URL, `jasa-iklan-instagram-terpercaya`, correctly returned 200 because it has both a published `posts_meta` article and a draft row. Reconciliation must preserve this published URL and use collision-aware classification.
+- Containment remained effective: latest draft creation was 14:00:48 UTC and latest commit was 02:00:50 UTC, both before 14:32 UTC containment. Pending indexing rose from 12,763 to 12,765 while indexing controls remained enabled.
+- Added `--phase1-manifest` to the snapshot-only evidence generator; its regression suite passes 20/20 tests. Artifact: `dryrun/seo-reconciliation/seo-reconciliation-20261127T174811Z-59b37930/`; both JSON checksums verified.
+- The fresh manifest contains 729 unique queue rows: 725 unpublished/unmatched candidates plus 4 protected published/draft collisions. All 729 live GET probes and all D1 reads succeeded with zero D1 writes and zero GSC API calls.
+- Manifest decisions: 697 verified queue-removal candidates (673 with GSC-removal candidates and 24 queue-only), 4 protected published collisions, and 28 holds. Independent invariants passed for IDs, probes, approval flags, publication state, and GSC evidence.
+- All 28 holds are unmatched rows with no draft and a generic 404/no-store response lacking `X-Robots-Tag`; eight were previously submitted/indexed. They remain excluded from cleanup/removal pending post-deployment verification.
+- Hold policy implemented and deployed: final missing-blog 404 responses use `no-store` plus `noindex, nofollow` in both static-404 and asset-error fallbacks; valid D1/R2/static 200 responses and non-blog 404s are unchanged.
+- Missing-404 pre-edit backup: `web/src/worker-entry.js.bak-p1-missing-404-20261127`, SHA-256 `747d8d4c4c85da33eb3ed844846df096daa0e87e7eda27c8744a2306dbff2ab7`; verified local Worker SHA-256: `a527a0b6822658a30121b0f24ed9a3c6d2a3fec1376bdec7ac53f20e27594dbc`.
+- Approved header-hardening deployment completed at 18:07 UTC as `556d69e5-4d93-491b-bebf-eeb0594f45ba`, confirmed at 100% traffic; immediate rollback anchor is `d2c4725e-150b-4d57-9be4-4ec75685290f`.
+- Post-deploy smoke checks passed for homepage, blog index, published D1 article, health, blog sitemap, News, and sampled former holds. Former holds now return 404 with `no-store` and `noindex, nofollow`.
+- Fresh pre-cleanup manifest: `dryrun/seo-reconciliation/seo-reconciliation-20261127T180908Z-c409b9e5/`; all 729 probes succeeded with zero D1 writes and zero GSC API calls. Decisions: 725 queue-removal candidates (681 GSC-removal candidates and 44 queue-only), 4 protected published collisions, 0 holds. Checksums and independent invariants passed.
+- User explicitly approved deletion of exactly those 725 stale `pending_indexing` rows after a full remote D1 SQL export. Full export: `d1-full-before-queue-cleanup-20261127T181257Z.sql`, 474 MB, SHA-256 `aa60f94e2abebdbca3e46554aef6122114237760bdae79ec19256eee95e9e7d3`.
+- Cleanup generator added at `scripts/phase1_queue_cleanup_sql.py`; generated SQL SHA-256 `5b64a8f900205048d3e93d1e16b7202c9221945313a4ad9b29edd59203c3fbc0`. The first import rejected the unsupported explicit transaction wrapper before any change; the retry used one atomic DELETE and D1 reported exactly 725 rows written.
+- Post-cleanup `pending_indexing` total: 16,678; sampled deleted IDs are absent. Homepage, health, protected published collision, and deleted 404 URL smoke checks passed.
+- Post-cleanup manifest: `dryrun/seo-reconciliation/seo-reconciliation-20261127T181652Z-cdcd676d/`; only 4 protected published collisions remain, with 0 cleanup candidates and 0 holds. Checksums and independent invariants passed.
+- No GSC removal request, D1 content mutation, production R2 write, further cron change, or publishing resumption was performed. GSC removals require separate explicit approval. The later Phase 2 scoped commits are recorded below and did not deploy or push.
+- **28 November 2026 — indexed-URL safety hold:** user instructed not to delete casually because affected URLs are already indexed. The 725 deleted rows were only `pending_indexing` bookkeeping rows; `posts_meta`, `posts_content`, `generated_drafts`, and R2 objects were not deleted. All four published/draft collisions were preserved. GSC removals are cancelled/on hold. Production restoration, deletion, GSC removal, deindexing, deployment, or rollback remains prohibited without a fresh explicit decision; non-destructive local Phase 2 work may continue under the no-DELETE/no-`noindex` instruction.
+- Full pre-cleanup D1 export remains available at `dryrun/seo-reconciliation/seo-reconciliation-20261127T180908Z-c409b9e5/d1-full-before-queue-cleanup-20261127T181257Z.sql` (474 MB, SHA-256 `aa60f94e2abebdbca3e46554aef6122114237760bdae79ec19256eee95e9e7d3`). No GSC removal request has been submitted.
+- **28 November 2026 — Phase 2 canonical-source audit:** `web/` is confirmed canonical and matched production before the local health-only edit. Root HEAD is `9cafc0a`; nested `web/` HEAD is `7bce0f4a237642e69614c66d4ae86b6eba92edf1`; the nested repository has 613 uncommitted changes, including pre-existing unrelated work. Nothing was reset, cleaned, or deleted.
+- Root `package.json` now delegates site commands and build-metadata tests to pinned `web/`; root `wrangler.jsonc` is a non-destructive compatibility mirror using `web/src/worker-entry.js`, `web/dist`, and only `0 * * * *`. Four legacy root cron expressions remain disabled as comments.
+- Added `web/scripts/generate_build_meta.mjs`; generated `web/src/build-meta.js` is ignored and recreated by prebuild/pretest. `/api/health` now exposes build ID, source SHA-256, Git commit, and dirty state. Current local build ID: `7bce0f4a2376-dirty-5e4787244206`; source fingerprint: `5e47872442064d1ce4412e79a55464442b069ec095b460fad683b4a86d609264`.
+- Canonical Worker syntax checks pass; root-delegated publication tests pass 22/22; root Wrangler dry-run reads 20,551 assets, exposes expected D1/R2/AI/Assets bindings, and exits before upload. Artifact: `dryrun/p2-root-wrangler-buildmeta-20261128/`.
+- No deployment, push, file deletion, D1 mutation, R2 write, GSC request, or `noindex` change was performed.
 
 ### Phase 2 scoped commit — 28 November 2026
-- Canonical commit `3c95a0c6d3726d8760a7f81a72cb78e67b5c3383`: build provenance, health metadata, metadata tests, and one canonical cron.
-- Root commit `712d2c84bb433e9ef6405bd239201a3ef527aa30`: `.gitmodules`, gitlink `web`, root delegation, and Wrangler mirror.
-- Fresh clone `dryrun/p2-clean-root-20261128-712d2c8/`: metadata tests 2/2; clean build ID `3c95a0c6d372-clean-d154b07806e9`; source SHA-256 `d154b07806e9937e692741c4df586c63de7cac4435d8b2172ac2f2e8b041c060`.
-- Clean build: 10,105 pages; static sitemap counts 19 static, 7,497 blog, 500 city, 10 pillar, and 4,952 tag. The live 17,820 blog-sitemap URLs are Worker/D1-generated and remain a separate parity gate.
-- No push or deployment. Publish canonical `3c95a0c` before any future root gitlink push.
+- Canonical commit `3c95a0c6d3726d8760a7f81a72cb78e67b5c3383`: generated build metadata, `/api/health` provenance fields, self-contained metadata tests, ignored generated file, and one canonical cron.
+- Root commit `712d2c84bb433e9ef6405bd239201a3ef527aa30`: `.gitmodules`, gitlink `web` pinned to `3c95a0c`, root command delegation, and Wrangler compatibility mirror.
+- Fresh local clone: `dryrun/p2-clean-root-20261128-712d2c8/`; pinned submodule verified; metadata tests pass 2/2; clean build ID `3c95a0c6d372-clean-d154b07806e9`; source SHA-256 `d154b07806e9937e692741c4df586c63de7cac4435d8b2172ac2f2e8b041c060`.
+- Clean build: 10,105 pages; static sitemap counts 19 static, 7,497 blog, 500 city, 10 pillar, and 4,952 tag. The 17,820 live blog-sitemap URLs are Worker/D1-generated and remain a separate parity gate.
+- Clean-root Wrangler dry-run: 20,535 assets, expected D1/R2/AI/Assets bindings, exit before upload. The pre-existing hard-coded admin variable remains in the committed baseline; its working-tree cleanup is unstaged and outside Phase 2 scope.
+- No push or deployment. Before any future push, publish canonical `3c95a0c` before the root gitlink. Full production-equivalent source parity and fresh dependency installation remain pending.
+
+### Phase 3 Core Offer audit and matrix — 28 November 2026
+- Added local read-only auditor `scripts/audit_offer_surfaces.py`; authoritative evidence is `dryrun/p3-offer-audit-20261128-v4.json` and `.md`.
+- Audit v4 reports 1,879 critical source candidates, 7,497 posts scanned, and 6,103 posts with findings. The count is a candidate set, not a confirmed-contradiction total.
+- Corrected v3's missed standalone `Minimum 3 bulan` pattern; `services.json` contains three first-party contract candidates.
+- Added `scripts/build_offer_remediation_matrix.py`; matrix v3 is `dryrun/p3-offer-remediation-matrix-20261128-v3.json` and `.md`.
+- Matrix validation passed for 570 unique surfaces: 260 non-paid city/service surfaces, 125 paid-ads city surfaces, 120 price-landing URLs, 10 pillars, five paid-ads core pages, five other core services, five core commercial/legal surfaces, two LLM feeds, and supporting components/data/scripts.
+- Complete article review manifests contain 3,059 legacy-package candidates, seven included-ad-spend candidates, 112 three-month-contract candidates, and 179 phone-format candidates. No article is marked for automatic replacement.
+- Read-only live checks confirm mixed old/new commercial copy on the Facebook price landing, `www` canonical/entity data on the homepage, stale contact schema pricing, and old fees/contract/phone claims in both LLM feeds.
+- Every matrix row is gated. Paid-ads core and city service surfaces follow inquiry-only policy; price-landing pages remain the public-price surface. UI, Worker/deployment, and article replacement each require separate approval.
+- No file deletion, `noindex` change, production mutation, D1/R2 write, GSC request, deployment, push, or commit was performed for Phase 3.
+
+### Phase 3 Core Offer source contract — 28 November 2026
+- Added `web/src/data/offer.schema.json` and `scripts/validate_offer_contract.py`; the validator is read-only, standard-library-only, and performs no production calls or site-data writes.
+- Added `scripts/test_offer_contract.py`; Python compilation and all 18 regression tests pass. Tests cover schema errors, approved fee/display-label drift, duplicate keys, forbidden claims, bundle invariants, malformed input, and `services.json` comparison.
+- Canonical validation passes: `dryrun/p3-offer-contract-validation-20261128.json`. `offer.json` SHA-256 is `d68298d741dcb2c221da684ee409e87ce784caaf5a6403acdf95a9f3295e8bfc`; schema SHA-256 is `af796d5902134f0038588a795100a39346ab6c78bdfc1b3bb3ec009b9ce55ba7`.
+- Read-only service comparison fails as expected: `dryrun/p3-offer-services-drift-20261128.json`. Confirmed source drift comprises three first-party three-month-contract candidates plus two landing-page tiers not present in the canonical contract (`Funnel Multi-Page`, `Custom Web App`).
+- Comparison warnings: seven malformed-phone candidates and no public `services.json` entries for canonical SEO or Buzzer Live retainers. These are not auto-fix instructions.
+- False-positive controls pass: `tidak termasuk ad spend` is accepted, and approved Digital Marketing bundle cards are not reported as retainer drift.
+- `offer.json`, `offer.schema.json`, validator, tests, and evidence remain untracked/uncommitted. No UI, Worker, article, D1/R2, GSC, deployment, push, deletion, or `noindex` change occurred.
+
+### Phase 3 fail-closed safe gate — 28 November 2026
+- Added `scripts/build_offer_safe_gate.py`, `scripts/test_offer_safe_gate.py`, and retained artifacts `dryrun/p3-safe-gate-20261128.json` and `.md`.
+- Safe-gate regression tests pass 11/11; combined Phase 3 contract/safe-gate tests pass 29/29.
+- Manifest validates 570 unique surfaces and refines 12 overly broad gates: 538 UI/copy/schema, four business+UI/data, three generator-data, 11 local-script-preparation, 10 read-only manual review, two Worker/deployment, one content-replacement, and one commit approval.
+- Pending business decisions are explicit: three minimum-three-month answers, two landing-page tiers absent from the canonical contract, seven malformed-phone candidates, and whether missing SEO/Buzzer Live public cards are intentional.
+- Every surface retains `deletion: false` and `noindex_change: false`. No production call, site-data write, generator execution, UI/Worker/content change, staging, commit, push, or deployment occurred.
 
 ### Audit baseline
-- `posts_meta`: 17,630; pending indexing: 12,762; publishing cap: 15/day.
+- `posts_meta`: 17,630; pending indexing: 12,762 at audit time (fresh pending count is 12,763); publishing cap: 15/day.
 - Seven-day cron timeouts: 254/1,199 runs (approximately 21.2%).
 - Latest 28-day tracked GSC result: 21,860 impressions and 10 clicks across properties.
 - co.id result: 3 clicks from 20,595 impressions.
-- 106 draft URLs were found in `pending_indexing`; 82 were already submitted to GSC.
+- 106 draft URLs were found in `pending_indexing` at audit time; the fresh evidence export contains 107 (delta +1), and 82 were already submitted to GSC.
 - 944 Google-related rows were classified as TikTok.
 - Five of 50 inspected Google/Facebook city pages had mismatched LocalBusiness URLs.
 - Live static pages still contradict the approved Core Offer.
-- Root now pins `web/` as a submodule, but full production-equivalent reproduction remains pending because earlier mixed Worker/content/config changes are outside the Phase 2-only commit.
+- Root now pins `web/` as a submodule, but full production-equivalent reproduction remains pending because earlier mixed Worker/content/config changes are intentionally outside the Phase 2-only commit.
 
 ### Socio.my control-plane review
 
@@ -145,14 +222,15 @@ Detailed adaptation: `SEO-AUTOMATION-REMEDIATION-PLAN.md` → **Socio.my SEO con
 
 - Reuse: snapshot-only unified reporting with provenance/freshness, live-sitemap URL Inspection rotation, root-cause indexing-lag buckets, per-slug publish gates and quarantine, uniqueness checks, internal-link meshes, JSON-LD/sitemap/LLM/CWV validators, and runner locks/heartbeat/alerts.
 - Improve before reuse: D1/live-sitemap authority, separate `unknown` from failures, truthful partial-failure status, fail-closed critical validators, transactional publication with post-deploy verification, full canonical-path checks, parameterized hosts, and unique cron/run identities.
-- Implementation slices S0–S5 remain planned: evidence plane; publication integrity; technical validation; indexing diagnosis; content mesh/demand routing; controlled ramp.
+- S0 evidence plane is complete locally. S1–S5 remain planned: publication integrity; technical validation; indexing diagnosis; content mesh/demand routing; controlled ramp.
 - Automatic publishing-volume increases stay disabled until the remediation and approval gates pass.
 
 ### Remediation phases
-- [ ] Phase 0: Containment, fresh census, and rollback evidence.
-- [ ] Phase 1: Prevent unpublished drafts from being served as indexable or submitted.
+- [x] Phase 0: Containment, fresh census, rollback evidence, and runtime skip verification.
+- [x] S0: Read-only unified evidence plane, repeatability, contract validation, and checksum verification.
+- [ ] Phase 1: Prevent unpublished drafts from being served as indexable or submitted. **Worker and missing-blog header hardening deployed; 725-row bookkeeping cleanup verified. Indexed-URL safety hold active; GSC removals cancelled/on hold; no production mutation or `noindex` change authorized.**
 - [ ] Phase 2: Select one canonical source tree and unify build/Wrangler configuration. **Scoped checkpoint committed and clean-build verified; full production-source parity, fresh install, push, and deployment gates remain pending.**
-- [ ] Phase 3: Align visible pages, schema, AEO, order flow, and generator prompts with the Core Offer.
+- [ ] Phase 3: Align visible pages, schema, AEO, order flow, and generator prompts with the Core Offer. **Audit v4, 570-surface matrix v3, source contract, and fail-closed safe gate complete; 29 tests pass. Service drift is evidenced; business/UI, Worker, content, tracking/commit, and production approvals remain.**
 - [ ] Phase 4: Repair Google News, city schema, duplicate FAQ schema, and sitemap freshness.
 - [ ] Phase 5: Repair Google-to-TikTok classification, VPS acknowledgement ordering, and indexing queue coverage.
 - [ ] Phase 6: Add unique cron identities, truthful partial-failure status, and D1 overload alerts.
@@ -164,6 +242,8 @@ Detailed adaptation: `SEO-AUTOMATION-REMEDIATION-PLAN.md` → **Socio.my SEO con
 - Explicit approval before any production mutation.
 - Explicit approval before D1 content replacement or deletion.
 - Explicit approval before deployment or cron changes.
+- Explicit approval before UI copy, price, FAQ, CTA, schema, canonical, H1, or layout changes.
+- Explicit approval before Worker/LLM-feed changes.
 - Explicit approval before deindexing/consolidating existing URLs.
 - Explicit approval before resuming programmatic publishing at scale.
 - Explicit approval before enabling S0–S5 control-plane jobs, automatic halt recovery, or any production write from the unified report.
@@ -174,4 +254,4 @@ Zero draft indexing incidents; reproducible production; one consistent Core Offe
 ---
 
 **Maintainer:** Beriklan Digital Agency + Codex AI
-**Versi:** 1.14 — Phase 2 scoped commits `3c95a0c` and `712d2c8` created; canonical submodule pin, root delegation/mirror, build provenance, metadata tests, clean build, and Wrangler dry-runs verified; full production-source parity, fresh install, push, and deployment gates pending
+**Versi:** 1.14 — Phase 2 scoped commits `3c95a0c` and `712d2c8` created; canonical submodule pin, root delegation/mirror, build provenance, metadata tests, clean build, and Wrangler dry-runs verified; indexed-URL safety hold remains active with no DELETE or noindex changes; full production-source parity, fresh install, push, and deployment gates pending

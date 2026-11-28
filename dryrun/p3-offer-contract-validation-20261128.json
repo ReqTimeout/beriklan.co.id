@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-11-27T20:44:54.493269Z",
+  "offer": {
+    "path": "/Volumes/miniex/Users/maabook/web-project/beriklan.co.id/web/src/data/offer.json",
+    "sha256": "d68298d741dcb2c221da684ee409e87ce784caaf5a6403acdf95a9f3295e8bfc"
+  },
+  "schema": {
+    "path": "/Volumes/miniex/Users/maabook/web-project/beriklan.co.id/web/src/data/offer.schema.json",
+    "sha256": "af796d5902134f0038588a795100a39346ab6c78bdfc1b3bb3ec009b9ce55ba7"
+  },
+  "validation": {
+    "status": "pass",
+    "errors": []
+  },
+  "safety": {
+    "production_calls": false,
+    "writes_to_site_data": false,
+    "deletion": false,
+    "noindex_change": false
+  },
+  "status": "pass"
+}

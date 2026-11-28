@@ -2,15 +2,15 @@
 
 ## Status
 
-**IN PROGRESS — PHASE 2 SCOPED CHECKPOINT COMMITTED; FULL PRODUCTION-SOURCE PARITY AND DEPLOYMENT GATES REMAIN**
+**IN PROGRESS — PHASE 2 SCOPED CHECKPOINT COMMITTED; PHASE 3 AUDIT, MATRIX, SOURCE CONTRACT, AND SAFE-GATE MANIFEST COMPLETE; IMPLEMENTATION AND PRODUCTION GATES REMAIN**
 
-**Document version:** 1.14 — Phase 2 scoped commits `3c95a0c` and `712d2c8` are verified from a fresh local clone. Full production-source parity, fresh dependency installation, push, and deployment remain gated.
+**Document version:** 1.17 — Phase 2 scoped commits are created and verified from a fresh local clone. The root repository pins canonical `web/` commit `3c95a0c`; root commit `712d2c8` adds the submodule and compatibility mirror. Phase 3 now has a repeatable Core Offer audit, a 570-surface remediation matrix, complete article-candidate slug manifests, a canonical offer schema, a read-only validator, 29 passing regression tests, validation/drift artifacts, and a fail-closed safe-gate manifest. The canonical offer passes; `services.json` drift remains explicit. No Phase 3 UI, Worker, content, deployment, `noindex`, deletion, staging, commit, or push change has been made. Full production-source parity, fresh dependency installation, live deployment, and the indexed-URL safety hold remain gated.
 
-The read-only socio.my SEO review is complete. Its reusable patterns and required improvements are documented below; no adaptation has been implemented.
+The read-only socio.my SEO review is complete. Its reusable patterns and required improvements are documented below. S0 is implemented and validated locally; no S0–S5 production job, automatic recovery, ramp, or write path has been enabled.
 
-This document records the confirmed findings from the read-only SEO automation audit and the required remediation sequence. It does not authorize production changes, D1 mutations, content replacement, deployment, or rollback.
+This document records the confirmed findings from the read-only SEO automation audit and the required remediation sequence. Phase 0 containment, the Phase 1 deployment-only change, the missing-blog header deployment, and the exact 725-row `pending_indexing` deletion were explicitly approved on 27 November 2026. The user subsequently halted further destructive or deindexing actions because affected URLs are already indexed, then instructed continued one-by-one todo execution with no deletion and no `noindex` changes. GSC removal requests, further production changes, D1 content mutations, deployment, restoration, deindexing, and rollback remain subject to fresh specific approval.
 
-The active Cloudflare Worker version observed during the audit was `ce79c0c4-ecb0-4a9e-adb8-21c9cc509de5`, created October 26, 2026. Re-verify the active version immediately before any live change.
+The initial Phase 1 rollback anchor was `ce79c0c4-ecb0-4a9e-adb8-21c9cc509de5`, created October 26, 2026. The initial Phase 1 deployment was `d2c4725e-150b-4d57-9be4-4ec75685290f`. The approved missing-blog header deployment is `556d69e5-4d93-491b-bebf-eeb0594f45ba`, confirmed at 100% traffic, with immediate rollback anchor `d2c4725e-150b-4d57-9be4-4ec75685290f`. Re-verify the active version immediately before any further live change.
 
 ## Business objective
 
@@ -42,11 +42,13 @@ SEO success must be measured by qualified organic demand and accurate commercial
 2. Do not deploy unless the canonical source builds and all verification gates pass.
 3. Record the active Wrangler version before every live change.
 4. Back up critical source and tracker files before editing.
-5. Do not perform mass D1 replacement or deletion without a separate explicit approval.
+5. Do not perform mass D1 replacement or deletion without a separate explicit approval; already-indexed URLs and their tracking rows are protected pending read-only verification.
 6. Preserve existing URLs, canonicals, and article dates unless a specific approved change requires otherwise.
 7. Keep the Worker blog-rendering contract intact, including the footer marker and D1/R2 fallback behavior.
 8. Use VPS cron for external monitoring; do not introduce GitHub Actions.
 9. Do not expose tokens or credentials in logs, commits, or documentation.
+10. While the indexed-URL safety hold is active, perform no deletion, restoration, GSC removal, deindexing, deployment, or rollback without fresh explicit approval.
+11. Under the current 28 November 2026 instruction, perform no `DELETE` and introduce no new or changed `noindex` behavior; local non-destructive Phase 2 work may continue.
 
 ---
 
@@ -54,31 +56,66 @@ SEO success must be measured by qualified organic demand and accurate commercial
 
 ### 0.1 Freeze unsafe scaling
 
-- [ ] Pause new programmatic publishing if operationally acceptable.
-- [ ] Keep indexing of valid published pages active.
-- [ ] Do not increase the daily publishing cap.
-- [ ] Record the current queue, draft, cron, D1, R2, and GSC baselines before mutation.
+- [x] Pause new programmatic publishing if operationally acceptable.
+- [x] Keep indexing of valid published pages active.
+- [x] Do not increase the daily publishing cap.
+- [x] Record the current queue, draft, cron, D1, R2, and GSC baselines before mutation.
 
 ### 0.2 Record rollback anchor
 
-- [ ] Re-query the active Worker deployment.
-- [ ] Save the active version ID in the execution log.
-- [ ] Verify that the rollback target serves the homepage, blog index, a known D1 article, a known R2-only article, `robots.txt`, sitemap endpoints, and `/api/health`.
-- [ ] Stop if the rollback target cannot be verified.
+- [x] Re-query the active Worker deployment.
+- [x] Save the active version ID in the execution log.
+- [x] Verify that the rollback target serves the homepage, blog index, a known D1 article, a known R2-only article, `robots.txt`, sitemap endpoints, and `/api/health`.
+- [x] Stop if the rollback target cannot be verified.
 
 ### 0.3 Preserve evidence
 
-- [ ] Export the 106 draft URLs currently present in `pending_indexing`.
-- [ ] Export the 82 draft URLs already marked `gsc_submitted`.
-- [ ] Export the 944 Google-related rows currently classified as TikTok.
-- [ ] Export the five confirmed city pages with mismatched LocalBusiness URLs.
-- [ ] Export contradictory Core Offer phrase matches before any content replacement.
+- [x] Export the 107 fresh draft URLs currently present in `pending_indexing` (106 at audit baseline).
+- [x] Export the 82 draft URLs already marked `gsc_submitted`.
+- [x] Export the 944 Google-related rows currently classified as TikTok.
+- [x] Export the five confirmed city pages with mismatched LocalBusiness URLs.
+- [x] Export contradictory Core Offer phrase matches before any content replacement.
 
 ### Exit criteria
 
-- No new programmatic articles are published during containment.
-- Rollback anchor is verified.
-- All affected URL and row sets are preserved outside production mutation paths.
+- [x] No new programmatic articles are published during containment; the 15:00 UTC runtime boundary produced no `hourly`/`sync-posts` runs, draft commits, or new posts.
+- [x] Rollback anchor is verified.
+- [x] All affected URL and row sets are preserved outside production mutation paths.
+
+**Execution evidence:** `dryrun/seo-remediation-evidence-2026-11-27/`. At 14:32 UTC, one approved D1 update disabled only `hourly` and `sync-posts`; indexing, email, lead, and monitoring jobs remained active. Rollback SQL is preserved with the pre/post state files. The read-only runtime verification at 15:03 UTC returned zero post-containment cron, draft, or publication rows and is recorded in `containment-runtime-verification-2026-11-27.json`.
+
+---
+
+## S0 — Read-only unified evidence plane
+
+### Implementation
+
+- [x] Add `scripts/seo_evidence_report.py` with SELECT-only D1 guards, GET-only public sitemap reads, source provenance/freshness, bounded action samples, external-call accounting, atomic local artifacts, and checksum generation.
+- [x] Add `scripts/test_seo_evidence_report.py`; all 16 local regression tests pass.
+- [x] Validate required metadata, status values, rate fields, action fields, bounded samples, call reconciliation, and zero-write guards before any artifact is written.
+- [x] Run two consecutive production snapshots without mutation and verify identical reconciliation counts.
+- [x] Verify all artifact SHA-256 checksums and independently revalidate the report contract.
+
+### Verified snapshot — 27 November 2026
+
+Evidence: `dryrun/seo-evidence/seo-evidence-20261127T153121Z-fffc7923/`.
+
+- Status: `degraded`; exit code `1` is expected because the local GSC snapshot is stale and uses the `www` property.
+- D1 sources: all 10 queries succeeded with `rows_written=0` and `changed_db=false`.
+- Public discovery: all 10 sitemap GETs succeeded; GSC Search Analytics and URL Inspection APIs were explicitly skipped.
+- Published corpus: 17,820 expected D1/committed-draft URLs and 17,820 live blog-sitemap URLs; D1-only delta 0; sitemap-only delta 0.
+- Indexing queue: 725 unpublished or unmatched URLs, including 673 already marked GSC-submitted; 1,274 published URLs missing from the queue.
+- Measured index state: 566 indexed of 1,602 measured rows (35.33%); 15,800 unknown rows remain excluded from the denominator.
+- Sitemap dates: 1,962 URLs use the publication date while D1 records a later `iso_updated`; zero unexplained date mismatches remain after separating publication and modification semantics.
+- Cron evidence: six `ok:true` responses contain nonempty errors; one shared `cron_name` covers five labels; seven-day timeout rate is 262/1,197 (21.89%).
+
+### Exit criteria
+
+- [x] The report is snapshot-only, repeatable, and cannot mutate D1, R2, queue state, cron settings, or deployments.
+- [x] Published URL counts reconcile between D1 and the live sitemap, with every delta explained.
+- [x] Unknown URLs are reported separately and excluded from measured index-rate denominators.
+- [x] Stale, missing, or degraded sources are explicit and prevent an `ok` overall status.
+- [ ] Refresh the canonical apex-domain GSC snapshot under the S3 approval gate.
 
 ---
 
@@ -86,26 +123,27 @@ SEO success must be measured by qualified organic demand and accurate commercial
 
 ### 1.1 Enforce publication status at the serving layer
 
-- [ ] Make `draft`, `needs_review`, and rejected content non-indexable.
-- [ ] Prefer HTTP 404 for draft URLs.
-- [ ] Use `noindex,follow` only when an authenticated preview requirement exists.
-- [ ] Ensure Article schema is never emitted with null publication or modification dates.
+- [x] Make `draft`, `needs_review`, and rejected content non-indexable.
+- [x] Prefer HTTP 404 for draft URLs.
+- [x] Use `noindex,follow` only when an authenticated preview requirement exists.
+- [x] Ensure Article schema is never emitted with null publication or modification dates.
 
 ### 1.2 Enforce publication status in discovery surfaces
 
-- [ ] Exclude drafts from `pending_indexing`.
-- [ ] Exclude drafts from all sitemaps.
-- [ ] Exclude drafts from `news.xml`.
-- [ ] Exclude drafts from RSS feeds.
-- [ ] Exclude drafts from `llms.txt` and `llms-full.txt`.
-- [ ] Exclude drafts from internal-link and related-article selection.
+- [x] Exclude drafts from `pending_indexing`.
+- [x] Exclude drafts from all sitemaps.
+- [x] Exclude drafts from `news.xml`.
+- [x] Exclude drafts from RSS feeds; no public RSS/feed route exists in the current Worker or source tree.
+- [x] Exclude drafts from `llms.txt` and `llms-full.txt`.
+- [x] Exclude drafts from internal-link and related-article selection.
 
 ### 1.3 Reconcile existing draft submissions
 
-- [ ] Remove or reset the 106 draft queue entries after verifying the serving response.
-- [ ] For the 82 already submitted draft URLs, apply `noindex` or 404 first.
-- [ ] Request removal only after the live response is verified.
-- [ ] Monitor GSC URL Inspection until the draft URLs are no longer indexable.
+- [x] Build a collision-aware read-only manifest for the 725 unpublished/unmatched queue candidates and verify every candidate's live response.
+- [x] Exclude four legitimate published/draft slug collisions from cleanup/removal; each correctly serves its published `posts_meta` article.
+- [x] Approve and execute queue cleanup for the 725 verified 404/no-store/noindex candidates: 681 with GSC removal candidates and 44 queue-only candidates.
+- [x] Approve and deploy the missing-blog 404 header policy, regenerate the read-only manifest, and resolve the prior 28 holds through live verification; the fresh manifest has zero holds.
+- [ ] Request GSC removals only for the approved verified set of 681 URLs, then monitor URL Inspection until those URLs are no longer indexable. **ON HOLD — do not execute under the 28 November 2026 indexed-URL safety instruction.**
 
 ### Acceptance criteria
 
@@ -114,40 +152,95 @@ SEO success must be measured by qualified organic demand and accurate commercial
 - Every indexable Article URL has valid dates.
 - Draft preview URLs return `noindex` or 404.
 
+### 1.4 Local implementation record — 27 November 2026
+
+- Added `web/src/publication-policy.js` as the shared publication rule for serving, R2 fallback, schema dates, discovery, and indexing.
+- Known unpublished blog slugs now return an uncacheable 404 before R2/static fallback; versioned cache keys bypass previously cached draft responses.
+- Publication predicates run before queue limits in daily indexing, IndexNow, GSC indexing, and URL inspection; JavaScript verification provides defense in depth.
+- Manual enqueue, admin resubmit, hourly generation, sync-posts, R2 backfill, and R2 payload status handling now require confirmed publication.
+- Article dates are normalized to UTC and omitted when invalid; D1 and R2 schema no longer emit null or empty date literals.
+- Added `web/tests/publication-policy.test.mjs`: 18 tests pass, covering serving, queues, GSC, IndexNow, R2, schema dates, sitemap, posts index, News, and LLM discovery.
+- `node --check` passes for the Worker, policy, and tests. Wrangler 4.110.0 dry-run succeeds with the expected D1/R2/AI/Assets bindings and exits before upload.
+- Pre-edit Worker backup: `web/src/worker-entry.js.bak-p1-publication-20261127`, SHA-256 `c50806d6b88bbc9faaf842a377aa9a927838fc6c2caacdf4d21a843264db290c`.
+- Verified local Worker SHA-256: `747d8d4c4c85da33eb3ed844846df096daa0e87e7eda27c8744a2306dbff2ab7`.
+- The approved deployment-only change was performed; no live D1 queue mutation, production R2 write, GSC removal request, further cron change, publishing resumption, or commit was performed.
+
+### 1.5 Production deployment record — 27 November 2026
+
+- Deployed Worker version: `d2c4725e-150b-4d57-9be4-4ec75685290f`, confirmed at 100% traffic. Rollback anchor: `ce79c0c4-ecb0-4a9e-adb8-21c9cc509de5`.
+- Post-deploy smoke checks passed for the homepage, blog index, published article, `/api/health`, sitemap, News, LLM artifacts, and posts index.
+- Six draft-only URLs returned HTTP 404 with `Cache-Control: no-store, max-age=0` and `X-Robots-Tag: noindex, nofollow`; their exact URLs/slugs were absent from the live blog sitemap and posts index.
+- `jasa-iklan-instagram-terpercaya` returned 200 because it has both a published `posts_meta` article and a draft row. This is correct publication precedence, not a draft leak; reconciliation must preserve the published URL.
+- Containment remained effective: latest draft creation was 14:00:48 UTC and latest commit was 02:00:50 UTC, both before the 14:32 UTC containment. The pending count moved from 12,763 to 12,765 while indexing controls remained enabled.
+- Production reconciliation remains pending: no queue cleanup, GSC removal request, D1 content mutation, publishing resumption, or commit has been performed.
+
+### 1.6 Read-only reconciliation manifest — 27 November 2026
+
+- Added `--phase1-manifest` to `scripts/seo_evidence_report.py`; the regression suite now passes 20/20 tests, including collision protection, verified-404 criteria, and hold behavior.
+- Artifact: `dryrun/seo-reconciliation/seo-reconciliation-20261127T174811Z-59b37930/`; `summary.json`, `manifest.json`, and `SHA256SUMS` were written and both checksums verified.
+- Fresh snapshot: 17,630 `posts_meta` rows, 17,852 draft rows, and 17,403 queue rows. All three D1 reads and all 729 live GET probes succeeded; D1 writes and GSC API calls remained zero.
+- Manifest entries: 729 total = 725 unpublished/unmatched candidates + 4 protected published/draft collisions. It identifies 697 queue-removal candidates, including 673 GSC-removal candidates, and 28 holds.
+- All 28 holds are unmatched URLs with no draft row. They return generic 404/no-store responses without `X-Robots-Tag`; eight were previously submitted/indexed. They are excluded from cleanup and GSC-removal candidates pending an explicit header-policy decision.
+- Independent manifest invariants passed: 729 unique queue IDs, complete probes, no preserved/held row marked for mutation, no GSC removal without `gsc_submitted_at`, and zero production writes.
+- No queue mutation, GSC removal request, D1 content mutation, R2 write, cron change, publishing resumption, deployment, or commit was performed. The next step requires separate explicit approval.
+
+### 1.7 Missing-blog 404 header hardening — 27 November 2026
+
+- Decision: every final `/blog/<slug>/` miss now uses the same uncacheable `404` response as known drafts, including `Cache-Control: no-store, max-age=0` and `X-Robots-Tag: noindex, nofollow`. Non-blog 404 responses are unchanged.
+- The Worker change covers both the static-asset 404 fallback and the asset-fetch exception fallback. Valid D1, committed-draft, R2, and static 200 responses retain their existing behavior.
+- Pre-edit backup: `web/src/worker-entry.js.bak-p1-missing-404-20261127`, SHA-256 `747d8d4c4c85da33eb3ed844846df096daa0e87e7eda27c8744a2306dbff2ab7`. Verified local Worker SHA-256: `a527a0b6822658a30121b0f24ed9a3c6d2a3fec1376bdec7ac53f20e27594dbc`.
+- `web/tests/publication-policy.test.mjs` passes 21/21 tests, including normal missing-blog and asset-fetch-failure header coverage. Worker/test syntax checks pass. Wrangler 4.110.0 dry-run succeeds with the expected D1/R2/AI/Assets bindings and exits before upload; the only warning is the pre-existing missing Astro base tsconfig.
+- Approved deployment completed at 18:07 UTC as `556d69e5-4d93-491b-bebf-eeb0594f45ba`, confirmed at 100% traffic. Immediate rollback anchor: `d2c4725e-150b-4d57-9be4-4ec75685290f`.
+- Post-deploy smoke checks passed for the homepage, blog index, published D1 article, health, blog sitemap, News, and sampled former holds. Former holds now return HTTP 404 with `Cache-Control: no-store, max-age=0` and `X-Robots-Tag: noindex, nofollow`.
+- Fresh artifact: `dryrun/seo-reconciliation/seo-reconciliation-20261127T180908Z-c409b9e5/`. All 729 probes succeeded with zero D1 writes and zero GSC API calls. Decisions: 725 queue-removal candidates, including 681 GSC-removal candidates and 44 queue-only candidates; 4 protected published collisions; 0 holds. Checksums and independent invariants passed.
+- No queue mutation, GSC removal request, D1 content mutation, R2 write, cron change, publishing resumption, or commit had been performed at the time of the fresh pre-cleanup manifest. Queue cleanup was subsequently approved and completed; see the execution record below.
+
+### 1.8 Approved queue cleanup — 27 November 2026
+
+- Explicit approval covered deletion of exactly the 725 verified stale `pending_indexing` rows after a dated full remote D1 SQL export. The four published/draft collisions were excluded.
+- Full pre-change D1 export: `dryrun/seo-reconciliation/seo-reconciliation-20261127T180908Z-c409b9e5/d1-full-before-queue-cleanup-20261127T181257Z.sql`, 474 MB, SHA-256 `aa60f94e2abebdbca3e46554aef6122114237760bdae79ec19256eee95e9e7d3`.
+- Generated deletion SQL: `pending-indexing-cleanup-approved-725.sql`, SHA-256 `5b64a8f900205048d3e93d1e16b7202c9221945313a4ad9b29edd59203c3fbc0`. The generator is `scripts/phase1_queue_cleanup_sql.py`; it refuses unexpected counts, duplicate IDs, unverified 404s, or unprotected collisions.
+- The first D1 import rejected the explicit `BEGIN TRANSACTION` wrapper before applying changes; verification confirmed the total remained 17,403. The retry used one atomic `DELETE ... WHERE id IN (...)` statement and D1 reported exactly 725 rows written.
+- Post-cleanup verification: `pending_indexing` total is 16,678; sampled deleted IDs are absent; homepage, health, a protected published collision, and a deleted 404 URL behave correctly.
+- Post-cleanup manifest: `dryrun/seo-reconciliation/seo-reconciliation-20261127T181652Z-cdcd676d/`. It contains only the four protected published collisions, with zero cleanup candidates and zero holds; checksums and independent invariants passed.
+- No GSC removal request, D1 content mutation, R2 write, cron change, publishing resumption, or commit has been performed. The pre-cleanup manifest remains the evidence set for the 681 formerly proposed GSC-removal candidates.
+
+### 1.9 Indexed-URL safety hold — 28 November 2026
+
+- User instruction: do not perform casual deletion; the affected URLs are already indexed. This supersedes the pending GSC-removal step and pauses production-mutating Phase 2+ steps; non-destructive local Phase 2 work may continue under the no-DELETE/no-`noindex` instruction.
+- Hard hold: no further D1 deletes, row restoration, GSC removal requests, deindexing, deployment, or rollback. Under the 28 November continuation instruction, local non-destructive source/configuration work may proceed, but no `DELETE` and no new or changed `noindex` behavior are permitted.
+- Scope clarification: the 27 November cleanup deleted exactly 725 `pending_indexing` bookkeeping rows. It did not delete `posts_meta`, `posts_content`, `generated_drafts`, or R2 objects. All four published/draft collisions were preserved.
+- Rollback artifact retained: `dryrun/seo-reconciliation/seo-reconciliation-20261127T180908Z-c409b9e5/d1-full-before-queue-cleanup-20261127T181257Z.sql`, 474 MB, SHA-256 `aa60f94e2abebdbca3e46554aef6122114237760bdae79ec19256eee95e9e7d3`.
+- No GSC removal request has been submitted. The queue-row deletion itself is not a Search Console removal request; however, existing 404/noindex responses may still cause Google to drop URLs after recrawling, so index-state verification is required before any new action.
+- Required next evidence: a read-only GSC index-state review for the 681 pre-cleanup candidates, cross-checked against current serving state and the full D1 export. Present retain/restore/redirect options without executing them.
+
 ---
 
 ## Phase 2 — Make production reproducible from Git
 
 ### 2.1 Select one canonical source tree
 
-- [x] Decide whether root `src/` or ignored `web/src/` is canonical: `web/` is canonical.
-- [ ] Move the complete production-equivalent source tree under version control: the Phase 2 checkpoint is committed as `3c95a0c`, but earlier mixed changes and `offer.json` remain outside this scope.
-- [x] Quarantine the duplicate root tree non-destructively: root commands delegate to pinned `web/` and root Wrangler mirrors canonical paths.
-- [ ] Ensure `offer.json`, the complete production Worker, static pages, scripts, and configuration are committed together.
+- [x] Decide whether root `src/` or ignored `web/src/` is canonical: `web/` is canonical because its Worker matched the deployed Phase 1 artifact before this local health-only edit and project handoffs explicitly identify it as production source.
+- [ ] Move the complete production-equivalent source tree under version control: the approved Phase 2 checkpoint is committed as `3c95a0c`, but the nested repository still contains earlier/unrelated working-tree changes and `offer.json` remains untracked. Full-source commit requires a separate scope decision.
+- [x] Quarantine the duplicate root tree non-destructively: root npm scripts now delegate to `web/`; root `wrangler.jsonc` is a compatibility mirror pointing at `web/src/worker-entry.js`, `web/dist`, and the single canonical cron. No root source file was deleted.
+- [ ] Ensure `offer.json`, the complete production Worker, static pages, scripts, and configuration are committed together. The Phase 2-only checkpoint intentionally excludes earlier mixed changes.
 
 ### 2.2 Unify build and deployment configuration
 
-- [x] Keep one active Wrangler behavior for `beriklanweb`: canonical `web/wrangler.jsonc` plus the root compatibility mirror.
-- [x] Keep one package build implementation: root delegates to pinned `web/`.
-- [x] Commit only the intended `0 * * * *` cron; retain legacy root expressions as disabled comments.
-- [x] Expose generated build ID, source SHA-256, Git commit, and dirty state in `/api/health`.
+- [x] Keep one active Wrangler behavior for `beriklanweb`: `web/wrangler.jsonc` is canonical and the root mirror resolves the same Worker, assets, bindings, and cron.
+- [x] Keep one package build implementation: root `package.json` delegates `dev`, `build`, `preview`, `astro`, `sitemap`, and build-metadata tests to pinned `web/`.
+- [x] Ensure the committed cron schedule matches the intended live schedule: canonical and root configs now commit only `0 * * * *`; legacy root expressions remain disabled comments.
+- [x] Prevent accidental reactivation of legacy cron expressions: the four root legacy schedules are retained only as disabled comments.
+- [x] Expose a source fingerprint in `/api/health`: generated build metadata now reports build ID, SHA-256 source fingerprint, Git commit, and dirty state. Local implementation only; deployment remains gated.
 
 ### 2.3 Add deployment gates
 
-- [ ] Clean-clone install and build succeeds: the pinned checkpoint clean-builds with the existing dependency tree; fresh `npm ci` remains unverified.
-- [x] `node --check` passes for the committed Worker, generator, and metadata tests.
-- [x] Wrangler dry-run succeeds with expected bindings and no upload.
-- [x] Static route count does not regress within Phase 2 scope: no page/data/static-build input changed; clean output is 10,105 pages.
-- [ ] Homepage, service, city, blog, API, sitemap, and News smoke tests pass.
-- [ ] The active version and rollback anchor are recorded before deployment.
-
-### 2.4 Scoped commit and clean-clone verification — 28 November 2026
-
-- Canonical commit: `3c95a0c6d3726d8760a7f81a72cb78e67b5c3383`.
-- Root commit: `712d2c84bb433e9ef6405bd239201a3ef527aa30`; `.gitmodules` and gitlink `web` pin the canonical commit.
-- Fresh clone: `dryrun/p2-clean-root-20261128-712d2c8/`; metadata tests pass 2/2; clean build ID `3c95a0c6d372-clean-d154b07806e9`; source SHA-256 `d154b07806e9937e692741c4df586c63de7cac4435d8b2172ac2f2e8b041c060`.
-- Clean build: 10,105 pages; static sitemap counts 19 static, 7,497 blog, 500 city, 10 pillar, and 4,952 tag. The live 17,820 blog-sitemap URLs are Worker/D1-generated and remain a separate parity gate.
-- Clean-root Wrangler dry-run reads 20,535 assets and exits before upload. No push or deployment occurred. Publish canonical `3c95a0c` before any future root gitlink push.
+- [ ] Clean-clone install and build succeeds. A fresh local clone of the pinned checkpoint builds successfully with the existing dependency tree; a fresh `npm ci` remains unverified.
+- [x] `node --check` passes for the canonical Worker, publication policy, tests, and build-metadata generator.
+- [x] Wrangler dry-run succeeds through the root compatibility mirror with expected D1/R2/AI/Assets bindings and no upload.
+- [x] Static route count does not regress within the Phase 2 scope: the checkpoint changes no page, data, or static build script and clean-builds 10,105 pages. Its 7,497 static blog URLs are not comparable to the 17,820 live Worker/D1 blog-sitemap URLs.
+- [ ] Homepage, service, city, blog, API, sitemap, and News smoke tests pass against a new deployment.
+- [ ] The active version and rollback anchor are re-recorded immediately before any approved deployment.
 
 ### Acceptance criteria
 
@@ -156,13 +249,55 @@ SEO success must be measured by qualified organic demand and accurate commercial
 - Deployed source hash matches the committed source.
 - Live cron schedule matches the committed schedule.
 
+### 2.4 Local execution record — 28 November 2026
+
+- Fresh source census: root HEAD `9cafc0a`; nested `web/` HEAD `7bce0f4a237642e69614c66d4ae86b6eba92edf1`; both repositories point to the same GitHub remote but have different commits. The nested repository has 613 uncommitted changes, including pre-existing unrelated work; none was reset, cleaned, or deleted.
+- Production-matching Worker: `web/src/worker-entry.js`, 16,528 lines, SHA-256 `398b6da4459c310545d0a5cf83ce156555c778616425b0468304310aad316f64` after the local health metadata change. Root Worker remains stale at 14,259 lines, SHA-256 `db5b62ef8ddc1c163f80e84cd43b6df2de96fdcf178a7d4754ee5923d56e3312`.
+- Root `package.json` now delegates all site commands to `web/`; root publication tests pass 22/22 through that delegation. Root `wrangler.jsonc` now mirrors canonical paths and one cron while retaining legacy schedules as comments.
+- Added `web/scripts/generate_build_meta.mjs`; generated `web/src/build-meta.js` is ignored by Git and recreated by `prebuild`/`pretest:publication`. Current local build ID: `7bce0f4a2376-dirty-5e4787244206`; source fingerprint: `5e47872442064d1ce4412e79a55464442b069ec095b460fad683b4a86d609264`.
+- `/api/health` now returns `build`, `source_sha256`, `git_commit`, and `source_dirty`. No serving, publication, `noindex`, sitemap, cron, D1, R2, or GSC behavior was changed.
+- Wrangler dry-run artifact: `dryrun/p2-root-wrangler-buildmeta-20261128/`; 20,551 assets read, expected bindings present, exit before upload. The only warning is the pre-existing missing Astro base tsconfig.
+- No deployment, push, file deletion, D1 mutation, R2 write, GSC request, or `noindex` change was performed. The approved scoped commits are local only.
+
+### 2.5 Scoped commit and clean-clone verification — 28 November 2026
+
+- Canonical commit: `3c95a0c6d3726d8760a7f81a72cb78e67b5c3383` — build metadata, health fields, metadata tests, ignored generated file, and one canonical cron.
+- Root commit: `712d2c84bb433e9ef6405bd239201a3ef527aa30` — `.gitmodules`, gitlink `web` pinned to `3c95a0c`, root command delegation, and Wrangler compatibility mirror.
+- Fresh local clone verification: `dryrun/p2-clean-root-20261128-712d2c8/`; submodule pin verified; metadata tests pass 2/2; clean build ID `3c95a0c6d372-clean-d154b07806e9`; source SHA-256 `d154b07806e9937e692741c4df586c63de7cac4435d8b2172ac2f2e8b041c060`.
+- Clean build output: 10,105 pages; static sitemap counts 19 static, 7,497 blog, 500 city, 10 pillar, and 4,952 tag URLs. The live 17,820 blog-sitemap count is Worker/D1-generated and remains a separate parity gate.
+- Clean-root Wrangler dry-run reads 20,535 assets, exits before upload, and exposes expected D1/R2/AI/Assets bindings. The pre-existing hard-coded admin variable remains in the committed baseline; its working-tree cleanup is unstaged and outside Phase 2 scope.
+- No push or deployment was approved. Before any future push, the canonical `3c95a0c` commit must be published before the root gitlink is published. Full production-equivalent source parity remains required before deployment.
+
 ---
 
 ## Phase 3 — Align every commercial surface with the Core Offer
 
+### 3.0 Audit and remediation matrix — 28 November 2026
+
+- [x] Add `scripts/audit_offer_surfaces.py` as a local read-only auditor for source files, optional built HTML, and the local post corpus. It performs no production calls and changes no publication state.
+- [x] Produce authoritative audit v4 at `dryrun/p3-offer-audit-20261128-v4.json` and `.md`: 1,879 critical source candidates; 7,497 posts scanned; 6,103 posts with at least one finding. Candidates are not all confirmed contradictions.
+- [x] Correct v3's missed standalone `Minimum 3 bulan` pattern. `services.json` alone contains three first-party contract candidates.
+- [x] Produce `scripts/build_offer_remediation_matrix.py` and matrix v3 at `dryrun/p3-offer-remediation-matrix-20261128-v3.json` and `.md`.
+- [x] Validate 570 unique surfaces: 260 non-paid city/service surfaces, 125 paid-ads city surfaces, 120 price-landing URLs, 10 pillar pages, five paid-ads core pages, five other core service pages, five core commercial/legal surfaces, two Worker LLM feeds, and supporting components/data/scripts.
+- [x] Export complete article review lists rather than truncated samples: 3,059 legacy-package candidates, seven included-ad-spend candidates, 112 three-month-contract candidates, and 179 phone-format candidates. These remain review-only until contextual classification and separate approval.
+- [x] Verify live read-only examples: the Facebook price landing mixes the new Meta card with old Standart/Business metadata and body copy; homepage canonical/entity data still uses `www`; contact schema retains a stale price range; both LLM feeds retain old fees, a three-month minimum contract, and malformed phone formatting.
+- [x] Classify every matrix row with an approval gate. Paid-ads core and city service surfaces follow the inquiry-only policy; price-landing pages remain the approved public-price surface.
+- [ ] Implement the remaining UI, Worker, and content changes only under the gates in §3.6. No deletion, `noindex` change, article replacement, deployment, or push is authorized by this audit.
+
+### 3.0.1 Core Offer source contract — 28 November 2026
+
+- [x] Add `web/src/data/offer.schema.json` with strict metadata, retainer, one-time, bundle, trust-rail, process, and FAQ structures. The schema requires 10 retainers, four one-time entries, and three bundles.
+- [x] Add `scripts/validate_offer_contract.py` as a standard-library-only, read-only validator. It checks schema structure, approved fee maps and display labels, trust rails, WhatsApp/entity invariants, forbidden legacy claims, and optional `services.json` drift.
+- [x] Add `scripts/test_offer_contract.py`; all 18 regression tests pass, including malformed-input handling and negative ad-spend wording such as `tidak termasuk ad spend`.
+- [x] Produce `dryrun/p3-offer-contract-validation-20261128.json`: canonical `offer.json` passes with SHA-256 `d68298d741dcb2c221da684ee409e87ce784caaf5a6403acdf95a9f3295e8bfc`; schema SHA-256 is `af796d5902134f0038588a795100a39346ab6c78bdfc1b3bb3ec009b9ce55ba7`.
+- [x] Produce `dryrun/p3-offer-services-drift-20261128.json`: read-only comparison fails on three first-party three-month-contract candidates and two landing-page tiers absent from the canonical contract (`Funnel Multi-Page` and `Custom Web App`). It also reports seven malformed-phone warnings and missing public `services.json` entries for SEO and Buzzer Live.
+- [x] Verify that approved Digital Marketing bundle cards are not mistaken for retainer-tier drift and that `tidak termasuk ad spend` is not treated as an inclusion claim.
+- [ ] Resolve the three contract answers and two landing-page tiers only after an explicit business/UI decision. The standing instruction prohibits deletion, so no tier or row is removed automatically.
+- [ ] Track and commit `offer.json`, `offer.schema.json`, the validator, and tests only after explicit commit approval. They remain untracked/uncommitted in this checkpoint.
+
 ### 3.1 Establish one offer source
 
-- [ ] Move `web/src/data/offer.json` into the canonical tracked source tree.
+- [ ] Track `web/src/data/offer.json` in the canonical nested repository after the source contract is defined.
 - [ ] Use it for visible copy, schema, WhatsApp prefill, order options, and generator prompts.
 - [ ] Version the offer data and record its revision in the execution log.
 
@@ -178,7 +313,7 @@ SEO success must be measured by qualified organic demand and accurate commercial
 
 ### 3.3 Enforce the paid-ads inquiry-only policy
 
-- [ ] Remove public prices from Facebook, Instagram, TikTok, Google, and YouTube paid-ads service pages.
+- [ ] Remove public prices from Facebook, Instagram, TikTok, Google, and YouTube paid-ads service pages, including their city-service variants.
 - [ ] Remove price-bearing FAQ answers.
 - [ ] Remove Offer price ranges from paid-ads service schema.
 - [ ] Replace price sections with contextual inquiry CTAs to `/order`.
@@ -202,12 +337,30 @@ SEO success must be measured by qualified organic demand and accurate commercial
 
 ### Acceptance criteria
 
-- Zero live contradictory ad-spend inclusion claims.
-- Zero three-month minimum-contract claims.
+- Zero first-party live contradictory ad-spend inclusion claims.
+- Zero first-party three-month minimum-contract claims; clearly attributed educational market comparisons remain preserved.
 - One valid phone number across visible content and schema.
 - Schema matches visible offers.
 - `llms.txt` matches the approved Core Offer.
 - Ten random new drafts pass the offer-model check.
+
+### 3.6 Approval gates
+
+- **Safe local nonvisual work:** define the offer schema, add validators/tests, generate evidence, and prepare source-derived helpers without changing rendered UI or production behavior.
+- **UI approval required:** any visible copy, price, FAQ, CTA, schema, canonical, H1, or layout change on static pages/components.
+- **Worker/deployment approval required:** any `worker-entry.js`, `/llms.txt`, `/llms-full.txt`, cron, or live serving change.
+- **Content approval required:** any replacement of existing article or D1 content. Audit candidates are not replacement instructions.
+- **Standing hold:** no deletion, no new or changed `noindex`, no GSC removal, no push, and no deployment under the current instruction.
+
+### 3.6.1 Fail-closed safe-gate manifest — 28 November 2026
+
+- [x] Add `scripts/build_offer_safe_gate.py` and `scripts/test_offer_safe_gate.py`; all 11 safe-gate tests pass, bringing the Phase 3 regression total to 29 passing tests.
+- [x] Produce `dryrun/p3-safe-gate-20261128.json` and `.md` from matrix v3 plus the retained services drift artifact. The manifest validates 570 unique routes/source surfaces and reconciles every effective gate.
+- [x] Refine 12 overly broad matrix gates. Effective counts are 538 UI/copy/schema approvals, four business-plus-UI/data approvals, three generator-data approvals, 11 local-script-preparation gates, 10 read-only manual reviews, two Worker/deployment approvals, one existing-content replacement approval, and one explicit commit approval.
+- [x] Keep paid-ads core/city pages inquiry-only and price-landing pages as the approved public-price surface.
+- [x] Record pending business decisions for the three contract answers, two noncanonical landing-page tiers, seven phone-format candidates, and the intentionality of missing SEO/Buzzer Live public cards.
+- [x] Verify every surface retains `deletion: false` and `noindex_change: false`; the manifest performs no production call, site-data write, or generator execution.
+- [ ] Implement any gated UI, data, Worker, content, commit, or production change only after its specific approval. Completion of this manifest does not grant that approval.
 
 ---
 
@@ -525,7 +678,7 @@ A report generator must be safe to run repeatedly and must not call external API
 
 | Slice | Scope | Dependency | Exit gate |
 |---|---|---|---|
-| S0 — Evidence plane | Unified report, D1/sitemap reconciliation, source freshness, truthful partial failures, unique cron identities | Phase 0 baselines | Report reproduces current state without mutation and exposes every stale/missing/degraded source |
+| S0 — Evidence plane | Unified report, D1/sitemap reconciliation, source freshness, truthful partial failures, unique cron identities | Phase 0 baselines | Local implementation complete: repeatable snapshots, contract validation, zero writes, and explicit stale/degraded sources; production job remains disabled |
 | S1 — Publication integrity | Shared validation gate, quarantine, transactional publication, post-deploy verification, indexing enqueue after confirmation | Phases 1, 2, and 5 | No failed build/deploy can leave a slug marked published or submitted |
 | S2 — Technical validation | JSON-LD, canonical, News XML, sitemap freshness, LLM artifact, and CWV validators | Canonical source tree and Core Offer | Clean build fails on confirmed schema/discovery defects; no cross-domain artifacts |
 | S3 — Indexing diagnosis | Live-sitemap inspection rotation, root-cause lag buckets, remediation manifests | S0 and valid GSC credentials | Every failed inspection is traceable; unknown is excluded from failure denominators |
@@ -534,9 +687,9 @@ A report generator must be safe to run repeatedly and must not call external API
 
 ### Acceptance criteria for the adaptation
 
-- [ ] The unified report is snapshot-only, repeatable, and cannot mutate D1, R2, queue state, cron settings, or deployments.
-- [ ] Published URL counts reconcile between D1 and the live sitemap, with every delta explained.
-- [ ] `unknown` URLs are reported separately and excluded from index-rate and discovery-gap denominators.
+- [x] The unified report is snapshot-only, repeatable, and cannot mutate D1, R2, queue state, cron settings, or deployments.
+- [x] Published URL counts reconcile between D1 and the live sitemap, with every delta explained.
+- [x] `unknown` URLs are reported separately and excluded from index-rate and discovery-gap denominators.
 - [ ] Every partial inspection failure records the failed URL IDs and produces a degraded or failed status.
 - [ ] GSC Search Analytics failures cannot appear as successful empty reports.
 - [ ] No cron response can contain `ok:true` together with a nonempty error list.

@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-11-27T20:44:54.207287Z",
+  "offer": {
+    "path": "/Volumes/miniex/Users/maabook/web-project/beriklan.co.id/web/src/data/offer.json",
+    "sha256": "d68298d741dcb2c221da684ee409e87ce784caaf5a6403acdf95a9f3295e8bfc"
+  },
+  "schema": {
+    "path": "/Volumes/miniex/Users/maabook/web-project/beriklan.co.id/web/src/data/offer.schema.json",
+    "sha256": "af796d5902134f0038588a795100a39346ab6c78bdfc1b3bb3ec009b9ce55ba7"
+  },
+  "validation": {
+    "status": "fail",
+    "errors": [
+      "services.jasa-pembuatan-landing-page: unexpected tier 'Custom Web App'",
+      "services.jasa-pembuatan-landing-page: unexpected tier 'Funnel Multi-Page'",
+      "services: 3 forbidden three_month_contract candidate(s) present"
+    ]
+  },
+  "safety": {
+    "production_calls": false,
+    "writes_to_site_data": false,
+    "deletion": false,
+    "noindex_change": false
+  },
+  "services": {
+    "path": "/Volumes/miniex/Users/maabook/web-project/beriklan.co.id/web/src/data/services.json",
+    "sha256": "29b30388db420dc00302e809fbe3800b559876245d948c59309de7271e46e5b1",
+    "errors": [
+      "services.jasa-pembuatan-landing-page: unexpected tier 'Custom Web App'",
+      "services.jasa-pembuatan-landing-page: unexpected tier 'Funnel Multi-Page'",
+      "services: 3 forbidden three_month_contract candidate(s) present"
+    ],
+    "warnings": [
+      "services: canonical retainer jasa-seo has no public services.json entry",
+      "services: canonical retainer jasa-buzzer-live has no public services.json entry",
+      "services: 7 malformed_phone candidate(s) present"
+    ],
+    "matched_retainers": 8,
+    "matched_onetime": 4,
+    "matched_bundles": 3,
+    "forbidden_pattern_counts": {
+      "legacy_package": 0,
+      "included_ad_spend": 0,
+      "three_month_contract": 3,
+      "www_entity": 0,
+      "malformed_phone": 7
+    }
+  },
+  "status": "fail"
+}

@@ -1,6 +1,6 @@
 # REKAP .co.id — Sudah vs Belum
 
-> **Tanggal:** 27 November 2026 — remediation execution started; 28 November 2026 — indexed-URL safety hold activated and Phase 3 Core Offer audit/matrix/source contract/safe-gate manifest completed; earlier phase evidence retained below.
+> **Tanggal:** 27 November 2026 — remediation execution started; 28 November 2026 — indexed-URL safety hold activated, Phase 3 Core Offer audit/matrix/source contract/safe-gate manifest completed, and approved Phase 3 local commits created; earlier phase evidence retained below.
 > **Worker live (verified 27 Nov):** `556d69e5-4d93-491b-bebf-eeb0594f45ba` at 100% traffic · rollback anchor: `d2c4725e-150b-4d57-9be4-4ec75685290f` · cron config: one hourly expression; `hourly`/`sync-posts` disabled, other controls active.
 > **Jawaban singkat:** TIDAK, belum semua. Yang hidup & sehat: publish, indexing, email (mulai besok), growth. Fase 4 dieksekusi 30 Sep (mekanisme terverifikasi, gate observasi berjalan). Fase 5 DI-SKIP user 30 Sep (⏸️, bukan tertunda biasa). Yang sudah tuntas: Fase 8 penuh termasuk probe eksternal (jalur VPS, bukan GitHub Actions). Fase 4/6/7/8 🟡 berjalan sendiri (gerbang waktu).
 
@@ -160,7 +160,7 @@ Detailed execution plan: `SEO-AUTOMATION-REMEDIATION-PLAN.md`.
 - Post-cleanup `pending_indexing` total: 16,678; sampled deleted IDs are absent. Homepage, health, protected published collision, and deleted 404 URL smoke checks passed.
 - Post-cleanup manifest: `dryrun/seo-reconciliation/seo-reconciliation-20261127T181652Z-cdcd676d/`; only 4 protected published collisions remain, with 0 cleanup candidates and 0 holds. Checksums and independent invariants passed.
 - No GSC removal request, D1 content mutation, production R2 write, further cron change, or publishing resumption was performed. GSC removals require separate explicit approval. The later Phase 2 scoped commits are recorded below and did not deploy or push.
-- **28 November 2026 — indexed-URL safety hold:** user instructed not to delete casually because affected URLs are already indexed. The 725 deleted rows were only `pending_indexing` bookkeeping rows; `posts_meta`, `posts_content`, `generated_drafts`, and R2 objects were not deleted. All four published/draft collisions were preserved. GSC removals are cancelled/on hold. Production restoration, deletion, GSC removal, deindexing, deployment, or rollback remains prohibited without a fresh explicit decision; non-destructive local Phase 2 work may continue under the no-DELETE/no-`noindex` instruction.
+- **28 November 2026 — indexed-URL safety hold:** user instructed not to delete casually because affected URLs are already indexed. The 725 deleted rows were only `pending_indexing` bookkeeping rows; `posts_meta`, `posts_content`, `generated_drafts`, and R2 objects were not deleted. All four published/draft collisions were preserved. GSC removals are cancelled/on hold. Production restoration, deletion, GSC removal, deindexing, deployment, or rollback remains prohibited without a fresh explicit decision; non-destructive local Phase 2 and Phase 3 control-plane work may continue within explicit approval scope under the no-DELETE/no-`noindex` instruction.
 - Full pre-cleanup D1 export remains available at `dryrun/seo-reconciliation/seo-reconciliation-20261127T180908Z-c409b9e5/d1-full-before-queue-cleanup-20261127T181257Z.sql` (474 MB, SHA-256 `aa60f94e2abebdbca3e46554aef6122114237760bdae79ec19256eee95e9e7d3`). No GSC removal request has been submitted.
 - **28 November 2026 — Phase 2 canonical-source audit:** `web/` is confirmed canonical and matched production before the local health-only edit. Root HEAD is `9cafc0a`; nested `web/` HEAD is `7bce0f4a237642e69614c66d4ae86b6eba92edf1`; the nested repository has 613 uncommitted changes, including pre-existing unrelated work. Nothing was reset, cleaned, or deleted.
 - Root `package.json` now delegates site commands and build-metadata tests to pinned `web/`; root `wrangler.jsonc` is a non-destructive compatibility mirror using `web/src/worker-entry.js`, `web/dist`, and only `0 * * * *`. Four legacy root cron expressions remain disabled as comments.
@@ -174,7 +174,7 @@ Detailed execution plan: `SEO-AUTOMATION-REMEDIATION-PLAN.md`.
 - Fresh local clone: `dryrun/p2-clean-root-20261128-712d2c8/`; pinned submodule verified; metadata tests pass 2/2; clean build ID `3c95a0c6d372-clean-d154b07806e9`; source SHA-256 `d154b07806e9937e692741c4df586c63de7cac4435d8b2172ac2f2e8b041c060`.
 - Clean build: 10,105 pages; static sitemap counts 19 static, 7,497 blog, 500 city, 10 pillar, and 4,952 tag. The 17,820 live blog-sitemap URLs are Worker/D1-generated and remain a separate parity gate.
 - Clean-root Wrangler dry-run: 20,535 assets, expected D1/R2/AI/Assets bindings, exit before upload. The pre-existing hard-coded admin variable remains in the committed baseline; its working-tree cleanup is unstaged and outside Phase 2 scope.
-- No push or deployment. Before any future push, publish canonical `3c95a0c` before the root gitlink. Full production-equivalent source parity and fresh dependency installation remain pending.
+- No push or deployment. Before any future push, publish canonical `0d2da74` before the root gitlink `4246dec`; Phase 2 baseline `3c95a0c` remains its ancestor. Full production-equivalent source parity and fresh dependency installation remain pending.
 
 ### Phase 3 Core Offer audit and matrix — 28 November 2026
 - Added local read-only auditor `scripts/audit_offer_surfaces.py`; authoritative evidence is `dryrun/p3-offer-audit-20261128-v4.json` and `.md`.
@@ -185,7 +185,7 @@ Detailed execution plan: `SEO-AUTOMATION-REMEDIATION-PLAN.md`.
 - Complete article review manifests contain 3,059 legacy-package candidates, seven included-ad-spend candidates, 112 three-month-contract candidates, and 179 phone-format candidates. No article is marked for automatic replacement.
 - Read-only live checks confirm mixed old/new commercial copy on the Facebook price landing, `www` canonical/entity data on the homepage, stale contact schema pricing, and old fees/contract/phone claims in both LLM feeds.
 - Every matrix row is gated. Paid-ads core and city service surfaces follow inquiry-only policy; price-landing pages remain the public-price surface. UI, Worker/deployment, and article replacement each require separate approval.
-- No file deletion, `noindex` change, production mutation, D1/R2 write, GSC request, deployment, push, or commit was performed for Phase 3.
+- No file deletion, `noindex` change, production mutation, D1/R2 write, GSC request, deployment, or push was performed during the Phase 3 audit. The later approved local commits are recorded below.
 
 ### Phase 3 Core Offer source contract — 28 November 2026
 - Added `web/src/data/offer.schema.json` and `scripts/validate_offer_contract.py`; the validator is read-only, standard-library-only, and performs no production calls or site-data writes.
@@ -194,14 +194,22 @@ Detailed execution plan: `SEO-AUTOMATION-REMEDIATION-PLAN.md`.
 - Read-only service comparison fails as expected: `dryrun/p3-offer-services-drift-20261128.json`. Confirmed source drift comprises three first-party three-month-contract candidates plus two landing-page tiers not present in the canonical contract (`Funnel Multi-Page`, `Custom Web App`).
 - Comparison warnings: seven malformed-phone candidates and no public `services.json` entries for canonical SEO or Buzzer Live retainers. These are not auto-fix instructions.
 - False-positive controls pass: `tidak termasuk ad spend` is accepted, and approved Digital Marketing bundle cards are not reported as retainer drift.
-- `offer.json`, `offer.schema.json`, validator, tests, and evidence remain untracked/uncommitted. No UI, Worker, article, D1/R2, GSC, deployment, push, deletion, or `noindex` change occurred.
+- `offer.json` and `offer.schema.json` are committed in nested `web/` commit `0d2da74`; validator, tests, and evidence are committed in root `4246dec`. No UI, Worker, article, D1/R2, GSC, deployment, push, deletion, or `noindex` change occurred.
 
 ### Phase 3 fail-closed safe gate — 28 November 2026
 - Added `scripts/build_offer_safe_gate.py`, `scripts/test_offer_safe_gate.py`, and retained artifacts `dryrun/p3-safe-gate-20261128.json` and `.md`.
 - Safe-gate regression tests pass 11/11; combined Phase 3 contract/safe-gate tests pass 29/29.
 - Manifest validates 570 unique surfaces and refines 12 overly broad gates: 538 UI/copy/schema, four business+UI/data, three generator-data, 11 local-script-preparation, 10 read-only manual review, two Worker/deployment, one content-replacement, and one commit approval.
 - Pending business decisions are explicit: three minimum-three-month answers, two landing-page tiers absent from the canonical contract, seven malformed-phone candidates, and whether missing SEO/Buzzer Live public cards are intentional.
-- Every surface retains `deletion: false` and `noindex_change: false`. No production call, site-data write, generator execution, UI/Worker/content change, staging, commit, push, or deployment occurred.
+- Every surface retains `deletion: false` and `noindex_change: false`. No production call, site-data write, generator execution, UI/Worker/content change, push, or deployment occurred while building the manifest. The subsequently approved local commits are recorded below.
+
+### Phase 3 approved local commits — 28 November 2026
+- User approved local commits only; no push or deployment was approved.
+- Nested `web/` commit `0d2da7481e5293a38d3fea727c2f4dfc012bd1ed` adds only `src/data/offer.json` and `src/data/offer.schema.json`.
+- Root commit `4246dec79b8024dd88bfaa11ec438da6c97b547b` records 26 Phase 3 files plus the `web` gitlink: six scripts, 18 retained artifacts, two trackers, and the pointer.
+- Verification passed before commit: six Python compilations, 29/29 regression tests, 10 JSON artifact parses, canonical offer validation, credential-pattern checks, and scoped `git diff --check`.
+- Audit Markdown differs only by trailing-whitespace normalization; `clean_snippet()` now strips trailing whitespace after truncation. No evidence text, article, row, draft, R2 object, or tracking record was deleted.
+- No `noindex`, UI, Worker, D1/R2, GSC, production, push, or deployment change occurred. Business/UI/data, Worker/deployment, content-replacement, generator execution, and production gates remain pending.
 
 ### Audit baseline
 - `posts_meta`: 17,630; pending indexing: 12,762 at audit time (fresh pending count is 12,763); publishing cap: 15/day.
@@ -212,7 +220,7 @@ Detailed execution plan: `SEO-AUTOMATION-REMEDIATION-PLAN.md`.
 - 944 Google-related rows were classified as TikTok.
 - Five of 50 inspected Google/Facebook city pages had mismatched LocalBusiness URLs.
 - Live static pages still contradict the approved Core Offer.
-- Root now pins `web/` as a submodule, but full production-equivalent reproduction remains pending because earlier mixed Worker/content/config changes are intentionally outside the Phase 2-only commit.
+- Root now pins `web/` as a submodule at `0d2da74`, but full production-equivalent reproduction remains pending because earlier mixed Worker/content/config changes are intentionally outside the Phase 2 and Phase 3 scoped commits.
 
 ### Socio.my control-plane review
 
@@ -230,7 +238,7 @@ Detailed adaptation: `SEO-AUTOMATION-REMEDIATION-PLAN.md` → **Socio.my SEO con
 - [x] S0: Read-only unified evidence plane, repeatability, contract validation, and checksum verification.
 - [ ] Phase 1: Prevent unpublished drafts from being served as indexable or submitted. **Worker and missing-blog header hardening deployed; 725-row bookkeeping cleanup verified. Indexed-URL safety hold active; GSC removals cancelled/on hold; no production mutation or `noindex` change authorized.**
 - [ ] Phase 2: Select one canonical source tree and unify build/Wrangler configuration. **Scoped checkpoint committed and clean-build verified; full production-source parity, fresh install, push, and deployment gates remain pending.**
-- [ ] Phase 3: Align visible pages, schema, AEO, order flow, and generator prompts with the Core Offer. **Audit v4, 570-surface matrix v3, source contract, and fail-closed safe gate complete; 29 tests pass. Service drift is evidenced; business/UI, Worker, content, tracking/commit, and production approvals remain.**
+- [ ] Phase 3: Align visible pages, schema, AEO, order flow, and generator prompts with the Core Offer. **Audit v4, 570-surface matrix v3, source contract, fail-closed safe gate, and approved local commits `0d2da74`/`4246dec` complete; 29 tests pass. Service drift is evidenced; business/UI, Worker, content, generator, and production approvals remain.**
 - [ ] Phase 4: Repair Google News, city schema, duplicate FAQ schema, and sitemap freshness.
 - [ ] Phase 5: Repair Google-to-TikTok classification, VPS acknowledgement ordering, and indexing queue coverage.
 - [ ] Phase 6: Add unique cron identities, truthful partial-failure status, and D1 overload alerts.
@@ -254,4 +262,4 @@ Zero draft indexing incidents; reproducible production; one consistent Core Offe
 ---
 
 **Maintainer:** Beriklan Digital Agency + Codex AI
-**Versi:** 1.14 — Phase 2 scoped commits `3c95a0c` and `712d2c8` created; canonical submodule pin, root delegation/mirror, build provenance, metadata tests, clean build, and Wrangler dry-runs verified; indexed-URL safety hold remains active with no DELETE or noindex changes; full production-source parity, fresh install, push, and deployment gates pending
+**Versi:** 1.15 — Phase 3 local commits `0d2da74` and `4246dec` created for the Core Offer contract/control plane; 29 tests and scoped verification pass; indexed-URL safety hold remains active with no DELETE or noindex changes; full production-source parity, business/UI, Worker/content, fresh install, push, and deployment gates pending

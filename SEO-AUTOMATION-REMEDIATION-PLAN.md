@@ -2,9 +2,9 @@
 
 ## Status
 
-**IN PROGRESS — PHASE 2 SCOPED CHECKPOINT COMMITTED; PHASE 3 AUDIT, MATRIX, SOURCE CONTRACT, AND SAFE-GATE MANIFEST COMPLETE; IMPLEMENTATION AND PRODUCTION GATES REMAIN**
+**IN PROGRESS — PHASE 2 SCOPED CHECKPOINT COMMITTED; PHASE 3 LOCAL CONTROL PLANE COMMITTED; IMPLEMENTATION AND PRODUCTION GATES REMAIN**
 
-**Document version:** 1.17 — Phase 2 scoped commits are created and verified from a fresh local clone. The root repository pins canonical `web/` commit `3c95a0c`; root commit `712d2c8` adds the submodule and compatibility mirror. Phase 3 now has a repeatable Core Offer audit, a 570-surface remediation matrix, complete article-candidate slug manifests, a canonical offer schema, a read-only validator, 29 passing regression tests, validation/drift artifacts, and a fail-closed safe-gate manifest. The canonical offer passes; `services.json` drift remains explicit. No Phase 3 UI, Worker, content, deployment, `noindex`, deletion, staging, commit, or push change has been made. Full production-source parity, fresh dependency installation, live deployment, and the indexed-URL safety hold remain gated.
+**Document version:** 1.18 — Phase 2 scoped commits `3c95a0c` and `712d2c8` remain verified. Phase 3 now has a repeatable Core Offer audit, a 570-surface remediation matrix, complete article-candidate slug manifests, a canonical offer schema, a read-only validator, 29 passing regression tests, validation/drift artifacts, and a fail-closed safe-gate manifest. Under explicit local-commit approval, nested `web/` commit `0d2da74` tracks the offer source/schema and root commit `4246dec` records the Phase 3 scripts, artifacts, trackers, and gitlink. The canonical offer passes; `services.json` drift remains explicit. No Phase 3 UI, Worker, content, production, `noindex`, deletion, push, or deployment change has been made. Full production-source parity, fresh dependency installation, live deployment, and the indexed-URL safety hold remain gated.
 
 The read-only socio.my SEO review is complete. Its reusable patterns and required improvements are documented below. S0 is implemented and validated locally; no S0–S5 production job, automatic recovery, ramp, or write path has been enabled.
 
@@ -48,7 +48,7 @@ SEO success must be measured by qualified organic demand and accurate commercial
 8. Use VPS cron for external monitoring; do not introduce GitHub Actions.
 9. Do not expose tokens or credentials in logs, commits, or documentation.
 10. While the indexed-URL safety hold is active, perform no deletion, restoration, GSC removal, deindexing, deployment, or rollback without fresh explicit approval.
-11. Under the current 28 November 2026 instruction, perform no `DELETE` and introduce no new or changed `noindex` behavior; local non-destructive Phase 2 work may continue.
+11. Under the current 28 November 2026 instruction, perform no `DELETE` and introduce no new or changed `noindex` behavior; local non-destructive Phase 2 and Phase 3 control-plane work may continue within its explicit approval scope.
 
 ---
 
@@ -221,9 +221,9 @@ Evidence: `dryrun/seo-evidence/seo-evidence-20261127T153121Z-fffc7923/`.
 ### 2.1 Select one canonical source tree
 
 - [x] Decide whether root `src/` or ignored `web/src/` is canonical: `web/` is canonical because its Worker matched the deployed Phase 1 artifact before this local health-only edit and project handoffs explicitly identify it as production source.
-- [ ] Move the complete production-equivalent source tree under version control: the approved Phase 2 checkpoint is committed as `3c95a0c`, but the nested repository still contains earlier/unrelated working-tree changes and `offer.json` remains untracked. Full-source commit requires a separate scope decision.
+- [ ] Move the complete production-equivalent source tree under version control: the approved Phase 2 checkpoint is committed as `3c95a0c`, the offer source/schema are now tracked in `0d2da74`, and the nested repository still contains earlier/unrelated working-tree changes. Full-source commit requires a separate scope decision.
 - [x] Quarantine the duplicate root tree non-destructively: root npm scripts now delegate to `web/`; root `wrangler.jsonc` is a compatibility mirror pointing at `web/src/worker-entry.js`, `web/dist`, and the single canonical cron. No root source file was deleted.
-- [ ] Ensure `offer.json`, the complete production Worker, static pages, scripts, and configuration are committed together. The Phase 2-only checkpoint intentionally excludes earlier mixed changes.
+- [ ] Ensure the complete production Worker, static pages, scripts, and configuration are committed together with the now-tracked offer source. The Phase 2-only and Phase 3 contract-only checkpoints intentionally exclude earlier mixed changes.
 
 ### 2.2 Unify build and deployment configuration
 
@@ -293,13 +293,13 @@ Evidence: `dryrun/seo-evidence/seo-evidence-20261127T153121Z-fffc7923/`.
 - [x] Produce `dryrun/p3-offer-services-drift-20261128.json`: read-only comparison fails on three first-party three-month-contract candidates and two landing-page tiers absent from the canonical contract (`Funnel Multi-Page` and `Custom Web App`). It also reports seven malformed-phone warnings and missing public `services.json` entries for SEO and Buzzer Live.
 - [x] Verify that approved Digital Marketing bundle cards are not mistaken for retainer-tier drift and that `tidak termasuk ad spend` is not treated as an inclusion claim.
 - [ ] Resolve the three contract answers and two landing-page tiers only after an explicit business/UI decision. The standing instruction prohibits deletion, so no tier or row is removed automatically.
-- [ ] Track and commit `offer.json`, `offer.schema.json`, the validator, and tests only after explicit commit approval. They remain untracked/uncommitted in this checkpoint.
+- [x] Track and commit `offer.json`, `offer.schema.json`, the validator, tests, and retained evidence after explicit local-commit approval. Nested commit `0d2da74` contains the offer source/schema; root commit `4246dec` contains the Phase 3 control plane and gitlink. No push or deployment occurred.
 
 ### 3.1 Establish one offer source
 
-- [ ] Track `web/src/data/offer.json` in the canonical nested repository after the source contract is defined.
+- [x] Track `web/src/data/offer.json` in the canonical nested repository after the source contract is defined; committed in `0d2da74`.
 - [ ] Use it for visible copy, schema, WhatsApp prefill, order options, and generator prompts.
-- [ ] Version the offer data and record its revision in the execution log.
+- [x] Version the offer data and record its revision in the execution log: nested commit `0d2da7481e5293a38d3fea727c2f4dfc012bd1ed`.
 
 ### 3.2 Update commercial pages
 
@@ -360,7 +360,17 @@ Evidence: `dryrun/seo-evidence/seo-evidence-20261127T153121Z-fffc7923/`.
 - [x] Keep paid-ads core/city pages inquiry-only and price-landing pages as the approved public-price surface.
 - [x] Record pending business decisions for the three contract answers, two noncanonical landing-page tiers, seven phone-format candidates, and the intentionality of missing SEO/Buzzer Live public cards.
 - [x] Verify every surface retains `deletion: false` and `noindex_change: false`; the manifest performs no production call, site-data write, or generator execution.
-- [ ] Implement any gated UI, data, Worker, content, commit, or production change only after its specific approval. Completion of this manifest does not grant that approval.
+- [ ] Implement any gated UI, data, Worker, content, or production change only after its specific approval. Completion of this manifest does not grant that approval.
+
+### 3.6.2 Approved local commit record — 28 November 2026
+
+- [x] User approved local commits only for the verified Phase 3 contract, scripts, evidence, and documentation; push and deployment were not approved.
+- [x] Nested `web/` commit `0d2da7481e5293a38d3fea727c2f4dfc012bd1ed` adds only `src/data/offer.json` and `src/data/offer.schema.json`.
+- [x] Root commit `4246dec79b8024dd88bfaa11ec438da6c97b547b` records 26 Phase 3 files plus the `web` gitlink: six scripts, 18 retained artifacts, two trackers, and the pointer.
+- [x] Pre-commit verification passed: six Python compilations, 29/29 regression tests, 10 JSON artifact parses, canonical offer validation, credential-pattern checks, and scoped `git diff --check`.
+- [x] Generated audit Markdown was normalized only for trailing whitespace; `clean_snippet()` now strips trailing whitespace after truncation. Evidence content otherwise remains unchanged.
+- [x] No file, row, article, draft, R2 object, or tracking record was deleted; no `noindex`, UI, Worker, D1/R2, GSC, production, push, or deployment change occurred.
+- [ ] Business/UI/data, Worker/deployment, content-replacement, generator execution, and production approvals remain separate and pending.
 
 ---
 

@@ -93,6 +93,33 @@ def built_page_exists(dist: Path, url: str) -> bool:
     return (dist / path.strip("/") / "index.html").is_file()
 
 
+def load_redirects(dist: Path) -> dict[str, str]:
+    path = dist / "_redirects"
+    if not path.is_file():
+        return {}
+    redirects: dict[str, str] = {}
+    for line in path.read_text(encoding="utf-8").splitlines():
+        parts = line.split()
+        if len(parts) < 2 or parts[0].startswith("#"):
+            continue
+        src, dst = parts[0], parts[1]
+        redirects[src] = dst
+        if src.endswith(".html"):
+            no_ext = src[:-5]
+            redirects.setdefault(no_ext, dst)
+            redirects.setdefault(no_ext + "/", dst)
+    return redirects
+
+
+def redirect_target(redirects: dict[str, str], url: str) -> str | None:
+    path = urlparse(url).path
+    return (
+        redirects.get(path)
+        or redirects.get(path + "/")
+        or redirects.get(path[:-1] if path.endswith("/") else path)
+    )
+
+
 def index_signature(root: ET.Element) -> list[tuple[str | None, str | None]]:
     return [
         (element_text(entry, "loc"), element_text(entry, "lastmod"))
@@ -109,6 +136,7 @@ def validate_dist(dist: Path) -> dict:
     total_urls = 0
     dynamic_sitemaps = 0
     freshness_checks = 0
+    redirect_collisions = 0
 
     if not dist.is_dir():
         return {
@@ -210,6 +238,13 @@ def validate_dist(dist: Path) -> dict:
     if LANDING_PAGE not in regular_urls:
         errors.append({"type": "landing_page_missing", "url": LANDING_PAGE})
 
+    redirects = load_redirects(dist)
+    for url in regular_urls:
+        target = redirect_target(redirects, url)
+        if target:
+            redirect_collisions += 1
+            errors.append({"type": "sitemap_url_redirected", "url": url, "target": target})
+
     unique_urls = len(regular_urls)
     if total_urls != unique_urls:
         errors.append({
@@ -227,6 +262,7 @@ def validate_dist(dist: Path) -> dict:
         "total_urls": total_urls,
         "unique_urls": unique_urls,
         "freshness_checks": freshness_checks,
+        "redirect_collisions": redirect_collisions,
         "child_counts": child_counts,
         "errors": errors,
     }

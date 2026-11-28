@@ -139,6 +139,24 @@ class SitemapPolicyTests(unittest.TestCase):
         (self.dist / "jasa-pembuatan-landing-page/index.html").unlink()
         self.assertIn("missing_built_page", self.error_types())
 
+    def test_sitemap_url_shadowed_by_redirect_alias_is_rejected(self):
+        (self.dist / "_redirects").write_text(
+            "/jasa-pembuatan-landing-page.html "
+            "/blog/jasa-pembuatan-landing-page/ 301\n",
+            encoding="utf-8",
+        )
+        result = self.validate()
+        self.assertEqual(result["status"], "fail")
+        self.assertEqual(result["redirect_collisions"], 1)
+        self.assertIn(
+            {
+                "type": "sitemap_url_redirected",
+                "url": policy.LANDING_PAGE,
+                "target": "/blog/jasa-pembuatan-landing-page/",
+            },
+            result["errors"],
+        )
+
     def test_invalid_child_lastmod_is_rejected(self):
         self.write_urlset(
             "sitemap-services.xml",

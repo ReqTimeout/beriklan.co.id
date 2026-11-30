@@ -63,9 +63,13 @@
             });
         };
         window.addEventListener('scroll', handleScroll, { passive: true });
+        const mobileQuery = window.matchMedia('(max-width: 767px)');
+        const handleMobileChange = (event) => { if (event.matches) closeAll(); };
+        mobileQuery.addEventListener('change', handleMobileChange);
         handleScroll();
         return () => {
             window.removeEventListener('scroll', handleScroll);
+            mobileQuery.removeEventListener('change', handleMobileChange);
             if (rafId) cancelAnimationFrame(rafId);
             if (closeTimeout) clearTimeout(closeTimeout);
         };
@@ -170,14 +174,14 @@
 </div>
 
 <!-- Main nav -->
-<nav class="mynav fixed {isScrolled ? 'md:top-0' : 'md:top-9'} top-0 w-full {isMenuOpen ? 'z-30' : 'z-50'} transition-all duration-300 {isScrolled ? 'bg-white shadow-[0_4px_30px_rgba(15,30,61,0.08)] py-2 border-b border-gray-100' : 'bg-white/95 md:bg-white/90 py-3 md:py-4'}">
+<nav class="mynav fixed {isScrolled ? 'md:top-0' : 'md:top-9'} top-0 w-full {isMenuOpen ? 'z-30' : 'z-50'} transition-all duration-300 {isScrolled ? 'bg-white shadow-[0_4px_30px_rgba(15,30,61,0.08)] py-2 border-b border-gray-100' : 'bg-white/95 md:bg-white/90 py-2.5 md:py-4 backdrop-blur-xl md:backdrop-blur-none'}">
     <div class="absolute bottom-0 left-0 right-0 h-px overflow-hidden">
         <div class="h-full bg-gradient-to-r from-transparent via-accent/40 to-transparent transition-opacity duration-500 {isScrolled ? 'opacity-100' : 'opacity-0'}"></div>
     </div>
 
-    <div class="container mx-auto px-5 md:px-6 flex justify-between items-center gap-4">
-        <!-- Logo -->
-        <a href="/" class="flex items-center gap-2 shrink-0 group" on:click={closeAll}>
+    <div class="container mx-auto px-5 md:px-6 flex justify-between items-center gap-4 min-h-[60px] md:min-h-0">
+        <!-- Logo: home link. Centered on phones; left-aligned from tablet up. -->
+        <a href="/" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 md:static md:left-auto md:top-auto md:translate-x-0 md:translate-y-0 flex items-center gap-2 shrink-0 group" on:click={closeAll}>
             <img
                 src="/logoweb.webp"
                 alt="Beriklan.co.id"
@@ -270,8 +274,8 @@
             Chat
         </a>
 
-        <!-- Mobile hamburger -->
-        <button class="lg:hidden relative w-11 h-11 flex items-center justify-center rounded-full border border-gray-200 bg-white hover:border-ink hover:bg-ink hover:text-white transition-all group" on:click={toggleMobileMenu} aria-label="Buka menu navigasi">
+        <!-- Tablet hamburger only. Phones use the centered logo + bottom action dock. -->
+        <button class="hidden md:flex lg:hidden relative w-11 h-11 items-center justify-center rounded-full border border-gray-200 bg-white hover:border-ink hover:bg-ink hover:text-white transition-all group" on:click={toggleMobileMenu} aria-label="Buka menu navigasi">
             {#if isMenuOpen}
                 <X class="w-5 h-5" />
             {:else}

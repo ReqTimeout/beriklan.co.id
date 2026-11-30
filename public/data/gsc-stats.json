@@ -1,48 +1,48 @@
 {
-  "generated_at": "2026-11-29T08:00:06.406Z",
+  "generated_at": "2026-11-30T08:00:06.908Z",
   "period_days": 28,
   "site_url": "sc-domain:beriklan.co.id",
   "totals": {
-    "clicks": 112,
-    "impressions": 16302,
-    "ctr": 0.0069,
-    "position": 28.887069071279598
+    "clicks": 116,
+    "impressions": 16143,
+    "ctr": 0.0072,
+    "position": 29.13838815585703
   },
   "top_pages": [
     {
       "url": "https://id.beriklan.co.id/",
-      "clicks": 38,
-      "impressions": 702,
+      "clicks": 39,
+      "impressions": 721,
       "ctr": 0.0541,
       "position": 22.1
     },
     {
       "url": "https://beriklan.co.id/jasa-view-live",
-      "clicks": 12,
-      "impressions": 225,
-      "ctr": 0.0533,
-      "position": 9.4
+      "clicks": 13,
+      "impressions": 231,
+      "ctr": 0.0563,
+      "position": 9.5
     },
     {
       "url": "https://id.beriklan.co.id/tag/pasang-iklan-baris-gratis-langsung-tayang-di-google-urutan-teratas",
       "clicks": 5,
-      "impressions": 377,
-      "ctr": 0.0133,
-      "position": 8.5
+      "impressions": 372,
+      "ctr": 0.0134,
+      "position": 8
     },
     {
       "url": "https://beriklan.co.id/",
       "clicks": 4,
-      "impressions": 154,
-      "ctr": 0.026,
-      "position": 26
+      "impressions": 142,
+      "ctr": 0.0282,
+      "position": 27.4
     },
     {
-      "url": "https://beriklan.co.id/jasa-view-live/shopee/",
+      "url": "https://beriklan.co.id/jasa-view-live/instagram/",
       "clicks": 3,
-      "impressions": 16,
-      "ctr": 0.1875,
-      "position": 37.4
+      "impressions": 42,
+      "ctr": 0.0714,
+      "position": 31.4
     },
     {
       "url": "https://beriklan.co.id/blog/jasa-iklan-facebook-untuk-real-estate-murah-di-surabaya/",
@@ -56,21 +56,21 @@
       "clicks": 2,
       "impressions": 11,
       "ctr": 0.1818,
-      "position": 9.5
+      "position": 8.9
     },
     {
       "url": "https://beriklan.co.id/jasa-digital-marketing/",
       "clicks": 2,
-      "impressions": 645,
+      "impressions": 647,
       "ctr": 0.0031,
-      "position": 74.2
+      "position": 74
     },
     {
-      "url": "https://beriklan.co.id/jasa-view-live/instagram/",
+      "url": "https://beriklan.co.id/jasa-view-live/shopee/",
       "clicks": 2,
-      "impressions": 41,
-      "ctr": 0.0488,
-      "position": 33.6
+      "impressions": 15,
+      "ctr": 0.1333,
+      "position": 36.3
     },
     {
       "url": "https://beriklan.co.id/jasa-view-live/shopee/cimahi/",
@@ -84,7 +84,7 @@
       "clicks": 2,
       "impressions": 32,
       "ctr": 0.0625,
-      "position": 15
+      "position": 15.1
     },
     {
       "url": "https://beriklan.co.id/blog/agency-digital-yogyakarta/",
@@ -126,7 +126,7 @@
       "clicks": 1,
       "impressions": 68,
       "ctr": 0.0147,
-      "position": 16.2
+      "position": 16.4
     },
     {
       "url": "https://beriklan.co.id/blog/biaya-jasa-iklan-google-untuk-travel/",
@@ -189,8 +189,8 @@
     {
       "query": "pasang iklan gratis",
       "clicks": 10,
-      "impressions": 143,
-      "ctr": 0.0699,
+      "impressions": 146,
+      "ctr": 0.0685,
       "position": 16.1
     },
     {
@@ -198,13 +198,13 @@
       "clicks": 4,
       "impressions": 52,
       "ctr": 0.0769,
-      "position": 21.7
+      "position": 20.5
     },
     {
       "query": "beriklan",
       "clicks": 2,
-      "impressions": 81,
-      "ctr": 0.0247,
+      "impressions": 72,
+      "ctr": 0.0278,
       "position": 2
     },
     {
@@ -247,7 +247,7 @@
       "clicks": 1,
       "impressions": 17,
       "ctr": 0.0588,
-      "position": 7.1
+      "position": 6.9
     },
     {
       "query": "kalkulator roas tiktok",
@@ -259,9 +259,9 @@
     {
       "query": "kursus digital marketing jogja",
       "clicks": 1,
-      "impressions": 47,
-      "ctr": 0.0213,
-      "position": 15.2
+      "impressions": 46,
+      "ctr": 0.0217,
+      "position": 15.3
     },
     {
       "query": "pasang iklan baris gratis langsung tayang di google urutan teratas",
@@ -280,9 +280,9 @@
     {
       "query": "website iklan gratis",
       "clicks": 1,
-      "impressions": 17,
-      "ctr": 0.0588,
-      "position": 19.3
+      "impressions": 19,
+      "ctr": 0.0526,
+      "position": 22.8
     },
     {
       "query": "5g resort",
@@ -294,7 +294,7 @@
     {
       "query": "ads budget",
       "clicks": 0,
-      "impressions": 19,
+      "impressions": 21,
       "ctr": 0,
       "position": 21.8
     },
@@ -365,8 +365,8 @@
   "by_country": [
     {
       "country": "idn",
-      "clicks": 110,
-      "impressions": 15743
+      "clicks": 114,
+      "impressions": 15576
     },
     {
       "country": "sau",
@@ -376,27 +376,27 @@
     {
       "country": "vnm",
       "clicks": 1,
-      "impressions": 8
+      "impressions": 9
     },
     {
       "country": "are",
       "clicks": 0,
-      "impressions": 3
+      "impressions": 4
     },
     {
       "country": "arg",
       "clicks": 0,
-      "impressions": 4
+      "impressions": 5
     },
     {
       "country": "aus",
       "clicks": 0,
-      "impressions": 11
+      "impressions": 12
     },
     {
       "country": "aze",
       "clicks": 0,
-      "impressions": 1
+      "impressions": 2
     },
     {
       "country": "bel",
@@ -416,29 +416,22 @@
   ],
   "by_device": [
     {
-      "device": "DESKTOP",
-      "clicks": 56,
-      "impressions": 10094
+      "device": "MOBILE",
+      "clicks": 58,
+      "impressions": 5827
     },
     {
-      "device": "MOBILE",
-      "clicks": 55,
-      "impressions": 5883
+      "device": "DESKTOP",
+      "clicks": 57,
+      "impressions": 9980
     },
     {
       "device": "TABLET",
       "clicks": 1,
-      "impressions": 325
+      "impressions": 336
     }
   ],
   "daily": [
-    {
-      "date": "2026-11-01",
-      "clicks": 2,
-      "impressions": 544,
-      "ctr": 0.0037,
-      "position": 27
-    },
     {
       "date": "2026-11-02",
       "clicks": 2,
@@ -620,6 +613,13 @@
       "impressions": 484,
       "ctr": 0.0207,
       "position": 35.7
+    },
+    {
+      "date": "2026-11-28",
+      "clicks": 6,
+      "impressions": 385,
+      "ctr": 0.0156,
+      "position": 36.8
     }
   ],
   "freshness_alerts": []

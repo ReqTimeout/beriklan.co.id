@@ -66,21 +66,23 @@ const schema = {
     <StickyCTA client:only="svelte" />
 
     <!-- HERO -->
-    <header class="hero relative pt-28 md:pt-44 pb-12 md:pb-16 overflow-hidden bg-gradient-to-br from-white via-soft to-beige">
+    <header data-theme="midnight" class="hero bk-hero relative pt-28 md:pt-44 pb-12 md:pb-16 overflow-hidden">
+        <div class="absolute inset-0 opacity-[0.4] pointer-events-none hero-grid"></div>
+        <div class="bk-hero-glow" aria-hidden="true"></div>
         <div class="abs-blob abs-blob-1"></div>
         <div class="container mx-auto px-6 text-center max-w-3xl relative z-10">
-            <div class="hero-eyebrow inline-flex items-center gap-2 px-4 py-2 bg-white border border-gray-200 text-ink font-semibold rounded-full text-xs tracking-wider uppercase shadow-sm mb-6">
+            <div class="hero-eyebrow inline-flex items-center gap-2 font-semibold text-xs tracking-wider uppercase mb-6">
                 <span class="relative flex h-2 w-2">
                     <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green opacity-75"></span>
                     <span class="relative inline-flex rounded-full h-2 w-2 bg-green"></span>
                 </span>
                 Tim Online · Respon dalam 1 Jam
             </div>
-            <h1 class="font-display font-extrabold text-4xl md:text-5xl lg:text-6xl text-ink leading-[1.05] tracking-tight mb-6 anim-fade-up">
+            <h1 class="hero-h1 font-display font-extrabold text-4xl md:text-5xl lg:text-6xl leading-[1.05] tracking-tight mb-6 anim-fade-up">
                 Hubungi Tim<br/>
-                <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary-2 to-accent">Beriklan Sekarang.</span>
+                <span class="bk-hl">Beriklan Sekarang.</span>
             </h1>
-            <p class="text-base md:text-lg text-muted leading-relaxed anim-fade-up" style="animation-delay: 120ms;">
+            <p class="hero-sub text-base md:text-lg leading-relaxed anim-fade-up" style="animation-delay: 120ms;">
                 Pilih channel favorit Anda — WhatsApp, telepon, email, atau datang langsung ke kantor.
                 Semua ditanggapi oleh tim profesional, bukan bot.
             </p>

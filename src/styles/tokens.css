@@ -1,0 +1,39 @@
+/* Beriklan Bold Ledger — design tokens (additive, Fase 1.3)
+ * Token Tailwind lama (primary/accent/soft/beige/ink/muted) tetap dipakai 432 file.
+ * Token ini untuk komponen/gaya baru; JANGAN hapus token lama. */
+:root {
+  /* paper/ink OKLCH — ekuivalen navy/beige existing */
+  --paper: oklch(0.985 0.006 85);        /* warm near-white */
+  --paper-2: oklch(0.965 0.010 85);
+  --ink: oklch(0.24 0.05 265);           /* navy #0f1e3d */
+  --ink-2: oklch(0.45 0.03 265);
+  --ink-3: oklch(0.62 0.02 265);
+  --accent: oklch(0.75 0.15 75);         /* amber #f59e0b */
+  --accent-ink: oklch(0.55 0.13 60);     /* fill tombol AA vs putih */
+  --accent-hover: oklch(0.48 0.12 60);   /* LEBIH GELAP, tak pernah lebih terang */
+  --pop: oklch(0.65 0.13 235);           /* teal #0ea5e9 — highlight kecil saja */
+  --dark-panel: oklch(0.20 0.04 265);
+  --hairline: color-mix(in oklab, var(--ink) 8%, transparent);
+  --hairline-strong: color-mix(in oklab, var(--ink) 14%, transparent);
+  /* sticker chrome */
+  --sticker-border: 2px solid var(--ink);
+  --sticker-shadow: 4px 4px 0 var(--ink);
+  --sticker-shadow-sm: 2px 2px 0 var(--ink);
+  --sticker-shadow-hover: 6px 6px 0 var(--ink);
+  --radius-sticker: 20px;
+  --radius-sticker-lg: 28px;
+  /* motion */
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-dramatic: cubic-bezier(0.16, 1, 0.3, 1);
+  /* type scale */
+  --text-hero: 2.5rem;
+  --text-h2: 1.75rem;
+  --text-h3: 1.25rem;
+  --text-lead: 1.125rem;
+  --text-body: 1.0625rem;
+}
+@media (min-width: 1024px) {
+  :root {
+    --text-hero: 3.75rem;
+  }
+}

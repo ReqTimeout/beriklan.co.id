@@ -2,7 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import Navbar from '../../components/Navbar.svelte';
 import StickyCTA from '../../components/StickyCTA.svelte';
-import PricingCards from '../../components/PricingCards.svelte';
+import PricingCards from '../../components/PricingCards.astro';
 import FaqAccordion from '../../components/FaqAccordion.svelte';
 import Footer from '../../components/Footer.svelte';
 
@@ -53,7 +53,7 @@ const waLink = `https://wa.me/62811919328?text=Halo%20Beriklan%2C%20saya%20terta
     <Navbar client:only="svelte" />
     <StickyCTA client:only="svelte" />
 
-    <header class="relative pt-28 md:pt-44 pb-16 md:pb-20 overflow-hidden bg-gradient-to-br from-white via-soft to-beige">
+    <header class="relative pt-24 md:pt-44 pb-12 md:pb-20 overflow-hidden bg-gradient-to-br from-white via-soft to-beige">
         <div class="container mx-auto px-6 relative z-10 text-center max-w-3xl mx-auto">
             <div class="inline-flex items-center gap-2 px-4 py-2 bg-white border border-gray-200 rounded-full text-xs font-semibold tracking-wider uppercase shadow-sm mb-5">
                 <span class="relative flex h-2 w-2">
@@ -80,7 +80,7 @@ const waLink = `https://wa.me/62811919328?text=Halo%20Beriklan%2C%20saya%20terta
         </div>
     </header>
 
-    <section id="harga" class="py-20 md:py-28 bg-gradient-to-br from-soft via-white to-beige">
+    <section id="harga" class="py-12 md:py-28 bg-gradient-to-br from-soft via-white to-beige">
         <div class="container mx-auto px-6">
             <div class="text-center max-w-2xl mx-auto mb-12">
                 <h2 class="font-display font-extrabold text-3xl md:text-5xl text-ink leading-[1.1] tracking-tight">
@@ -88,11 +88,11 @@ const waLink = `https://wa.me/62811919328?text=Halo%20Beriklan%2C%20saya%20terta
                 </h2>
                 <p class="mt-4 text-muted max-w-xl mx-auto">Biaya management campaign. Ad spend Google dibayar langsung oleh Anda — tanpa markup.</p>
             </div>
-            <PricingCards tiers={tiers} pageSlug="Google Ads" highlightIndex={tiers.findIndex(t => t.highlight)} client:only="svelte" />
+            <PricingCards tiers={tiers} pageSlug="Google Ads" highlightIndex={tiers.findIndex(t => t.highlight)} />
         </div>
     </section>
 
-    <section class="py-20 md:py-28 bg-white">
+    <section class="py-12 md:py-28 bg-white">
         <div class="container mx-auto px-6 max-w-3xl">
             <h2 class="font-display font-extrabold text-2xl md:text-3xl text-ink mb-6">Biaya Google Ads di {cityName}</h2>
             <div class="space-y-4 text-muted text-base leading-relaxed">
@@ -109,14 +109,14 @@ const waLink = `https://wa.me/62811919328?text=Halo%20Beriklan%2C%20saya%20terta
         </div>
     </section>
 
-    <section class="py-20 md:py-28 bg-soft">
+    <section class="py-12 md:py-28 bg-soft">
         <div class="container mx-auto px-6 max-w-2xl">
             <h2 class="font-display font-extrabold text-2xl md:text-3xl text-ink mb-8 text-center">Pertanyaan Seputar Harga Google Ads</h2>
             <FaqAccordion items={faqs} client:visible />
         </div>
     </section>
 
-    <section class="py-20 md:py-28 bg-gradient-to-br from-ink via-primary-2 to-ink text-white text-center">
+    <section class="py-12 md:py-28 bg-gradient-to-br from-ink via-primary-2 to-ink text-white text-center">
         <div class="container mx-auto px-6 max-w-2xl">
             <h2 class="font-display font-extrabold text-3xl md:text-5xl leading-[1.1] tracking-tight mb-4">
                 Siap mulai iklan Google<br/>

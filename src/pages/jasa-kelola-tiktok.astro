@@ -3,8 +3,8 @@ import Layout from '../layouts/Layout.astro';
 
 import Navbar from '../components/Navbar.svelte';
 import StickyCTA from '../components/StickyCTA.svelte';
-import InstagramCalendarMock from '../components/InstagramCalendarMock.svelte';
-import PricingCards from '../components/PricingCards.svelte';
+import ContentCalendarMock from '../components/ContentCalendarMock.astro';
+import PricingCards from '../components/PricingCards.astro';
 import FaqAccordion from '../components/FaqAccordion.svelte';
 import PAASection from '../components/PAASection.astro';
 import RelatedServices from '../components/RelatedServices.svelte';
@@ -28,12 +28,12 @@ const tiers = [
         features: [
             'Upload 30 produk',
             'Edit foto produk',
-            '1x ads TikTok 7 hari',
+            '1x setup ads TikTok 7 hari (budget terpisah)',
             'Setup affiliate',
             'Optimasi followers',
             'Report',
         ],
-        priceNote: 'termasuk ad spend 7 hari',
+        priceNote: 'ad spend dibayar terpisah ke TikTok',
         disclaimer: 'Tanpa kontrak panjang. Berhenti kapan saja.',
     },
     {
@@ -130,8 +130,9 @@ import ServiceArticleLinks from '../components/ServiceArticleLinks.astro';
     <StickyCTA client:only="svelte" />
 
     <!-- ====================== HERO ====================== -->
-    <header class="hero relative pt-28 md:pt-44 pb-16 md:pb-24 overflow-hidden bg-gradient-to-br from-white via-soft to-beige">
+    <header data-theme="midnight" class="hero bk-hero relative pt-24 md:pt-44 pb-12 md:pb-24 overflow-hidden">
         <div class="absolute inset-0 opacity-[0.4] pointer-events-none hero-grid"></div>
+        <div class="bk-hero-glow" aria-hidden="true"></div>
         <div class="abs-blob abs-blob-1"></div>
         <div class="abs-blob abs-blob-2"></div>
 
@@ -141,7 +142,7 @@ import ServiceArticleLinks from '../components/ServiceArticleLinks.astro';
 
         <div class="container mx-auto px-6 grid lg:grid-cols-2 gap-12 lg:gap-16 items-center relative z-10">
             <div class="space-y-7 text-center lg:text-left">
-                <div class="hero-eyebrow inline-flex items-center gap-2 px-4 py-2 bg-white border border-gray-200 text-ink font-semibold rounded-full text-xs tracking-wider uppercase shadow-sm">
+                <div class="hero-eyebrow inline-flex items-center gap-2 font-semibold text-xs tracking-wider uppercase">
                     <span class="relative flex h-2 w-2">
                         <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75"></span>
                         <span class="relative inline-flex rounded-full h-2 w-2 bg-accent"></span>
@@ -151,7 +152,7 @@ import ServiceArticleLinks from '../components/ServiceArticleLinks.astro';
 
                 <h1 class="hero-h1 font-display font-extrabold text-4xl md:text-5xl lg:text-[2.6rem] xl:text-[2.9rem] text-ink leading-[1.05] tracking-tight">
                     <span class="anim-fade-up">Jasa Kelola TikTok</span><br/>
-                    <span class="anim-fade-up text-transparent bg-clip-text bg-gradient-to-r from-primary-2 to-accent" style="animation-delay: 80ms;">Konten Berkualitas,</span><br/>
+                    <span class="anim-fade-up bk-hl" style="animation-delay: 80ms;">Konten Berkualitas,</span><br/>
                     <span class="anim-fade-up" style="animation-delay: 160ms;">Followers Bertumbuh.</span>
                 </h1>
 
@@ -160,27 +161,27 @@ import ServiceArticleLinks from '../components/ServiceArticleLinks.astro';
                 </p>
 
                 <div class="hero-ctas flex flex-col sm:flex-row gap-3 justify-center lg:justify-start pt-2 anim-fade-up" style="animation-delay: 320ms;">
-                    <a href={waLink} target="_blank" rel="noopener" class="group relative inline-flex items-center justify-center gap-2 bg-ink text-white px-7 py-4 rounded-full font-bold shadow-lg hover:shadow-pop overflow-hidden btn-shine">
+                    <a href={waLink} target="_blank" rel="noopener" class="group relative inline-flex items-center justify-center gap-2 px-7 py-4 font-bold overflow-hidden btn-shine">
                         <span class="relative z-10 flex items-center gap-2">
                             Diskusi via WhatsApp
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 group-hover:translate-x-1 group-hover:rotate-12 transition" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                         </span>
                     </a>
-                    <a href="#pricing" class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full font-bold text-ink border border-gray-200 bg-white hover:border-ink hover:-translate-y-0.5 transition-all">
+                    <a href="#pricing" class="inline-flex items-center justify-center gap-2 px-7 py-4 font-bold transition-all">
                         Lihat Paket & Harga
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
                     </a>
                 </div>
 
-                <div class="hero-trust pt-6 border-t border-gray-200/60 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-3 text-xs md:text-sm reveal" style="transition-delay: 200ms;">
-                    <div class="flex items-center gap-2 trust-item"><span class="check-icon"></span><span class="text-muted"><strong class="text-ink">9 tahun</strong> mengelola campaign iklan</span></div>
-                    <div class="flex items-center gap-2 trust-item"><span class="check-icon"></span><span class="text-muted">Optimasi berbasis data, bukan tebakan</span></div>
-                    <div class="flex items-center gap-2 trust-item"><span class="check-icon"></span><span class="text-muted">Laporan <strong class="text-ink">setiap Senin</strong>, bahasa yang mudah dipahami</span></div>
+                <div class="hero-trust pt-6 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-3 text-xs md:text-sm reveal" style="transition-delay: 200ms;">
+                    <div class="flex items-center gap-2 trust-item"><span class="check-icon"></span><span><strong>9 tahun</strong> mengelola campaign iklan</span></div>
+                    <div class="flex items-center gap-2 trust-item"><span class="check-icon"></span><span>Optimasi berbasis data, bukan tebakan</span></div>
+                    <div class="flex items-center gap-2 trust-item"><span class="check-icon"></span><span>Laporan <strong>setiap Senin</strong>, bahasa yang mudah dipahami</span></div>
                 </div>
             </div>
 
             <div class="relative flex justify-center lg:justify-end anim-fade-up" style="animation-delay: 400ms;">
-                <InstagramCalendarMock client:only="svelte" />
+                <ContentCalendarMock platform="tiktok" month="November 2026" />
             </div>
         </div>
     </header>
@@ -207,7 +208,7 @@ import ServiceArticleLinks from '../components/ServiceArticleLinks.astro';
     <StatsBand />
 
     <!-- ====================== WHY FACEBOOK ADS ====================== -->
-    <section class="py-20 md:py-28 bg-white relative overflow-hidden">
+    <section class="py-12 md:py-28 bg-white relative overflow-hidden">
         <div class="container mx-auto px-6">
             <div class="text-center max-w-2xl mx-auto mb-12 reveal">
                 <p class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-accent">
@@ -245,7 +246,7 @@ import ServiceArticleLinks from '../components/ServiceArticleLinks.astro';
     </section>
 
     <!-- ====================== FEATURES GRID ====================== -->
-    <section id="fitur" class="py-20 md:py-28 bg-soft relative overflow-hidden">
+    <section id="fitur" class="py-12 md:py-28 bg-soft relative overflow-hidden">
         <div class="container mx-auto px-6">
             <div class="text-center max-w-2xl mx-auto mb-12 reveal">
                 <p class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-accent">
@@ -264,7 +265,7 @@ import ServiceArticleLinks from '../components/ServiceArticleLinks.astro';
     </section>
 
     <!-- ====================== HOW IT WORKS ====================== -->
-    <section class="py-20 md:py-28 bg-white relative overflow-hidden">
+    <section class="py-12 md:py-28 bg-white relative overflow-hidden">
         <div class="absolute inset-0 opacity-30 pointer-events-none" style="background-image: radial-gradient(circle at 2px 2px, rgba(15,30,61,0.05) 1px, transparent 0); background-size: 32px 32px;"></div>
 
         <div class="container mx-auto px-6 relative">
@@ -285,7 +286,7 @@ import ServiceArticleLinks from '../components/ServiceArticleLinks.astro';
     </section>
 
     <!-- ====================== PRICING ====================== -->
-    <section id="pricing" class="py-20 md:py-28 bg-gradient-to-br from-soft via-white to-beige relative overflow-hidden">
+    <section id="pricing" class="py-12 md:py-28 bg-gradient-to-br from-soft via-white to-beige relative overflow-hidden">
         <div class="abs-blob abs-blob-3"></div>
         <div class="container mx-auto px-6 relative">
             <div class="text-center max-w-2xl mx-auto mb-12 reveal">
@@ -303,7 +304,7 @@ import ServiceArticleLinks from '../components/ServiceArticleLinks.astro';
                 </p>
             </div>
 
-            <PricingCards tiers={tiers} pageSlug="Kelola TikTok" highlightIndex={1} columns={3} client:only="svelte" />
+            <PricingCards tiers={tiers} pageSlug="Kelola TikTok" highlightIndex={1} columns={3} />
 
             <div class="mt-10 max-w-2xl mx-auto reveal">
                 <div class="bg-white rounded-2xl border border-gray-100 p-5 md:p-6 shadow-soft">
@@ -329,7 +330,7 @@ import ServiceArticleLinks from '../components/ServiceArticleLinks.astro';
     <ComparisonTable serviceName="TikTok" />
 
     <!-- ====================== STATS / TRUST ====================== -->
-    <section class="py-20 md:py-28 bg-ink text-white relative overflow-hidden">
+    <section class="py-12 md:py-28 bg-ink text-white relative overflow-hidden">
         <div class="abs-radaial-1"></div>
         <div class="stat-orb stat-orb-1"></div>
         <div class="stat-orb stat-orb-2"></div>
@@ -371,7 +372,7 @@ import ServiceArticleLinks from '../components/ServiceArticleLinks.astro';
     </section>
 
     <!-- ====================== TESTIMONIALS ====================== -->
-    <section class="py-20 md:py-28 bg-white relative overflow-hidden">
+    <section class="py-12 md:py-28 bg-white relative overflow-hidden">
         <div class="container mx-auto px-6">
             <div class="text-center max-w-2xl mx-auto mb-12 reveal">
                 <p class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-accent">
@@ -427,7 +428,7 @@ import ServiceArticleLinks from '../components/ServiceArticleLinks.astro';
     </section>
 
     <!-- ====================== FAQ ====================== -->
-    <section id="faq" class="py-20 md:py-28 bg-soft relative overflow-hidden">
+    <section id="faq" class="py-12 md:py-28 bg-soft relative overflow-hidden">
         <svg class="absolute -left-12 top-16 w-40 h-40 opacity-40 hidden md:block" viewBox="0 0 100 100" aria-hidden="true">
             <defs>
                 <linearGradient id="faqGradFb" x1="0" x2="1" y1="0" y2="1">
@@ -466,7 +467,7 @@ import ServiceArticleLinks from '../components/ServiceArticleLinks.astro';
     <RelatedServices items={relatedItems} pillarHref="/jasa-kelola-tiktok/pilar/" pillarLabel="Panduan Lengkap Kelola Tiktok" client:visible />
 
     <!-- ====================== FINAL CTA ====================== -->
-    <section class="py-20 md:py-28 bg-gradient-to-br from-ink via-primary-2 to-ink text-white relative overflow-hidden">
+    <section class="py-12 md:py-28 bg-gradient-to-br from-ink via-primary-2 to-ink text-white relative overflow-hidden">
         <div class="absolute inset-0 pointer-events-none opacity-[0.08] cta-grid"></div>
         <div class="abs-radaial-2"></div>
 

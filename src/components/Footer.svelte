@@ -7,8 +7,10 @@
         { label: 'Google Search Ads', href: '/jasa-iklan-google' },
         { label: 'TikTok Ads', href: '/jasa-iklan-tiktok' },
         { label: 'YouTube Ads', href: '/jasa-iklan-youtube' },
-        { label: 'Buzzer Live', href: '/jasa-view-live', highlight: true },
+        { label: 'View Live', href: '/jasa-view-live', highlight: true },
+        { label: 'Buzzer Live', href: '/jasa-buzzer-live' },
         { label: 'Pembuatan Website', href: '/jasa-pembuatan-website' },
+        { label: 'SEO', href: '/jasa-seo' },
     ];
 
     const live = [
@@ -25,7 +27,9 @@
         { label: 'Google Ads', href: '/harga-iklan-google/bandung' },
         { label: 'TikTok Ads', href: '/harga-iklan-tiktok/bandung' },
         { label: 'YouTube Ads', href: '/harga-iklan-youtube/bandung' },
-        { label: 'Buzzer Live', href: '/jasa-view-live/tiktok/bandung' },
+        { label: 'View Live TikTok', href: '/jasa-view-live/tiktok/bandung' },
+        { label: 'Buzzer Live', href: '/jasa-buzzer-live' },
+        { label: 'SEO', href: '/jasa-seo' },
     ];
 
     const tools = [
@@ -71,53 +75,8 @@
             </div>
         </div>
 
-        <div class="grid md:grid-cols-2 gap-8 py-10 border-b border-white/10">
-            <div>
-                <h4 class="font-display font-bold text-xl md:text-2xl">Update Bulanan dari Tim Beriklan</h4>
-                <p class="text-white/60 mt-2 text-sm leading-relaxed max-w-md">
-                    Tips iklan Meta, Google, TikTok, YouTube + data industri. Dikirim 1× sebulan. Tanpa spam, berhenti kapan saja.
-                </p>
-            </div>
-            <div class="md:max-w-sm md:ml-auto md:w-full">
-                <form id="nl-form" class="space-y-2.5" novalidate>
-                    <input
-                        type="text"
-                        name="name"
-                        placeholder="Nama (opsional)"
-                        class="w-full px-3.5 py-2.5 text-sm bg-white/5 border border-white/10 rounded-full text-white placeholder-white/40 focus:outline-none focus:border-accent focus:bg-white/10 transition"
-                    />
-                    <div class="flex gap-2">
-                        <input
-                            type="email"
-                            name="email"
-                            placeholder="email@bisnis.com"
-                            class="flex-1 min-w-0 px-3.5 py-2.5 text-sm bg-white/5 border border-white/10 rounded-full text-white placeholder-white/40 focus:outline-none focus:border-accent focus:bg-white/10 transition"
-                            required
-                        />
-                        <button
-                            type="submit"
-                            class="shrink-0 px-5 py-2.5 text-sm font-bold bg-accent text-ink rounded-full hover:bg-accent-2 transition disabled:opacity-50"
-                        >
-                            Daftar
-                        </button>
-                    </div>
-                    <input
-                        type="text"
-                        name="website"
-                        tabindex="-1"
-                        autocomplete="off"
-                        class="absolute opacity-0 pointer-events-none -left-[9999px]"
-                        aria-hidden="true"
-                    />
-                    <p class="nl-status text-[11px] text-white/40 leading-snug">
-                        Kami kirim 1 update/bulan. Berhenti kapan saja.
-                    </p>
-                </form>
-            </div>
-        </div>
-
-        <div class="grid md:grid-cols-6 gap-8 py-12">
-            <div class="md:col-span-1">
+        <div class="grid grid-cols-2 md:grid-cols-6 gap-x-6 gap-y-10 md:gap-8 py-10 md:py-12">
+            <div class="col-span-2 md:col-span-1">
                 <a href="/" class="flex items-center gap-2">
                     <img src="/logoweb.webp" alt="Beriklan.co.id" class="h-10 w-auto brightness-0 invert" />
                 </a>

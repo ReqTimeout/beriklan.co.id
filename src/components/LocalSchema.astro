@@ -37,6 +37,9 @@ interface Service {
 interface Tier {
     name: string;
     priceLabel: string;
+    priceMode?: "fixed" | "quote" | "range";
+    minPrice?: number;
+    maxPrice?: number;
     duration?: string;
     tagline?: string;
     features?: string[];
@@ -145,6 +148,51 @@ function genLocalBusiness(c: City) {
     };
 }
 
+function parsePriceNumber(value: string): number | null {
+    const normalized = value
+        .trim()
+        .replace(/^rp\s*/i, '')
+        .replace(/\./g, '')
+        .replace(/\s/g, '')
+        .toLowerCase();
+    const match = normalized.match(/^(\d+(?:,\d+)?)(rb|jt)?$/);
+    if (!match) return null;
+    let amount = Number(match[1].replace(',', '.'));
+    if (match[2] === 'rb') amount *= 1_000;
+    if (match[2] === 'jt') amount *= 1_000_000;
+    return Number.isFinite(amount) && amount >= 0 ? amount : null;
+}
+
+function genTierOffer(t: Tier, serviceName: string) {
+    const offer: any = {
+        "@type": "Offer",
+        "name": `${t.name} · ${serviceName}`,
+        "priceCurrency": "IDR"
+    };
+    if (t.priceMode === "quote") return offer;
+
+    const label = String(t.priceLabel || '').trim();
+    const parts = label.split(/\s*[–—-]\s*/);
+    const isRange = t.priceMode === "range" || t.minPrice != null || t.maxPrice != null || parts.length === 2;
+    if (isRange) {
+        const minPrice = typeof t.minPrice === "number" ? t.minPrice : parts.length === 2 ? parsePriceNumber(parts[0]) : null;
+        const maxPrice = typeof t.maxPrice === "number" ? t.maxPrice : parts.length === 2 ? parsePriceNumber(parts[1]) : null;
+        if (minPrice != null && maxPrice != null && minPrice >= 0 && maxPrice >= minPrice) {
+            offer.priceSpecification = {
+                "@type": "PriceSpecification",
+                "minPrice": minPrice,
+                "maxPrice": maxPrice,
+                "priceCurrency": "IDR"
+            };
+        }
+        return offer;
+    }
+
+    const price = parsePriceNumber(label);
+    if (price != null) offer.price = price;
+    return offer;
+}
+
 function genService(s: Service, c?: City) {
     // Build offer catalog from tiers if available, else omit
     let offerCatalog: any = null;
@@ -152,12 +200,7 @@ function genService(s: Service, c?: City) {
         offerCatalog = {
             "@type": "OfferCatalog",
             "name": `Paket ${s.name}`,
-            "itemListElement": tiers.map((t) => ({
-                "@type": "Offer",
-                "name": `${t.name} · ${s.name}`,
-                "price": (t.priceLabel || "0").replace(/\./g, ""),
-                "priceCurrency": "IDR"
-            }))
+            "itemListElement": tiers.map((t) => genTierOffer(t, s.name))
         };
     }
     return {
@@ -282,7 +325,7 @@ const howToSchema = genHowTo(howSteps, service, city);
 
 const schemas: any[] = [];
 if (type === "city-service" && city && service) {
-    const lb = genLocalBusiness(city);
+    const lb: any = genLocalBusiness(city);
     if (reviewSchemas.length > 0) lb.review = reviewSchemas;
     schemas.push(lb);
     const svc = genService(service, city);
@@ -291,7 +334,7 @@ if (type === "city-service" && city && service) {
     schemas.push(svc);
 }
 if (type === "city-only" && city) {
-    const lb = genLocalBusiness(city);
+    const lb: any = genLocalBusiness(city);
     if (reviewSchemas.length > 0) lb.review = reviewSchemas;
     schemas.push(lb);
 }

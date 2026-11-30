@@ -15,7 +15,9 @@
         { id: 'kelola-ig', label: 'Kelola Instagram', desc: 'Manajemen konten', emoji: '📲' },
         { id: 'kelola-tt', label: 'Kelola TikTok', desc: 'Manajemen video pendek', emoji: '🎤' },
         { id: 'web', label: 'Pembuatan Website', desc: 'Profesional, multi-halaman', emoji: '🌐' },
-        { id: 'lp', label: 'Landing Page + Ads', desc: 'Paket promo 1.999rb', emoji: '🚀' },
+        { id: 'lp', label: 'Landing Page', desc: 'Rp 2.000.000 sekali bayar', emoji: '🚀' },
+        { id: 'seo', label: 'SEO', desc: 'Rp 2.500.000/bulan', emoji: '🔎' },
+        { id: 'buzzer', label: 'Buzzer Live', desc: '25rb – 175rb/sesi', emoji: '🎙️' },
     ];
 
     const budgets = [

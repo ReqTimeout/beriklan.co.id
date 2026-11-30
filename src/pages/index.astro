@@ -4,24 +4,28 @@ import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar.svelte';
 import StickyCTA from '../components/StickyCTA.svelte';
 import HeroVisual from '../components/HeroVisual.svelte';
-import PainPoints from '../components/PainPoints.svelte';
+import PainPoints from '../components/PainPoints.astro';
 import AuditTool from '../components/AuditTool.svelte';
-import Method from '../components/Method.svelte';
-import Services from '../components/Services.svelte';
-import Testimonials from '../components/Testimonials.svelte';
-import Faq from '../components/Faq.svelte';
+import Method from '../components/Method.astro';
+import Services from '../components/Services.astro';
+import Testimonials from '../components/Testimonials.astro';
+import Faq from '../components/Faq.astro';
 import Footer from '../components/Footer.svelte';
+import { Lock, BarChart3, CalendarCheck } from 'lucide-svelte';
+import { waAuditLink } from '../utils/wa.js';
 
-const waLink = "https://wa.me/62811919328?text=Halo%20Beriklan%2C%20saya%20ingin%20audit%20campaign%20iklan%20saya";
+const waLink = waAuditLink('layanan Beriklan', '3.500.000');
 
 // P1: SEO — structured data (FAQ + Breadcrumb + LocalBusiness)
 const faq = [
-    { question: "Berapa harga jasa digital marketing di Beriklan.co.id?", answer: "Mulai dari Rp 2,5 juta per bulan untuk paket Digital Marketing. Untuk Google Ads mulai Rp 1 juta ad spend. Pembuatan website mulai Rp 1,5 juta. Semua paket sudah termasuk laporan mingguan, optimasi, dan akses penuh ke akun iklan Anda." },
-    { question: "Apakah ada kontrak minimum?", answer: "Tidak ada kontrak minimum. Anda bisa berhenti kapan saja tanpa penalti. Kami yakin dengan hasil kerja kami, bukan dengan mengikat Anda di kontrak panjang." },
-    { question: "Berapa lama setup campaign iklan?", answer: "Setup awal 1-3 hari kerja untuk campaign sederhana, 5-7 hari untuk campaign kompleks dengan multiple platform. Setelah setup, optimasi rutin dilakukan setiap minggu." },
-    { question: "Apakah tim Beriklan bersertifikat?", answer: "Ya. Tim kami Meta Business Partner (Facebook & Instagram) dan Google Partner. Sertifikasi ini menjamin kami mengikuti best practice platform dan punya akses langsung ke support Google." },
-    { question: "Bagaimana cara tracking hasilnya?", answer: "Kami setup Google Tag Manager + Google Analytics 4 + Meta Pixel di website Anda. Anda bisa akses dashboard real-time untuk melihat traffic, leads, dan conversion. Laporan mingguan dikirim via WhatsApp atau email." },
-    { question: "Apakah ada garansi hasil?", answer: "Kami tidak bisa menjamin angka spesifik karena advertising itu dynamic. Yang kami jamin: transparansi data, laporan rutin, dan optimasi terus-menerus. Kalau di bulan pertama ROI belum sesuai, kami review strategy tanpa biaya tambahan." },
+    { question: "Apakah fee sudah termasuk budget iklan?", answer: "BELUM. Fee = biaya jasa pengelolaan. Budget iklan Anda bayar langsung ke platform di akun milik Anda sendiri — tanpa markup, tanpa biaya tersembunyi." },
+    { question: "Berapa fee pengelolaan di Beriklan.co.id?", answer: "Mulai Rp 2.500.000 per bulan (floor retainer ads). Meta Ads Rp 3.500.000, Google Ads Rp 2.500.000–5.000.000, TikTok/YouTube Rp 2.500.000–4.000.000, Combo Meta+Google Rp 6.000.000. Budget iklan selalu terpisah." },
+    { question: "Apakah ada kontrak minimum?", answer: "Tidak ada kontrak minimum. Minimum kerja 1 bulan, Anda bisa berhenti kapan saja tanpa penalti. Kami yakin dengan hasil kerja kami, bukan dengan mengikat Anda di kontrak panjang." },
+    { question: "Kenapa fee-nya flat, bukan persen dari budget?", answer: "Agency lazim memungut 10–20% dari budget iklan — makin besar spend, makin besar fee mereka. Kami flat: fee naik hanya kalau scope kerja bertambah, bukan kalau dompet Anda terbuka." },
+    { question: "Berapa lama dari brief sampai iklan tayang?", answer: "Rata-rata 7–14 hari: Hari 1 dengar (brief 30 menit), Hari 2–4 diagnosa (audit + Brief Strategi), Hari 5–10 bangun (kreatif/copy/LP/tracking), Hari 11+ jalan dan rawat. Maksimal 30 hari." },
+    { question: "Apakah tim Beriklan bersertifikat?", answer: "Ya. Tim kami Meta Business Partner (Facebook & Instagram) dan Google Partner. Sertifikasi ini menjamin kami mengikuti best practice platform dan punya akses langsung ke support." },
+    { question: "Bagaimana cara tracking hasilnya?", answer: "Kami setup Google Tag Manager + Google Analytics 4 + Meta Pixel di website Anda. Anda bisa akses dashboard real-time. Laporan mingguan dikirim tiap Senin dalam bahasa manusia, bukan jargon." },
+    { question: "Apakah ada garansi hasil?", answer: "Kami tidak bisa menjamin angka spesifik karena advertising itu dynamic — tidak ada agency jujur yang bisa janji ranking 1 dalam 30 hari. Yang kami jamin: transparansi data, laporan rutin, dan optimasi terus-menerus." },
 ];
 
 const breadcrumb = [
@@ -43,7 +47,7 @@ const localBusiness = {
     },
     geo: { lat: -6.9175, lng: 107.6191 },
     openingHours: ["Mo-Sa 09:00-18:00"],
-    priceRange: "Rp 2.500.000 - Rp 10.000.000",
+    priceRange: "Rp 2.000.000 - Rp 9.900.000",
     image: "https://beriklan.co.id/logoweb.webp",
     sameAs: [
         "https://www.instagram.com/beriklan.co.id",
@@ -78,21 +82,22 @@ const localBusiness = {
         setTimeout(window.__loadAdSense, 3000);
     </script>
 
-    <!-- ====================== HERO ====================== -->
-    <header class="hero relative pt-28 md:pt-44 pb-16 md:pb-28 overflow-hidden bg-gradient-to-br from-white via-soft to-beige">
-        <div class="absolute inset-0 opacity-[0.4] pointer-events-none hero-grid"></div>
+    <!-- ====================== HERO · MIDNIGHT STUDIO (Arah B) ====================== -->
+    <header data-theme="midnight" class="bk-hero relative pt-24 md:pt-44 pb-12 md:pb-28 overflow-hidden">
+        <div class="absolute inset-0 pointer-events-none bk-hero-grid" aria-hidden="true"></div>
+        <div class="bk-hero-glow" aria-hidden="true"></div>
         <div class="abs-blob abs-blob-1"></div>
         <div class="abs-blob abs-blob-2"></div>
 
         <!-- Decorative dotted line -->
-        <svg class="absolute left-1/2 -translate-x-1/2 top-32 w-40 h-12 opacity-30 hidden lg:block" viewBox="0 0 160 40" aria-hidden="true">
-            <path d="M5,20 Q40,5 80,20 T155,20" stroke="#0f1e3d" stroke-width="1.5" fill="none" stroke-dasharray="3 5"/>
+        <svg class="absolute left-1/2 -translate-x-1/2 top-32 w-40 h-12 opacity-40 hidden lg:block" viewBox="0 0 160 40" aria-hidden="true">
+            <path d="M5,20 Q40,5 80,20 T155,20" stroke="#f7b23b" stroke-width="1.5" fill="none" stroke-dasharray="3 5"/>
         </svg>
 
-        <div class="container mx-auto px-6 grid lg:grid-cols-2 gap-12 lg:gap-16 items-center relative z-10">
-            <div class="space-y-7 text-center lg:text-left">
+        <div class="container mx-auto px-5 md:px-6 grid lg:grid-cols-2 gap-8 lg:gap-16 items-center relative z-10">
+            <div class="space-y-5 md:space-y-7 text-center lg:text-left">
                 <!-- Eyebrow -->
-                <div class="hero-eyebrow inline-flex items-center gap-2 px-4 py-2 bg-white border border-gray-200 text-ink font-semibold rounded-full text-xs tracking-wider uppercase shadow-sm">
+                <div class="bk-eyebrow inline-flex items-center gap-2">
                     <span class="relative flex h-2 w-2">
                         <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75"></span>
                         <span class="relative inline-flex rounded-full h-2 w-2 bg-accent"></span>
@@ -100,33 +105,33 @@ const localBusiness = {
                     <span class="opacity-0 anim-fade-in">Performance Agency · Sejak 2016</span>
                 </div>
 
-                <h1 class="hero-h1 font-display font-extrabold text-4xl md:text-5xl lg:text-[2.75rem] xl:text-6xl text-ink leading-[1.05] tracking-tight">
+                <h1 class="bk-h1 font-display font-extrabold text-4xl md:text-5xl lg:text-[2.75rem] xl:text-6xl leading-[1.05] tracking-tight">
                     <span class="anim-fade-up">Iklan jalan,</span><br/>
-                    <span class="anim-fade-up" style="animation-delay: 80ms;">tetapi <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary-2 to-accent">closing sepi.</span></span><br/>
+                    <span class="anim-fade-up" style="animation-delay: 80ms;">tetapi <span class="bk-hl">closing sepi.</span></span><br/>
                     <span class="anim-fade-up" style="animation-delay: 160ms;">Kami tahu <span class="underline decoration-accent decoration-4 underline-offset-4">apa yang harus</span> diperbaiki.</span>
                 </h1>
 
-                <p class="hero-sub text-base md:text-lg text-muted leading-relaxed max-w-xl mx-auto lg:mx-0 anim-fade-up" style="animation-delay: 240ms;">
-                    Dari ratusan campaign yang kami audit di berbagai industri, ada satu pola yang berulang: <strong class="text-ink">budget keluar</strong>, tapi hasilnya tak sebanding. Penyebabnya biasanya tiga — <strong class="text-ink">targeting melebar</strong>, <strong class="text-ink">iklan tak nyambung dengan audiens</strong>, atau <strong class="text-ink">landing page yang tak menutup</strong>. Kami diagnosa dulu — baru susun strategi yang terukur untuk bisnis Anda.
+                <p class="bk-sub text-base md:text-lg leading-relaxed max-w-xl mx-auto lg:mx-0 anim-fade-up" style="animation-delay: 240ms;">
+                    Dari ratusan campaign yang kami audit di berbagai industri, ada satu pola yang berulang: <strong>budget keluar</strong>, tapi hasilnya tak sebanding. Penyebabnya biasanya tiga — <strong>targeting melebar</strong>, <strong>iklan tak nyambung dengan audiens</strong>, atau <strong>landing page yang tak menutup</strong>. Kami diagnosa dulu — baru susun strategi yang terukur untuk bisnis Anda.
                 </p>
 
-                <div class="hero-ctas flex flex-col sm:flex-row gap-3 justify-center lg:justify-start pt-2 anim-fade-up" style="animation-delay: 320ms;">
-                    <a href={waLink} target="_blank" rel="noopener" class="group relative inline-flex items-center justify-center gap-2 bg-ink text-white px-7 py-4 rounded-full font-bold shadow-lg hover:shadow-pop overflow-hidden btn-shine">
+                <div class="hero-ctas flex flex-col sm:flex-row gap-3 justify-center lg:justify-start pt-1 md:pt-2 anim-fade-up" style="animation-delay: 320ms;">
+                    <a href={waLink} target="_blank" rel="noopener" class="group relative inline-flex items-center justify-center gap-2 bk-btn-p px-6 md:px-7 py-3.5 md:py-4 font-bold overflow-hidden btn-shine">
                         <span class="relative z-10 flex items-center gap-2">
                             Minta Audit via WhatsApp
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 group-hover:translate-x-1 group-hover:rotate-12 transition" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                         </span>
                     </a>
-                    <a href="#layanan" class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full font-bold text-ink border border-gray-200 bg-white hover:border-ink hover:-translate-y-0.5 transition-all">
+                    <a href="#layanan" class="bk-btn-s inline-flex items-center justify-center gap-2 px-6 md:px-7 py-3.5 md:py-4 font-bold transition-all">
                         Lihat Layanan &amp; Harga
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
                     </a>
                 </div>
 
-                <div class="hero-trust pt-5 border-t border-gray-200/60 flex flex-wrap items-center justify-center lg:justify-start gap-x-3 gap-y-2 text-xs md:text-sm reveal" style="transition-delay: 200ms;">
-                    <div class="flex items-center gap-2 trust-item"><span class="check-icon"></span><span class="text-muted"><strong class="text-ink">9 tahun</strong> mengelola iklan berbagai industri</span></div>
-                    <div class="flex items-center gap-2 trust-item"><span class="check-icon"></span><span class="text-muted">Tim bersertifikasi <strong class="text-ink">Meta &amp; Google</strong></span></div>
-                    <div class="flex items-center gap-2 trust-item"><span class="check-icon"></span><span class="text-muted">Laporan <strong class="text-ink">setiap Senin</strong>, jelas & terstruktur</span></div>
+                <div class="bk-trust pt-3 md:pt-5 flex flex-wrap items-center justify-center lg:justify-start gap-x-3 gap-y-2 text-xs md:text-sm reveal" style="transition-delay: 200ms;">
+                    <div class="flex items-center gap-2 trust-item"><span class="check-icon"></span><span><strong>9 tahun</strong> mengelola iklan berbagai industri</span></div>
+                    <div class="flex items-center gap-2 trust-item"><span class="check-icon"></span><span>Tim bersertifikasi <strong>Meta &amp; Google</strong></span></div>
+                    <div class="flex items-center gap-2 trust-item"><span class="check-icon"></span><span>Laporan <strong>setiap Senin</strong>, jelas & terstruktur</span></div>
                 </div>
             </div>
 
@@ -135,14 +140,14 @@ const localBusiness = {
             </div>
         </div>
 
-        <div class="absolute bottom-6 left-1/2 -translate-x-1/2 hidden lg:flex flex-col items-center gap-1 text-muted text-[10px] uppercase tracking-widest font-bold scroll-cue">
+        <div class="bk-cue absolute bottom-6 left-1/2 -translate-x-1/2 hidden lg:flex flex-col items-center gap-1 text-[10px] uppercase tracking-widest font-bold scroll-cue">
             Scroll
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
         </div>
     </header>
 
     <!-- ====================== TRUST BAR (industries) ====================== -->
-    <section class="py-7 bg-ink border-y border-white/5 relative overflow-hidden">
+    <section class="py-6 md:py-7 bg-ink border-y border-white/5 relative overflow-hidden">
         <div class="container mx-auto px-6">
             <div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-3">
                 <p class="text-[10px] md:text-xs font-bold uppercase tracking-[0.18em] text-white/40">Dipercaya bisnis dari berbagai industri</p>
@@ -161,26 +166,26 @@ const localBusiness = {
     </section>
 
     <!-- ====================== PAIN POINTS ====================== -->
-    <PainPoints client:only="svelte" />
+    <PainPoints />
 
     <!-- ====================== AUDIT TOOL ====================== -->
     <AuditTool client:only="svelte" />
 
     <!-- ====================== METHOD ====================== -->
-    <Method client:only="svelte" />
+    <Method />
 
     <!-- ====================== SERVICES ====================== -->
-    <Services client:only="svelte" />
+    <Services />
 
     <!-- ====================== STATS / TRUST ====================== -->
-    <section class="py-20 md:py-28 bg-ink text-white relative overflow-hidden">
+    <section class="py-12 md:py-28 bg-ink text-white relative overflow-hidden">
         <div class="abs-radaial-1"></div>
         <!-- floating dots -->
         <div class="stat-orb stat-orb-1"></div>
         <div class="stat-orb stat-orb-2"></div>
 
         <div class="container mx-auto px-6 relative">
-            <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+            <div class="text-center max-w-2xl mx-auto mb-8 md:mb-12 reveal">
                 <p class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-accent">
                     <span class="w-8 h-px bg-accent"></span>
                     Cara Kami Bekerja
@@ -199,42 +204,62 @@ const localBusiness = {
                 <div class="stat-card">
                     <div class="stat-num">9 th</div>
                     <div class="stat-label">Pengalaman tim</div>
+                    <svg viewBox="0 0 120 28" class="w-full h-7 mt-2" preserveAspectRatio="none" aria-hidden="true">
+                        <defs><linearGradient id="sgrad1" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#f59e0b" stop-opacity="0.35" /><stop offset="100%" stop-color="#f59e0b" stop-opacity="0" /></linearGradient></defs>
+                        <polygon points="0,22 20,20 40,21 60,16 80,15 100,10 120,8 120,28 0,28" fill="url(#sgrad1)" />
+                        <polyline points="0,22 20,20 40,21 60,16 80,15 100,10 120,8" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" class="stat-spark" />
+                    </svg>
                     <div class="stat-bar"><span style="width: 90%"></span></div>
                     <p class="stat-foot">performance marketing sejak 2016</p>
                 </div>
                 <div class="stat-card" style="animation-delay: 80ms;">
                     <div class="stat-num">7</div>
                     <div class="stat-label">Channel terkelola</div>
+                    <svg viewBox="0 0 120 28" class="w-full h-7 mt-2" preserveAspectRatio="none" aria-hidden="true">
+                        <defs><linearGradient id="sgrad2" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#f59e0b" stop-opacity="0.35" /><stop offset="100%" stop-color="#f59e0b" stop-opacity="0" /></linearGradient></defs>
+                        <polygon points="0,24 20,22 40,18 60,19 80,14 100,12 120,6 120,28 0,28" fill="url(#sgrad2)" />
+                        <polyline points="0,24 20,22 40,18 60,19 80,14 100,12 120,6" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" class="stat-spark" />
+                    </svg>
                     <div class="stat-bar"><span style="width: 100%"></span></div>
                     <p class="stat-foot">Meta, Google, TikTok, YouTube</p>
                 </div>
                 <div class="stat-card" style="animation-delay: 160ms;">
                     <div class="stat-num">12+</div>
                     <div class="stat-label">Sektor industri</div>
+                    <svg viewBox="0 0 120 28" class="w-full h-7 mt-2" preserveAspectRatio="none" aria-hidden="true">
+                        <defs><linearGradient id="sgrad3" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#f59e0b" stop-opacity="0.35" /><stop offset="100%" stop-color="#f59e0b" stop-opacity="0" /></linearGradient></defs>
+                        <polygon points="0,20 20,22 40,16 60,17 80,12 100,13 120,7 120,28 0,28" fill="url(#sgrad3)" />
+                        <polyline points="0,20 20,22 40,16 60,17 80,12 100,13 120,7" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" class="stat-spark" />
+                    </svg>
                     <div class="stat-bar"><span style="width: 76%"></span></div>
                     <p class="stat-foot">F&B, klinik, SaaS, retail</p>
                 </div>
                 <div class="stat-card" style="animation-delay: 240ms;">
                     <div class="stat-num">100%</div>
                     <div class="stat-label">Laporan transparan</div>
+                    <svg viewBox="0 0 120 28" class="w-full h-7 mt-2" preserveAspectRatio="none" aria-hidden="true">
+                        <defs><linearGradient id="sgrad4" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#f59e0b" stop-opacity="0.35" /><stop offset="100%" stop-color="#f59e0b" stop-opacity="0" /></linearGradient></defs>
+                        <polygon points="0,18 20,14 40,15 60,10 80,11 100,6 120,4 120,28 0,28" fill="url(#sgrad4)" />
+                        <polyline points="0,18 20,14 40,15 60,10 80,11 100,6 120,4" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" class="stat-spark" />
+                    </svg>
                     <div class="stat-bar"><span style="width: 100%"></span></div>
                     <p class="stat-foot">bukan hanya angka tanpa penjelasan</p>
                 </div>
             </div>
 
-            <div class="mt-14 grid md:grid-cols-3 gap-5 max-w-5xl mx-auto reveal-stagger">
+            <div class="mt-8 md:mt-14 grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-5 max-w-5xl mx-auto reveal-stagger">
                 <div class="trust-item" style="animation-delay: 280ms;">
-                    <div class="trust-icon">🔒</div>
+                    <div class="w-10 h-10 rounded-xl bg-green/15 text-green flex items-center justify-center mb-3"><Lock size="20" strokeWidth="2" /></div>
                     <h3 class="trust-title">Akses penuh ke akun Anda</h3>
                     <p class="trust-desc">Seluruh akun Meta, Google, dan TikTok tetap di bawah kendali Anda. Bila sewaktu-waktu dibutuhkan, seluruh data historis dan konfigurasi berpindah tanpa hambatan.</p>
                 </div>
                 <div class="trust-item" style="animation-delay: 360ms;">
-                    <div class="trust-icon">📊</div>
+                    <div class="w-10 h-10 rounded-xl bg-accent/15 text-accent flex items-center justify-center mb-3"><BarChart3 size="20" strokeWidth="2" /></div>
                     <h3 class="trust-title">Laporan setiap Senin</h3>
                     <p class="trust-desc">Disusun dalam satu halaman dengan bahasa yang mudah dipahami. Bukan barisan angka tanpa cerita — Anda mendapat kejelasan: mana yang berjalan optimal, dan mana yang perlu disesuaikan.</p>
                 </div>
-                <div class="trust-item" style="animation-delay: 440ms;">
-                    <div class="trust-icon">📅</div>
+                <div class="trust-item col-span-2 md:col-span-1" style="animation-delay: 440ms;">
+                    <div class="w-10 h-10 rounded-xl bg-teal/15 text-teal flex items-center justify-center mb-3"><CalendarCheck size="20" strokeWidth="2" /></div>
                     <h3 class="trust-title">Tanpa kontrak minimum</h3>
                     <p class="trust-desc">Sistem kerja bulanan. Anda bebas lanjut atau berhenti kapan saja — tanpa kontrak panjang yang lazim di kebanyakan agency.</p>
                 </div>
@@ -243,9 +268,9 @@ const localBusiness = {
     </section>
 
     <!-- ====================== ADSENSE (non-intrusive, post-stats) ====================== -->
-    <section class="py-10 bg-white">
+    <section class="py-6 md:py-10 bg-white">
         <div class="container mx-auto px-6 max-w-4xl">
-            <div class="p-5 bg-soft/30 rounded-xl border border-gray-100">
+            <div class="p-4 md:p-5 bg-soft/30 rounded-xl border border-gray-100">
                 <p class="text-[10px] font-bold uppercase tracking-wider text-muted text-center mb-3">Advertisement</p>
                 <ins class="adsbygoogle"
                      style="display:block"
@@ -258,10 +283,10 @@ const localBusiness = {
     </section>
 
     <!-- ====================== TESTIMONIALS ====================== -->
-    <Testimonials client:only="svelte" />
+    <Testimonials />
 
     <!-- ====================== FAQ ====================== -->
-    <section id="faq" class="py-20 md:py-28 bg-soft relative overflow-hidden">
+    <section id="faq" class="py-12 md:py-28 bg-soft relative overflow-hidden">
         <svg class="absolute -left-12 top-16 w-40 h-40 opacity-40 hidden md:block faq-deco" viewBox="0 0 100 100" aria-hidden="true">
             <defs>
                 <linearGradient id="faqGrad1" x1="0" x2="1" y1="0" y2="1">
@@ -280,7 +305,7 @@ const localBusiness = {
             </circle>
         </svg>
         <div class="container mx-auto px-6 relative">
-            <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+            <div class="text-center max-w-2xl mx-auto mb-8 md:mb-12 reveal">
                 <p class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-accent">
                     <span class="w-8 h-px bg-accent"></span>
                     Sebelum mulai, ini biasanya yang ditanya
@@ -291,12 +316,12 @@ const localBusiness = {
                     <span class="text-accent">sebelum deal pertama.</span>
                 </h2>
             </div>
-            <Faq client:only="svelte" />
+            <Faq />
         </div>
     </section>
 
     <!-- ====================== FINAL CTA ====================== -->
-    <section class="py-20 md:py-28 bg-gradient-to-br from-ink via-primary-2 to-ink text-white relative overflow-hidden">
+    <section class="py-12 md:py-28 bg-gradient-to-br from-ink via-primary-2 to-ink text-white relative overflow-hidden">
         <div class="absolute inset-0 pointer-events-none opacity-[0.08] cta-grid"></div>
         <div class="abs-radaial-2"></div>
 
@@ -306,7 +331,7 @@ const localBusiness = {
 
         <div class="container mx-auto px-6 relative">
             <div class="max-w-3xl mx-auto text-center reveal">
-                <div class="inline-flex items-center gap-2 px-4 py-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full text-xs font-bold uppercase tracking-wider mb-6">
+                <div class="inline-flex items-center gap-2 px-4 py-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full text-xs font-bold uppercase tracking-wider mb-5 md:mb-6">
                     <span class="relative flex h-2 w-2">
                         <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
                         <span class="relative inline-flex rounded-full h-2 w-2 bg-green-400"></span>
@@ -317,21 +342,21 @@ const localBusiness = {
                     Bingung apakah iklan Anda<br/>
                     <span class="text-accent">sudah optimal atau belum?</span>
                 </h2>
-                <p class="text-white/70 text-base md:text-lg max-w-xl mx-auto mb-10 leading-relaxed">
+                <p class="text-white/70 text-base md:text-lg max-w-xl mx-auto mb-7 md:mb-10 leading-relaxed">
                     Kami kasih tinjauan singkat — cukup ceritakan kondisi campaign Anda via WhatsApp, tanpa perlu bagi akses akun. Tim kami bantu identifikasi apa yang bisa diperbaiki, lalu kasih rekomendasi konkret yang bisa langsung Anda jalankan.
                 </p>
                 <div class="flex flex-col sm:flex-row gap-3 justify-center">
-                    <a href={waLink} target="_blank" rel="noopener" class="group relative inline-flex items-center justify-center gap-2 bg-accent text-ink px-7 py-4 rounded-full font-bold shadow-lg hover:shadow-pop overflow-hidden btn-shine-accent">
+                    <a href={waLink} target="_blank" rel="noopener" class="group relative inline-flex items-center justify-center gap-2 bg-accent text-ink px-6 md:px-7 py-3.5 md:py-4 rounded-full font-bold shadow-lg hover:shadow-pop overflow-hidden btn-shine-accent">
                         <span class="relative z-10 flex items-center gap-2">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 group-hover:rotate-12 transition" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448L.057 24z"/></svg>
                             Mulai Diskusi via WhatsApp
                         </span>
                     </a>
-                    <a href="mailto:info@beriklan.co.id" class="inline-flex items-center justify-center gap-2 border border-white/20 text-white font-bold px-7 py-4 rounded-full hover:bg-white/5 hover:-translate-y-1 transition-all">
+                    <a href="mailto:info@beriklan.co.id" class="inline-flex items-center justify-center gap-2 border border-white/20 text-white font-bold px-6 md:px-7 py-3.5 md:py-4 rounded-full hover:bg-white/5 hover:-translate-y-1 transition-all">
                         Atau email ke info@beriklan.co.id
                     </a>
                 </div>
-                <div class="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-white/55">
+                <div class="mt-6 md:mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-white/55">
                     <span class="flex items-center gap-1.5"><span class="check-icon-dark"></span> Minimum kerja 1 bulan</span>
                     <span class="flex items-center gap-1.5"><span class="check-icon-dark"></span> Berhenti kapan saja tanpa penalti</span>
                     <span class="flex items-center gap-1.5"><span class="check-icon-dark"></span> Pricing transparan, tanpa markup ad spend</span>
@@ -344,6 +369,9 @@ const localBusiness = {
 </Layout>
 
 <style is:global>
+    /* MIDNIGHT STUDIO · HERO — semua rule .bk-* kini hidup di styles/midnight.css
+       (blok "HERO KIT"), di-load lewat Layout.astro. Duplikat ±91 baris di sini
+       dihapus pada Fase 2.0 supaya homepage + 10 halaman jasa pakai satu sumber. */
     /* ====================== ANIMATIONS ====================== */
 
     /* Fade up baseline */
@@ -463,6 +491,20 @@ const localBusiness = {
         margin-bottom: 0.5rem;
     }
     .stat-label { font-size: 0.875rem; color: rgba(255, 255, 255, 0.8); font-weight: 600; }
+    /* Angka: pop-in saat section ter-reveal (angka final SSR, tanpa JS) */
+    .revealed .stat-num { animation: num-pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+    .reveal-stagger.revealed .stat-card:nth-child(1) .stat-num { animation-delay: 0.05s; }
+    .reveal-stagger.revealed .stat-card:nth-child(2) .stat-num { animation-delay: 0.15s; }
+    .reveal-stagger.revealed .stat-card:nth-child(3) .stat-num { animation-delay: 0.25s; }
+    .reveal-stagger.revealed .stat-card:nth-child(4) .stat-num { animation-delay: 0.35s; }
+    @keyframes num-pop {
+        from { opacity: 0; transform: scale(0.85) translateY(8px); }
+        to { opacity: 1; transform: none; }
+    }
+    /* Sparkline: draw ala hero trend-line, jalan saat reveal */
+    .stat-spark { stroke-dasharray: 140; stroke-dashoffset: 140; }
+    .revealed .stat-spark { animation: spark-draw 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.4s forwards; }
+    @keyframes spark-draw { to { stroke-dashoffset: 0; } }
     .stat-bar {
         position: relative; height: 4px;
         background: rgba(255, 255, 255, 0.08); border-radius: 9999px;
@@ -473,10 +515,11 @@ const localBusiness = {
         background: linear-gradient(90deg, #f59e0b, #fbbf24);
         border-radius: 9999px;
         transform-origin: left;
-        animation: bar-fill 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.5s both;
+        transform: scaleX(0);
     }
+    .revealed .stat-bar span { animation: bar-fill 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.5s both; }
     @keyframes bar-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-    .stat-foot { margin-top: 0.5rem; font-size: 0.6875rem; color: rgba(255, 255, 255, 0.4); font-weight: 600; }
+    .stat-foot { margin-top: 0.5rem; font-size: 0.75rem; color: rgba(255, 255, 255, 0.4); font-weight: 600; }
 
     /* Trust items hover */
     .trust-item {
@@ -491,12 +534,17 @@ const localBusiness = {
         border-color: rgba(245, 158, 11, 0.3);
         transform: translateY(-4px);
     }
-    .trust-icon { font-size: 1.75rem; margin-bottom: 0.75rem; }
+    /* (ikon emoji diganti disc lucide — lihat markup) */
     .trust-title { font-weight: 700; font-size: 1rem; color: #fff; margin-bottom: 0.5rem; }
     .trust-desc { color: rgba(255, 255, 255, 0.6); font-size: 0.875rem; line-height: 1.6; }
 
     /* Trust micro hover */
     .trust-item { transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    @media (prefers-reduced-motion: reduce) {
+        .revealed .stat-num, .revealed .stat-spark, .revealed .stat-bar span { animation: none; }
+        .stat-bar span { transform: none; }
+    }
 
     /* Hero trust strip — pop on hover */
     .trust-item:hover strong { color: #f59e0b; transition: color 0.2s ease; }

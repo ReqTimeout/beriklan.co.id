@@ -1,0 +1,76 @@
+---
+/**
+ * AdsenseSlot — port pola socio.id (Fase 1.6), disesuaikan Beriklan.
+ *
+ * - HANYA render jika `slot` adalah ID unit iklan AdSense asli (deret digit).
+ *   Nilai placement seperti "in-article"/"anchor" (dipakai tutorial saat ini)
+ *   = render NOTHING (0 CLS, build bersih) — sama seperti stub lama.
+ * - Reserve min-height per placement (anti layout shift saat iklan mengisi).
+ * - Self-contained lazy loader pagead2 (guard window.__adSenseLoaded — aman
+ *   dipakai bareng loader blog/[slug] yang sudah ada).
+ * - Client id: ca-pub-4438184351486735 (SAMA di semua permukaan — jangan ubah).
+ *
+ * Dipakai (Fase 5) di 17 halaman tutorial sebagai fluid in-article.
+ * TIDAK dipakai di homepage/jasa/kota/order (protect funnel — lihat plan §4.7).
+ */
+interface Props {
+    /** ID unit iklan dari dashboard AdSense (data-ad-slot). WAJIB numerik. */
+    slot?: string;
+    /** Format unit */
+    format?: 'rectangle' | 'horizontal' | 'vertical' | 'auto' | 'anchor' | 'fluid' | 'autorelaxed';
+    /** Posisi untuk reserve tinggi */
+    placement?: 'top' | 'mid' | 'bottom';
+    /** id DOM opsional (mis. relokasi setelah H2 ke-2) */
+    id?: string;
+    className?: string;
+}
+
+const ADSENSE_CLIENT = 'ca-pub-4438184351486735';
+const { slot = '', format = 'auto', placement = 'mid', id, className = '' } = Astro.props as Props;
+
+// Gate: hanya ID slot asli (digit). Nilai non-numerik = render nothing.
+const isRealSlot = /^\d{6,}$/.test(slot.trim());
+
+const reserve =
+    placement === 'top'
+        ? 'min-h-[280px]'
+        : placement === 'bottom'
+          ? 'min-h-[280px] md:min-h-[120px]'
+          : 'min-h-[250px]';
+---
+
+{isRealSlot && (
+<div
+    id={id}
+    class={`ads-slot my-8 flex items-center justify-center overflow-hidden rounded-xl border border-[#e8eaf1] bg-[#f7f8fb] ${reserve} ${className}`.trim()}
+    data-ad-placement={placement}
+    role="complementary"
+    aria-label="Iklan"
+>
+    <ins
+        class="adsbygoogle block h-full w-full"
+        style="display:block"
+        data-ad-client={ADSENSE_CLIENT}
+        data-ad-slot={slot.trim()}
+        data-ad-format={format === 'anchor' ? 'auto' : format}
+        data-full-width-responsive="true"
+    ></ins>
+</div>
+<script is:inline define:vars={{ client: ADSENSE_CLIENT }}>
+    window.adsbygoogle = window.adsbygoogle || [];
+    window.__loadAdSense = window.__loadAdSense || function () {
+        if (window.__adSenseLoaded) return;
+        window.__adSenseLoaded = true;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + client;
+        s.crossOrigin = 'anonymous';
+        document.head.appendChild(s);
+    };
+    ['scroll', 'click', 'touchstart', 'keydown'].forEach(function (evt) {
+        window.addEventListener(evt, window.__loadAdSense, { once: true, passive: true });
+    });
+    setTimeout(window.__loadAdSense, 3000);
+    (window.adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+)}

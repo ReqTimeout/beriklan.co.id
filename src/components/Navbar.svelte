@@ -1,6 +1,6 @@
 <script>
     import { onMount, tick } from "svelte";
-    import { Menu, X, ArrowRight, MessageCircle, Phone, Mail, ChevronDown, Sparkles, Bot, Radio, Calculator } from 'lucide-svelte';
+    import { Menu, X, ArrowRight, MessageCircle, Phone, Mail, ChevronDown, Sparkles, Bot, Calculator } from 'lucide-svelte';
 
     let isScrolled = false;
     let isMenuOpen = false;
@@ -20,19 +20,12 @@
     const organic = [
         { label: 'Kelola Instagram', href: '/jasa-kelola-instagram', desc: 'Feed rapi & story aktif' },
         { label: 'Kelola TikTok', href: '/jasa-kelola-tiktok', desc: '30 video / bulan' },
+        { label: 'Buzzer Live', href: '/jasa-buzzer-live', desc: 'Talent live per sesi' },
     ];
 
     const build = [
         { label: 'Pembuatan Website', href: '/jasa-pembuatan-website', desc: 'Mulai Rp 1.500.000' },
-    ];
-
-    const buzzerLive = [
-        { label: 'Lihat Semua Platform', href: '/jasa-view-live', desc: 'Perbandingan harga & fitur' },
-        { label: 'TikTok Live', href: '/jasa-view-live/tiktok', desc: 'Boost FYP algorithm' },
-        { label: 'Shopee Live', href: '/jasa-view-live/shopee', desc: 'Boost ranking produk' },
-        { label: 'YouTube Live', href: '/jasa-view-live/youtube', desc: 'Boost watch time' },
-        { label: 'Instagram Live', href: '/jasa-view-live/instagram', desc: 'Boost IG reach' },
-        { label: 'Twitch Live', href: '/jasa-view-live/twitch', desc: 'Boost direktori' },
+        { label: 'SEO', href: '/jasa-seo', desc: 'Retainer bulanan' },
     ];
 
     const tools = [
@@ -46,7 +39,6 @@
 
     const navGroups = [
         { key: 'paid', label: 'Paid Ads', Icon: Sparkles, items: paidAds, accent: 'from-amber-500 to-orange-500', popular: true },
-        { key: 'buzzer', label: 'Buzzer Live', Icon: Radio, items: buzzerLive, accent: 'from-pink-500 to-cyan-400', popular: true },
         { key: 'organic', label: 'Social Media', Icon: MessageCircle, items: organic, accent: 'from-cyan-500 to-teal-500' },
         { key: 'build', label: 'Website', Icon: ArrowRight, items: build, accent: 'from-violet-500 to-purple-500' },
         { key: 'tools', label: 'Tools', Icon: Calculator, items: tools, accent: 'from-sky-500 to-blue-500', countLabel: 'tools' },
@@ -247,9 +239,15 @@
                 </div>
             {/each}
 
-            <a href="https://haloka.id" target="_blank" rel="noopener nofollow" class="ml-1 group relative inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-sm font-bold text-white bg-gradient-to-r from-violet-500 to-purple-600 hover:shadow-pop hover:scale-[1.03] transition-all" on:click={closeAll}>
-                <Bot class="w-3.5 h-3.5" />
-                AI CS
+            <a href="https://haloka.id" target="_blank" rel="noopener nofollow" on:click={closeAll} class="ml-1 group relative inline-flex items-center gap-2 pl-1.5 pr-4 py-2 rounded-full text-sm font-bold text-white bg-gradient-to-r from-violet-600 via-purple-600 to-fuchsia-600 shadow-[0_4px_14px_rgba(139,92,246,0.4)] hover:shadow-[0_8px_22px_rgba(139,92,246,0.55)] hover:-translate-y-0.5 active:translate-y-0 transition-all">
+                <span class="flex items-center justify-center w-6 h-6 rounded-full bg-white/20 group-hover:bg-white/30 transition-colors">
+                    <Bot class="w-3.5 h-3.5" />
+                </span>
+                <span class="leading-none">haloka.id</span>
+                <span class="relative flex h-2 w-2" aria-hidden="true">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-300 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+                </span>
             </a>
         </div>
 
@@ -292,7 +290,7 @@
         <div class="absolute bottom-[-100px] left-[-80px] w-[280px] h-[280px] bg-teal/25 rounded-full blur-3xl pointer-events-none"></div>
         <div class="absolute inset-0 opacity-[0.04] pointer-events-none mobile-grid"></div>
 
-        <div class="relative z-10 flex items-center justify-between px-6 pt-5 pb-3">
+        <div class="relative z-10 flex items-center justify-between px-6 pb-3" style="padding-top: max(1.25rem, env(safe-area-inset-top));">
             <a href="/" class="flex items-center gap-2.5" on:click={closeAll}>
                 <img src="/logoweb.webp" alt="Beriklan.co.id" class="h-8 w-auto brightness-0 invert" />
             </a>
@@ -420,7 +418,7 @@
             </a>
         </div>
 
-        <div class="cta-wrap relative px-4 pb-5 pt-3 border-t border-white/10 bg-gradient-to-t from-ink to-transparent shrink-0">
+        <div class="cta-wrap relative px-4 pt-3 border-t border-white/10 bg-gradient-to-t from-ink to-transparent shrink-0" style="padding-bottom: max(1.25rem, env(safe-area-inset-bottom));">
             <a href={waLink} target="_blank" rel="noopener" class="cta-whatsapp group">
                 <span class="cta-shine"></span>
                 <span class="relative flex items-center justify-center gap-2.5">

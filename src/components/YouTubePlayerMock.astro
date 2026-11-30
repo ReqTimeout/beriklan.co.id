@@ -1,0 +1,284 @@
+---
+/* YouTubePlayerMock.astro — SSR (pengganti YouTubePlayerMock.svelte island).
+ * Mock player YouTube (visual demo). State final SSR: progress penuh + tombol
+ * skip aktif. Klik play = iklan diputar ulang dari 0 detik dan hitung mundur;
+ * like & "Bagikan" ikut bisa dimainkan. Tetap .astro → SSR (SEO + LCP aman).
+ * FASE 2.2 (Midnight Studio): kartu melayang pakai token --bk-*. */
+import { Play, Volume2, Settings, Maximize, Eye, ThumbsUp, Clock } from 'lucide-svelte';
+---
+
+<div data-yt class="relative w-full max-w-lg mx-auto">
+    {/* Glow backdrop */}
+    <div class="absolute -inset-10 pointer-events-none" aria-hidden="true">
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[480px] h-[480px] bg-gradient-to-br from-red-500/15 via-accent/12 to-pink-500/10 rounded-full" style="filter: blur(48px);"></div>
+    </div>
+
+    {/* Player card */}
+    <div class="hv-card relative bg-white rounded-2xl shadow-pop border border-gray-100 overflow-hidden">
+        {/* Window chrome */}
+        <div class="flex items-center gap-1.5 px-4 py-2.5 bg-soft border-b border-gray-100">
+            <span class="w-2.5 h-2.5 rounded-full bg-red-400"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-yellow-400"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-green-400"></span>
+            <span class="ml-3 text-[10px] font-mono text-muted flex items-center gap-1.5">
+                <svg class="w-3 h-3 text-red-600" fill="currentColor" viewBox="0 0 24 24"><path d="M21.582 6.186a2.506 2.506 0 00-1.768-1.768C18.254 4 12 4 12 4s-6.254 0-7.814.418a2.506 2.506 0 00-1.768 1.768C2 7.746 2 12 2 12s0 4.254.418 5.814a2.506 2.506 0 001.768 1.768C5.746 20 12 20 12 20s6.254 0 7.814-.418a2.506 2.506 0 001.768-1.768C22 16.254 22 12 22 12s0-4.254-.418-5.814zM10 15.464V8.536L16 12l-6 3.464z" /></svg>
+                youtube.com/watch
+            </span>
+            <span class="ml-auto px-2 py-0.5 bg-red-600 text-white text-[9px] font-bold rounded">AD</span>
+        </div>
+
+        {/* Video area */}
+        <div class="relative aspect-video bg-gradient-to-br from-amber-200 via-orange-300 to-red-300 overflow-hidden">
+            {/* Pattern overlay */}
+            <div class="absolute inset-0 bg-grid opacity-30"></div>
+
+            {/* Skip button — aktif setelah hitung mundur iklan selesai */}
+            <button type="button" data-yt-skip class="yt-skip is-ready">
+                Lewati iklan →
+            </button>
+
+            {/* Center play — klik untuk memutar ulang iklan dari awal */}
+            <div class="absolute inset-0 flex items-center justify-center">
+                <button type="button" data-yt-play class="yt-play anim-float" aria-label="Putar ulang iklan">
+                    <Play class="w-7 h-7 ml-1" fill="currentColor" />
+                </button>
+            </div>
+
+            {/* Bottom progress bar */}
+            <div class="absolute bottom-0 left-0 right-0 h-1 bg-black/30">
+                <div class="h-full bg-red-600 rounded-r yt-bar" data-yt-bar style="width: 100%;"></div>
+            </div>
+
+            {/* Ad label */}
+            <div class="absolute top-3 left-3 px-2 py-1 bg-black/70 backdrop-blur-sm rounded text-[9px] font-bold text-white uppercase tracking-wider" data-yt-badge>
+                Iklan · 6 detik
+            </div>
+        </div>
+
+        {/* Video info */}
+        <div class="p-4 space-y-3">
+            <div>
+                <h3 class="font-display font-bold text-base text-ink leading-tight">Skincare Lokal yang Bikin Kulit Cerah dalam 7 Hari</h3>
+                <div class="flex items-center gap-3 mt-1.5 text-[11px] text-muted">
+                    <span>Brand Beauty Official</span>
+                    <span>·</span>
+                    <span class="flex items-center gap-1"><Eye class="w-3 h-3" /> 45K views</span>
+                    <span>·</span>
+                    <span>2 hari lalu</span>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <button type="button" data-yt-like class="yt-chip" aria-pressed="false">
+                    <ThumbsUp class="w-3.5 h-3.5" /> <span data-yt-likes>2,4K</span>
+                </button>
+                <button type="button" data-yt-share class="yt-chip">Bagikan</button>
+                <span class="ml-auto w-8 h-8 rounded-full bg-soft flex items-center justify-center">
+                    <Settings class="w-3.5 h-3.5" />
+                </span>
+            </div>
+        </div>
+    </div>
+
+    {/* FLOATING: Views count */}
+    <div class="hv-float-1 yt-float absolute -left-2 md:-left-12 top-20 p-3 w-52 hidden md:block">
+        <div class="flex items-center gap-2">
+            <div class="w-8 h-8 rounded-full bg-red-100 flex items-center justify-center">
+                <Eye class="w-4 h-4 text-red-600" />
+            </div>
+            <div>
+                <p class="yt-fk">Estimasi Tayangan</p>
+                <p class="text-base font-display font-extrabold leading-tight yt-fv">35K–75K</p>
+            </div>
+        </div>
+    </div>
+
+    {/* FLOATING: Watch time */}
+    <div class="hv-float-2 yt-float absolute -right-2 md:-right-12 top-8 p-3 w-44 hidden md:block">
+        <p class="yt-fk">Rata-rata Watch Time</p>
+        <p class="text-2xl font-display font-extrabold mt-1 yt-fv">28<span class="text-sm yt-fk2">s</span></p>
+        <div class="mt-2 h-1.5 yt-track rounded-full overflow-hidden">
+            <div class="h-full bg-gradient-to-r from-red-500 to-orange-500 rounded-full" style="width: 93%;"></div>
+        </div>
+    </div>
+
+    {/* FLOATING: TrueView badge */}
+    <div class="hv-float-3 yt-float absolute -right-2 md:-right-10 bottom-16 p-3 w-48 hidden lg:flex items-center gap-2">
+        <div class="w-9 h-9 rounded-full bg-red-100 flex items-center justify-center shrink-0">
+            <Play class="w-4 h-4 text-red-600" fill="currentColor" />
+        </div>
+        <div class="min-w-0">
+            <p class="yt-fk">Format</p>
+            <p class="text-base font-display font-extrabold leading-tight yt-fv">Skippable</p>
+        </div>
+        <span class="live-dot relative w-1.5 h-1.5 rounded-full bg-red-500 ml-auto anim-pulse"></span>
+    </div>
+
+    {/* Label keharusan: visual demo, bukan data live (AGENTS.md §4.2) */}
+    <span class="bk-claim-mock">Visual demo · bukan data live</span>
+</div>
+
+<style>
+    .hv-card { animation: cardIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    @keyframes cardIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .bg-grid {
+        background-image: radial-gradient(circle at 1px 1px, rgba(15,30,61,0.06) 1px, transparent 0);
+        background-size: 16px 16px;
+    }
+
+    .live-dot::after {
+        content: ''; position: absolute; inset: 0; border-radius: 9999px;
+        background: currentColor;
+        animation: ping 1.5s ease-out infinite;
+    }
+    @keyframes ping {
+        0% { transform: scale(1); opacity: 0.7; }
+        80%, 100% { transform: scale(2.4); opacity: 0; }
+    }
+
+    .anim-pulse { animation: pulse 2s ease-in-out infinite; }
+    @keyframes pulse {
+        0%, 100% { opacity: 1; transform: scale(1); }
+        50% { opacity: 0.6; transform: scale(1.15); }
+    }
+
+    .anim-float { animation: floatY 7s ease-in-out infinite; }
+    @keyframes floatY {
+        0%, 100% { transform: translateY(0) rotate(0); }
+        50% { transform: translateY(-12px) rotate(3deg); }
+    }
+
+    .hv-float-1 { animation: floatNotif 6s ease-in-out infinite 0.4s; }
+    .hv-float-2 { animation: floatNotif 6s ease-in-out infinite 1.4s; }
+    .hv-float-3 { animation: floatNotif 6s ease-in-out infinite 2.2s; }
+    @keyframes floatNotif {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-8px); }
+    }
+
+    /* ================= MIDNIGHT STUDIO (Fase 2.2) ================= */
+    .yt-float {
+        background: var(--bk-glass, #ffffff);
+        border: 1px solid var(--bk-line, #f3f4f6);
+        border-radius: 14px;
+        box-shadow: var(--bk-sh-2, 0 12px 32px rgba(15, 30, 61, 0.10));
+        backdrop-filter: blur(14px) saturate(140%);
+        -webkit-backdrop-filter: blur(14px) saturate(140%);
+    }
+    .yt-fk { font-size: 9px; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700; color: var(--bk-ink-2, #6b7280); }
+    .yt-fk2 { color: var(--bk-ink-2, #6b7280); }
+    .yt-fv { color: var(--bk-ink, #0f1e3d); }
+    .yt-track { background: var(--bk-surface-2, #f7f8fb); }
+
+    /* Kontrol player (dulu semuanya span mati) */
+    .yt-play {
+        width: 4rem; height: 4rem; border-radius: 9999px; border: 0;
+        background: rgba(255, 255, 255, 0.92); color: #0f1e3d;
+        display: flex; align-items: center; justify-content: center;
+        backdrop-filter: blur(6px); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+        cursor: pointer; transition: transform var(--bk-dur-1, 200ms) var(--bk-e-spring, ease);
+    }
+    .yt-play:hover { transform: scale(1.08); }
+    .yt-play:active { transform: scale(0.94); }
+    .yt-skip {
+        position: absolute; bottom: 0.75rem; right: 0.75rem; z-index: 5;
+        padding: 0.375rem 0.75rem; border-radius: 6px; border: 1px solid rgba(255, 255, 255, 0.28);
+        background: rgba(0, 0, 0, 0.8); color: #ffffff;
+        font-size: 10px; font-weight: 700; backdrop-filter: blur(6px);
+        transition: background var(--bk-dur-1, 200ms) ease, opacity var(--bk-dur-1, 200ms) ease, transform var(--bk-dur-1, 200ms) var(--bk-e-out, ease);
+    }
+    .yt-skip:not(.is-ready) { opacity: 0.42; cursor: not-allowed; }
+    .yt-skip.is-ready:hover { background: #c4302b; transform: translateY(-1px); }
+    .yt-bar { transition: width 950ms linear; }
+    .yt-chip {
+        display: flex; align-items: center; gap: 0.375rem;
+        padding: 0.375rem 0.75rem; border-radius: 9999px; border: 0;
+        background: #f7f8fb; color: #0f1e3d; font-size: 12px; font-weight: 700; cursor: pointer;
+        transition: background var(--bk-dur-1, 200ms) ease, color var(--bk-dur-1, 200ms) ease, transform var(--bk-dur-1, 200ms) var(--bk-e-out, ease);
+    }
+    .yt-chip:hover { background: #eef1f6; }
+    .yt-chip:active { transform: scale(0.96); }
+    .yt-chip.is-liked { background: #fdecec; color: #c4302b; }
+    .yt-chip.is-done { background: #e8f5e9; color: #1b5e20; }
+
+    @media (prefers-reduced-motion: reduce) {
+        .hv-card { animation: none; }
+        .hv-float-1, .hv-float-2, .hv-float-3, .anim-float, .anim-pulse, .live-dot::after { animation: none; }
+        .yt-float { backdrop-filter: none; -webkit-backdrop-filter: none; }
+        .yt-play, .yt-skip, .yt-bar, .yt-chip { transition: none; }
+    }
+</style>
+
+<script is:inline>
+// @ts-nocheck -- glue DOM mock. Tanpa JS, player diam di state final seperti sekarang.
+(function () {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const AD_SEC = 6;
+
+    document.querySelectorAll('[data-yt]').forEach((root) => {
+        const q = (sel) => root.querySelector(sel);
+        const bar = q('[data-yt-bar]');
+        const badge = q('[data-yt-badge]');
+        const skip = q('[data-yt-skip]');
+        const play = q('[data-yt-play]');
+        let running = false, timer = 0;
+
+        function finish(note) {
+            window.clearTimeout(timer);   // timer dibuat dengan setTimeout, bukan setInterval
+            running = false;
+            if (bar) bar.style.width = '100%';
+            if (badge) badge.textContent = note || 'Iklan';
+            if (skip) skip.classList.add('is-ready');
+        }
+
+        function replay() {
+            if (running || !bar) return;
+            running = true;
+            bar.style.transition = reduce ? 'none' : '';
+            bar.style.width = '0%';
+            void bar.offsetWidth;
+            if (skip) skip.classList.remove('is-ready');
+            let s = 0;
+            const step = () => {
+                s++;
+                if (s >= AD_SEC) { finish('Iklan · selesai ✓'); return; }
+                if (badge) badge.textContent = 'Iklan · ' + (AD_SEC - s) + ' detik';
+                bar.style.width = Math.round((s / AD_SEC) * 100) + '%';
+                timer = window.setTimeout(step, reduce ? 60 : 1000);
+            };
+            if (badge) badge.textContent = 'Iklan · ' + AD_SEC + ' detik';
+            timer = window.setTimeout(step, reduce ? 60 : 1000);
+        }
+
+        if (play) play.addEventListener('click', replay);
+        if (skip) skip.addEventListener('click', () => { if (skip.classList.contains('is-ready')) finish('Iklan dilewati'); });
+
+        /* Like */
+        const like = q('[data-yt-like]');
+        const likes = q('[data-yt-likes]');
+        if (like && likes) like.addEventListener('click', () => {
+            const on = !like.classList.contains('is-liked');
+            like.classList.toggle('is-liked', on);
+            like.setAttribute('aria-pressed', String(on));
+            likes.textContent = on ? '2,5K' : '2,4K';
+        });
+
+        /* Bagikan → umpan balik singkat, lalu pulih */
+        const share = q('[data-yt-share]');
+        if (share) share.addEventListener('click', () => {
+            if (share.__t) return;
+            const label = share.textContent;
+            share.textContent = 'Tautan disalin ✓';
+            share.classList.add('is-done');
+            share.__t = window.setTimeout(() => {
+                share.textContent = label;
+                share.classList.remove('is-done');
+                share.__t = 0;
+            }, 1600);
+        });
+    });
+})();
+</script>

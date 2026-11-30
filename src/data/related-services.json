@@ -45,7 +45,7 @@
             { "slug": "jasa-digital-marketing", "label": "Digital Marketing", "icon": "📈", "desc": "Setelah website live, butuh full-funnel marketing untuk pertumbuhan." }
         ],
         "jasa-pembuatan-landing-page": [
-            { "slug": "jasa-iklan-google", "label": "Google Ads", "icon": "🔍", "desc": "Landing Page + Google Ads: paket konversi yang saling melengkapi." },
+            { "slug": "jasa-iklan-google", "label": "Google Ads", "icon": "🔍", "desc": "Landing Page dan Google Ads saling melengkapi untuk konversi; biaya jasa keduanya dihitung terpisah." },
             { "slug": "jasa-iklan-facebook", "label": "Facebook Ads", "icon": "📘", "desc": "Traffic dari FB Ads ke LP yang sudah di-tuning untuk Meta pixel." },
             { "slug": "jasa-pembuatan-website", "label": "Pembuatan Website", "icon": "💻", "desc": "Bangun brand utama di website, lalu gunakan LP untuk campaign spesifik." }
         ],
@@ -53,6 +53,16 @@
             { "slug": "jasa-iklan-facebook", "label": "Facebook Ads", "icon": "📘", "desc": "Channel utama untuk B2C, lead gen, dan brand awareness." },
             { "slug": "jasa-iklan-google", "label": "Google Ads", "icon": "🔍", "desc": "Tangkap high-intent search traffic yang siap konversi." },
             { "slug": "jasa-iklan-tiktok", "label": "TikTok Ads", "icon": "🎵", "desc": "Jangkau audiens muda + viral potential untuk FYP." }
+        ],
+        "jasa-seo": [
+            { "slug": "jasa-pembuatan-website", "label": "Pembuatan Website", "icon": "🌐", "desc": "Bangun fondasi website yang siap dioptimasi untuk mesin pencari." },
+            { "slug": "jasa-pembuatan-landing-page", "label": "Landing Page", "icon": "🚀", "desc": "Halaman konversi untuk traffic organik dan campaign iklan." },
+            { "slug": "jasa-digital-marketing", "label": "Digital Marketing", "icon": "📈", "desc": "Strategi multi-channel yang menggabungkan organik dan paid ads." }
+        ],
+        "jasa-buzzer-live": [
+            { "slug": "jasa-kelola-tiktok", "label": "Kelola TikTok", "icon": "🎵", "desc": "Konten organik rutin untuk membangun audiens sebelum sesi live." },
+            { "slug": "jasa-iklan-instagram", "label": "Instagram Ads", "icon": "📷", "desc": "Perluas jangkauan aktivasi produk melalui paid ads Meta." },
+            { "slug": "jasa-view-live", "label": "View Live", "icon": "🔴", "desc": "Layanan terpisah untuk boost viewers live streaming, bukan talent-led Buzzer Live." }
         ],
         "jasa-view-live": [
             { "slug": "jasa-view-live/tiktok", "label": "View Live TikTok", "icon": "🔴", "desc": "Boost viewers TikTok Live untuk trending." },

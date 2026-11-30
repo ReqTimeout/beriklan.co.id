@@ -5,7 +5,7 @@ import Navbar from '../../../components/Navbar.svelte';
 import Footer from '../../../components/Footer.svelte';
 import StickyCTA from '../../../components/StickyCTA.svelte';
 import LocalSchema from '../../../components/LocalSchema.astro';
-import PricingCards from '../../../components/PricingCards.svelte';
+import PricingCards from '../../../components/PricingCards.astro';
 import FeatureGrid from '../../../components/FeatureGrid.svelte';
 import StepGrid from '../../../components/StepGrid.svelte';
 import FaqAccordion from '../../../components/FaqAccordion.svelte';
@@ -31,7 +31,7 @@ import CityContentBlock from '../../../components/CityContentBlock.astro';
     <StickyCTA client:only="svelte" />
 
     <!-- ====================== HERO ====================== -->
-    <header class="hero relative pt-28 md:pt-44 pb-16 md:pb-24 overflow-hidden bg-gradient-to-br from-white via-soft to-beige">
+    <header class="hero relative pt-24 md:pt-44 pb-12 md:pb-24 overflow-hidden bg-gradient-to-br from-white via-soft to-beige">
         <div class="absolute inset-0 opacity-[0.4] pointer-events-none hero-grid"></div>
         <div class="abs-blob abs-blob-1"></div>
         <div class="abs-blob abs-blob-2"></div>
@@ -94,7 +94,7 @@ import CityContentBlock from '../../../components/CityContentBlock.astro';
 
     
     <!-- ====================== WHY ====================== -->
-    <section class="py-20 md:py-28 bg-soft">
+    <section class="py-12 md:py-28 bg-soft">
         <div class="container mx-auto px-6">
             <div class="text-center max-w-2xl mx-auto mb-12 reveal">
                 <p class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-accent">
@@ -130,7 +130,7 @@ import CityContentBlock from '../../../components/CityContentBlock.astro';
     <!-- ====================== HOW IT WORKS ====================== -->
     
     <!-- ====================== HOW IT WORKS ====================== -->
-    <section class="py-20 md:py-28 bg-white relative overflow-hidden">
+    <section class="py-12 md:py-28 bg-white relative overflow-hidden">
         <div class="container mx-auto px-6 relative">
             <div class="max-w-2xl mx-auto text-center mb-14 reveal">
                 <p class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-accent">
@@ -150,7 +150,7 @@ import CityContentBlock from '../../../components/CityContentBlock.astro';
     <!-- ====================== PRICING ====================== -->
     
     <!-- ====================== PRICING ====================== -->
-    <section id="pricing" class="py-20 md:py-28 bg-gradient-to-br from-soft via-white to-beige relative overflow-hidden">
+    <section id="pricing" class="py-12 md:py-28 bg-gradient-to-br from-soft via-white to-beige relative overflow-hidden">
         <div class="abs-blob abs-blob-3"></div>
         <div class="container mx-auto px-6 relative">
             <div class="text-center max-w-2xl mx-auto mb-12 reveal">
@@ -167,7 +167,7 @@ import CityContentBlock from '../../../components/CityContentBlock.astro';
                     Angka di bawah adalah biaya jasa pengelolaan campaign. Ad spend platform dibayar langsung ke Meta/Google/TikTok — tanpa markup, tanpa biaya tersembunyi.
                 </p>
             </div>
-            <PricingCards tiers={[{"name": "Basic", "priceLabel": "1.000.000", "duration": "30 hari tayang", "tagline": "Untuk bisnis yang ingin mulai mencoba TikTok Ads dengan budget terbatas.", "features": ["Estimasi jangkauan 5.000-15.000 orang per hari", "Tayang di For You Page (FYP)", "1 video Spark Ads aktif", "Spark Ads menggunakan organic post yang sudah perform", "Laporan mingguan dengan KPI utama"], "priceNote": "belum termasuk ad spend TikTok", "disclaimer": "Tanpa kontrak panjang."}, {"name": "Standart", "priceLabel": "1.600.000", "duration": "30 hari tayang", "highlight": true, "tagline": "Untuk brand yang ingin scaling dengan multiple Spark Ads sekaligus.", "features": ["Estimasi jangkauan 8.000-25.000 orang per hari", "Tayang di FYP + kategori relevan", "3 video Spark Ads aktif simultan", "Setup In-Feed Ads format native", "Optimasi manual setiap minggu"], "priceNote": "belum termasuk ad spend TikTok", "disclaimer": "Tanpa kontrak panjang."}, {"name": "Business", "priceLabel": "3.750.000", "duration": "30 hari tayang", "tagline": "Untuk brand yang serius di TikTok dengan pendekatan multi-format.", "features": ["Estimasi jangkauan 15.000-50.000 orang per hari", "Spark Ads + In-Feed + TopView (sesuai brief)", "5-7 video Spark Ads aktif", "Setup KOL/creator collaboration", "Setup retargeting untuk viewer engaged", "Laporan mingguan + review bulanan"], "priceNote": "belum termasuk ad spend TikTok", "disclaimer": "Tanpa kontrak panjang."}]} pageSlug="Jasa Iklan TikTok di Jogja" highlightIndex={1} client:only="svelte" />
+            <PricingCards tiers={[{"name": "Basic", "priceLabel": "1.000.000", "duration": "30 hari tayang", "tagline": "Untuk bisnis yang ingin mulai mencoba TikTok Ads dengan budget terbatas.", "features": ["Estimasi jangkauan 5.000-15.000 orang per hari", "Tayang di For You Page (FYP)", "1 video Spark Ads aktif", "Spark Ads menggunakan organic post yang sudah perform", "Laporan mingguan dengan KPI utama"], "priceNote": "belum termasuk ad spend TikTok", "disclaimer": "Tanpa kontrak panjang."}, {"name": "Standart", "priceLabel": "1.600.000", "duration": "30 hari tayang", "highlight": true, "tagline": "Untuk brand yang ingin scaling dengan multiple Spark Ads sekaligus.", "features": ["Estimasi jangkauan 8.000-25.000 orang per hari", "Tayang di FYP + kategori relevan", "3 video Spark Ads aktif simultan", "Setup In-Feed Ads format native", "Optimasi manual setiap minggu"], "priceNote": "belum termasuk ad spend TikTok", "disclaimer": "Tanpa kontrak panjang."}, {"name": "Business", "priceLabel": "3.750.000", "duration": "30 hari tayang", "tagline": "Untuk brand yang serius di TikTok dengan pendekatan multi-format.", "features": ["Estimasi jangkauan 15.000-50.000 orang per hari", "Spark Ads + In-Feed + TopView (sesuai brief)", "5-7 video Spark Ads aktif", "Setup KOL/creator collaboration", "Setup retargeting untuk viewer engaged", "Laporan mingguan + review bulanan"], "priceNote": "belum termasuk ad spend TikTok", "disclaimer": "Tanpa kontrak panjang."}]} pageSlug="Jasa Iklan TikTok di Jogja" highlightIndex={1} />
             <div class="mt-10 max-w-2xl mx-auto reveal">
                 <div class="bg-white rounded-2xl border border-gray-100 p-5 md:p-6 shadow-soft">
                     <div class="flex items-start gap-3">
@@ -189,7 +189,7 @@ import CityContentBlock from '../../../components/CityContentBlock.astro';
     </section>
 
     <!-- ====================== TRUST DARK ====================== -->
-    <section class="py-20 md:py-28 bg-ink text-white relative overflow-hidden">
+    <section class="py-12 md:py-28 bg-ink text-white relative overflow-hidden">
         <div class="container mx-auto px-6 relative">
             <div class="text-center max-w-2xl mx-auto mb-12 reveal">
                 <p class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-accent">
@@ -228,7 +228,7 @@ import CityContentBlock from '../../../components/CityContentBlock.astro';
     <!-- ====================== FAQ ====================== -->
     
     <!-- ====================== FAQ ====================== -->
-    <section id="faq" class="py-20 md:py-28 bg-soft relative overflow-hidden">
+    <section id="faq" class="py-12 md:py-28 bg-soft relative overflow-hidden">
         <div class="container mx-auto px-6 relative">
             <div class="text-center max-w-2xl mx-auto mb-12 reveal">
                 <p class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-accent">
@@ -245,7 +245,7 @@ import CityContentBlock from '../../../components/CityContentBlock.astro';
         </div>
     </section>
 <!-- ====================== FINAL CTA ====================== -->
-    <section class="py-20 md:py-28 bg-gradient-to-br from-ink via-primary-2 to-ink text-white relative overflow-hidden">
+    <section class="py-12 md:py-28 bg-gradient-to-br from-ink via-primary-2 to-ink text-white relative overflow-hidden">
         <div class="absolute inset-0 pointer-events-none opacity-[0.08] cta-grid"></div>
         <div class="abs-radaial-2"></div>
         <div class="container mx-auto px-6 relative">

@@ -1,0 +1,373 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.svelte';
+import StickyCTA from '../components/StickyCTA.svelte';
+import PricingCards from '../components/PricingCards.astro';
+import FaqAccordion from '../components/FaqAccordion.svelte';
+import RelatedServices from '../components/RelatedServices.svelte';
+import FeatureGrid from '../components/FeatureGrid.svelte';
+import StepGrid from '../components/StepGrid.svelte';
+import Footer from '../components/Footer.svelte';
+import relatedMap from '../data/related-services.json';
+import { Search, ArrowRight, Check, FileText } from 'lucide-svelte';
+
+const SERVICE_SLUG = 'jasa-seo' as const;
+const waLink = 'https://wa.me/62811919328?text=' + encodeURIComponent(
+    'Halo Beriklan, saya tertarik dengan SEO Retainer Rp 2.500.000/bulan. Mohon info cara mulai.'
+);
+
+const tiers = [
+    {
+        name: 'SEO Retainer',
+        priceLabel: '2.500.000',
+        priceMode: 'fixed' as const,
+        duration: 'per bulan',
+        tagline: 'Audit teknis, riset keyword, dan optimasi bulanan untuk pertumbuhan organik.',
+        features: [
+            'Audit teknis + on-page',
+            'Riset keyword + content plan',
+            'Optimasi bulanan bertahap',
+            'Laporan progres bulanan',
+        ],
+        priceNote: 'Efek 3–6 bulan, tanpa janji ranking.',
+        disclaimer: 'Tanpa kontrak minimum. Evaluasi bulanan; berhenti kapan saja tanpa penalti.',
+        highlight: true,
+    },
+];
+
+const features = [
+    { iconName: 'Search', title: 'Audit Teknis', desc: 'Memeriksa struktur URL, indeksasi, internal link, dan masalah teknis yang dapat menghambat mesin pencari.' },
+    { iconName: 'Eye', title: 'Optimasi On-page', desc: 'Menyelaraskan title, meta description, heading, dan konten dengan intent pencarian pengguna.' },
+    { iconName: 'BarChart3', title: 'Riset Keyword', desc: 'Memetakan keyword berdasarkan kebutuhan audiens, relevansi bisnis, dan prioritas peluang.' },
+    { iconName: 'Layers', title: 'Content Plan', desc: 'Menyusun prioritas topik dan halaman agar produksi konten selaras dengan demand organik.' },
+    { iconName: 'TrendingUp', title: 'Optimasi Bertahap', desc: 'Rekomendasi diterapkan secara bertahap setiap bulan, lalu dievaluasi dari data yang tersedia.' },
+    { iconName: 'Globe', title: 'Laporan Progres', desc: 'Laporan bulanan menjelaskan pekerjaan yang selesai, perkembangan yang teramati, dan prioritas berikutnya.' },
+];
+
+const steps = [
+    { num: '01', tag: 'BULAN 1', title: 'Brief & Audit', desc: 'Kami memetakan tujuan bisnis, kondisi website, akses analitik yang tersedia, serta prioritas masalah SEO.' },
+    { num: '02', tag: 'BULAN 1', title: 'Riset & Prioritas', desc: 'Kami menyusun riset keyword, content plan, dan urutan optimasi berdasarkan peluang yang paling relevan.' },
+    { num: '03', tag: 'BULANAN', title: 'Optimasi Bertahap', desc: 'Rekomendasi teknis dan on-page diterapkan secara bertahap sesuai prioritas yang telah disepakati.' },
+    { num: '04', tag: 'BULANAN', title: 'Laporan & Evaluasi', desc: 'Kami meninjau progres, menjelaskan temuan, dan menyesuaikan prioritas untuk periode berikutnya.' },
+];
+
+const faqs = [
+    { q: 'Berapa biaya Jasa SEO?', a: 'SEO Retainer Rp 2.500.000/bulan. Fee ini terpisah dari budget iklan platform dan tidak mencakup jasa pembuatan website atau landing page.' },
+    { q: 'Berapa lama efek SEO?', a: 'Efek 3–6 bulan, tanpa janji ranking. Progres bergantung pada kondisi website, tingkat kompetisi, dan konsistensi optimasi.' },
+    { q: 'Apa saja yang termasuk dalam SEO Retainer?', a: 'Audit teknis + on-page, riset keyword + content plan, optimasi bulanan bertahap, dan laporan progres bulanan.' },
+    { q: 'Apakah ada kontrak minimum?', a: 'Tidak ada kontrak minimum. Evaluasi bulanan; berhenti kapan saja tanpa penalti.' },
+];
+
+const relatedItems = (relatedMap.services[SERVICE_SLUG] || []).map(item => ({
+    icon: item.icon,
+    label: item.label,
+    desc: item.desc,
+    href: '/' + item.slug + '/',
+}));
+---
+
+<Layout
+    title="Jasa SEO Profesional — Retainer Bulanan | Beriklan"
+    description="Jasa SEO profesional dengan retainer Rp 2.500.000/bulan: audit teknis, riset keyword, optimasi on-page, dan laporan progres. Efek 3–6 bulan, tanpa janji ranking."
+    canonical="https://beriklan.co.id/jasa-seo/"
+    faq={faqs.map(item => ({ question: item.q, answer: item.a }))}
+    breadcrumb={[
+        { name: 'Beranda', url: 'https://beriklan.co.id/' },
+        { name: 'Jasa SEO', url: 'https://beriklan.co.id/jasa-seo/' },
+    ]}
+    service={{
+        name: 'Jasa SEO',
+        description: 'Retainer SEO bulanan dengan audit teknis, riset keyword, optimasi on-page, dan laporan progres.',
+        url: 'https://beriklan.co.id/jasa-seo/',
+        price: 2500000,
+        priceMode: 'fixed',
+        serviceType: 'Search Engine Optimization',
+        areaServed: 'Indonesia',
+        provider: { name: 'Beriklan.co.id', url: 'https://beriklan.co.id' },
+    }}
+>
+
+    <Navbar client:only="svelte" />
+    <StickyCTA client:only="svelte" />
+
+    <header data-theme="midnight" class="hero bk-hero relative pt-24 md:pt-44 pb-12 md:pb-24 overflow-hidden">
+        <div class="absolute inset-0 opacity-[0.4] pointer-events-none hero-grid"></div>
+        <div class="bk-hero-glow" aria-hidden="true"></div>
+        <div class="abs-blob abs-blob-1"></div>
+        <div class="abs-blob abs-blob-2"></div>
+
+        <div class="container mx-auto px-6 grid lg:grid-cols-2 gap-12 lg:gap-16 items-center relative z-10">
+            <div class="space-y-7 text-center lg:text-left">
+                <div class="hero-eyebrow inline-flex items-center gap-2 font-semibold text-xs tracking-wider uppercase">
+                    <span class="relative flex h-2 w-2">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-accent"></span>
+                    </span>
+                    Jasa SEO · Retainer Bulanan · Organik
+                </div>
+
+                <h1 class="hero-h1 font-display font-extrabold text-4xl md:text-5xl lg:text-[2.6rem] xl:text-[2.9rem] text-ink leading-[1.05] tracking-tight">
+                    Jasa SEO untuk Pertumbuhan Organik yang Terukur.
+                </h1>
+
+                <p class="hero-sub text-base md:text-lg text-muted leading-relaxed max-w-xl mx-auto lg:mx-0">
+                    Kami memulai dari audit teknis dan riset keyword, lalu menjalankan optimasi on-page secara bertahap. Anda menerima laporan progres bulanan tanpa janji ranking yang tidak berdasar.
+                </p>
+
+                <div class="hero-ctas flex flex-col sm:flex-row gap-3 justify-center lg:justify-start pt-2">
+                    <a href={waLink} target="_blank" rel="noopener" class="group relative inline-flex items-center justify-center gap-2 px-7 py-4 font-bold overflow-hidden btn-shine">
+                        <span class="relative z-10 flex items-center gap-2">
+                            Diskusi via WhatsApp
+                            <ArrowRight class="w-4 h-4 group-hover:translate-x-1 transition" />
+                        </span>
+                    </a>
+                    <a href="#pricing" class="inline-flex items-center justify-center gap-2 px-7 py-4 font-bold transition-all">
+                        Lihat Retainer & Harga
+                        <ArrowRight class="w-4 h-4" />
+                    </a>
+                </div>
+
+                <div class="hero-trust pt-6 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-3 text-xs md:text-sm">
+                    <div class="flex items-center gap-2 trust-item"><span class="check-icon"></span><span>Rp 2.500.000/bulan</span></div>
+                    <div class="flex items-center gap-2 trust-item"><span class="check-icon"></span><span>Efek 3–6 bulan</span></div>
+                    <div class="flex items-center gap-2 trust-item"><span class="check-icon"></span><span>Tanpa janji ranking</span></div>
+                </div>
+            </div>
+
+            <div class="relative flex justify-center lg:justify-end">
+                <div class="w-full max-w-md rounded-2xl border border-white/60 bg-white/90 shadow-pop p-5 md:p-6 backdrop-blur-sm">
+                    <div class="flex items-center justify-between pb-4 border-b border-gray-100">
+                        <div class="flex items-center gap-3">
+                            <span class="w-11 h-11 rounded-xl bg-accent/15 text-accent flex items-center justify-center">
+                                <Search size="22" strokeWidth="2.2" />
+                            </span>
+                            <div>
+                                <p class="font-display font-extrabold text-ink">SEO Progress</p>
+                                <p class="text-xs text-muted">Prioritas optimasi bulanan</p>
+                            </div>
+                        </div>
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-accent bg-accent/10 px-2.5 py-1 rounded-full">Organik</span>
+                    </div>
+                    <div class="space-y-3 pt-5">
+                        {[
+                            ['Audit teknis', 'Struktur & indeksasi'],
+                            ['Riset keyword', 'Intent & peluang'],
+                            ['Optimasi on-page', 'Halaman prioritas'],
+                            ['Laporan progres', 'Evaluasi bulanan'],
+                        ].map(([title, desc]) => (
+                            <div class="flex items-center gap-3 rounded-xl border border-gray-100 bg-soft px-4 py-3">
+                                <span class="w-7 h-7 rounded-full bg-accent text-ink flex items-center justify-center shrink-0">
+                                    <Check class="w-3.5 h-3.5" strokeWidth="3" />
+                                </span>
+                                <div>
+                                    <p class="font-display font-bold text-sm text-ink">{title}</p>
+                                    <p class="text-xs text-muted">{desc}</p>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="py-12 md:py-28 bg-white relative overflow-hidden">
+        <div class="container mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+                <p class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-accent">
+                    <span class="w-8 h-px bg-accent"></span>
+                    Pendekatan SEO
+                    <span class="w-8 h-px bg-accent"></span>
+                </p>
+                <h2 class="font-display font-extrabold text-3xl md:text-5xl text-ink leading-[1.1] tracking-tight mt-3">
+                    Fondasi teknis, konten relevan,<br />
+                    <span class="text-accent">dan evaluasi yang konsisten.</span>
+                </h2>
+                <p class="mt-4 text-muted max-w-xl mx-auto text-base leading-relaxed">
+                    SEO bukan satu kali pekerjaan. Kami memperbaiki fondasi, memprioritaskan halaman, lalu mengevaluasi progres setiap bulan.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-5 max-w-5xl mx-auto reveal-stagger">
+                <div class="why-card group">
+                    <div class="why-icon">🔍</div>
+                    <h3 class="why-title">Audit Sebelum Eksekusi</h3>
+                    <p class="why-desc">Prioritas ditentukan dari kondisi website dan kebutuhan pencarian, bukan dari daftar tindakan generik.</p>
+                </div>
+                <div class="why-card group" style="animation-delay: 100ms;">
+                    <div class="why-icon">📈</div>
+                    <h3 class="why-title">Optimasi Bertahap</h3>
+                    <p class="why-desc">Perubahan dijalankan sesuai prioritas agar proses lebih terukur dan mudah dievaluasi.</p>
+                </div>
+                <div class="why-card group" style="animation-delay: 200ms;">
+                    <div class="why-icon">📊</div>
+                    <h3 class="why-title">Laporan yang Jelas</h3>
+                    <p class="why-desc">Anda mengetahui pekerjaan yang selesai, perkembangan yang teramati, dan fokus periode berikutnya.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="fitur" class="py-12 md:py-28 bg-soft relative overflow-hidden">
+        <div class="container mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+                <p class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-accent">
+                    <span class="w-8 h-px bg-accent"></span>
+                    Cakupan Retainer
+                    <span class="w-8 h-px bg-accent"></span>
+                </p>
+                <h2 class="font-display font-extrabold text-3xl md:text-5xl text-ink leading-[1.1] tracking-tight mt-3">
+                    Empat output utama,<br />
+                    <span class="text-accent">dikerjakan setiap bulan.</span>
+                </h2>
+            </div>
+            <FeatureGrid items={features} client:visible />
+        </div>
+    </section>
+
+    <section class="py-12 md:py-28 bg-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-30 pointer-events-none" style="background-image: radial-gradient(circle at 2px 2px, rgba(15,30,61,0.05) 1px, transparent 0); background-size: 32px 32px;"></div>
+        <div class="container mx-auto px-6 relative">
+            <div class="max-w-2xl mx-auto text-center mb-14 reveal">
+                <p class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-accent">
+                    <span class="w-6 h-px bg-accent"></span>
+                    Cara Kerja
+                    <span class="w-6 h-px bg-accent"></span>
+                </p>
+                <h2 class="font-display font-extrabold text-3xl md:text-5xl text-ink leading-[1.1] tracking-tight mt-3">
+                    Dari audit awal hingga<br />
+                    <span class="text-accent">evaluasi bulanan.</span>
+                </h2>
+            </div>
+            <StepGrid items={steps} client:visible />
+        </div>
+    </section>
+
+    <section id="pricing" class="py-12 md:py-28 bg-gradient-to-br from-soft via-white to-beige relative overflow-hidden">
+        <div class="abs-blob abs-blob-3"></div>
+        <div class="container mx-auto px-6 relative">
+            <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+                <p class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-accent">
+                    <span class="w-8 h-px bg-accent"></span>
+                    Retainer & Harga
+                    <span class="w-8 h-px bg-accent"></span>
+                </p>
+                <h2 class="font-display font-extrabold text-3xl md:text-5xl text-ink leading-[1.1] tracking-tight mt-3">
+                    Satu retainer untuk<br />
+                    <span class="text-accent">proses SEO yang berkelanjutan.</span>
+                </h2>
+                <p class="mt-4 text-muted max-w-xl mx-auto text-base leading-relaxed">
+                    Fee jasa SEO terpisah dari budget iklan platform. Pembuatan website dan landing page juga dihitung sebagai layanan tersendiri.
+                </p>
+            </div>
+
+            <PricingCards tiers={tiers} pageSlug={SERVICE_SLUG} highlightIndex={0} columns={1} />
+
+            <div class="mt-10 max-w-2xl mx-auto reveal">
+                <div class="bg-white rounded-2xl border border-gray-100 p-5 md:p-6 shadow-soft flex items-start gap-3">
+                    <span class="w-10 h-10 rounded-xl bg-accent/15 flex items-center justify-center shrink-0">
+                        <FileText class="w-5 h-5 text-accent" strokeWidth="2.5" />
+                    </span>
+                    <div>
+                        <p class="font-display font-bold text-base text-ink mb-1">Efek 3–6 bulan, tanpa janji ranking.</p>
+                        <p class="text-sm text-muted leading-relaxed">Kami melaporkan progres berdasarkan data dan pekerjaan yang dilakukan, bukan menjamin posisi tertentu di mesin pencari.</p>
+                        <a href={waLink} target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 mt-3 text-sm font-bold text-accent hover:text-ink transition-colors group">
+                            Konsultasi via WhatsApp
+                            <ArrowRight class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-12 md:py-28 bg-ink text-white relative overflow-hidden">
+        <div class="container mx-auto px-6 relative">
+            <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+                <p class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-accent">
+                    <span class="w-8 h-px bg-accent"></span>
+                    Batas Layanan
+                    <span class="w-8 h-px bg-accent"></span>
+                </p>
+                <h2 class="font-display font-extrabold text-3xl md:text-5xl text-white leading-[1.1] tracking-tight mt-3">
+                    Transparan tentang apa yang<br />
+                    <span class="text-accent">termasuk dan tidak termasuk.</span>
+                </h2>
+            </div>
+            <div class="grid md:grid-cols-3 gap-5 max-w-5xl mx-auto reveal-stagger">
+                <div class="trust-item-dark">
+                    <div class="trust-icon-dark">🔍</div>
+                    <h3 class="trust-title-dark">Termasuk Optimasi</h3>
+                    <p class="trust-desc-dark">Audit teknis, optimasi on-page, riset keyword, content plan, dan laporan progres bulanan.</p>
+                </div>
+                <div class="trust-item-dark" style="animation-delay: 120ms;">
+                    <div class="trust-icon-dark">💰</div>
+                    <h3 class="trust-title-dark">Budget Iklan Terpisah</h3>
+                    <p class="trust-desc-dark">Retainer SEO tidak mencakup budget iklan Meta, Google, TikTok, atau platform lainnya.</p>
+                </div>
+                <div class="trust-item-dark" style="animation-delay: 240ms;">
+                    <div class="trust-icon-dark">🔄</div>
+                    <h3 class="trust-title-dark">Tanpa Kontrak Minimum</h3>
+                    <p class="trust-desc-dark">Evaluasi dilakukan setiap bulan. Anda dapat melanjutkan atau berhenti tanpa penalti.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq" class="py-12 md:py-28 bg-soft relative overflow-hidden">
+        <div class="container mx-auto px-6 relative">
+            <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+                <p class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-accent">
+                    <span class="w-8 h-px bg-accent"></span>
+                    Pertanyaan Umum
+                    <span class="w-8 h-px bg-accent"></span>
+                </p>
+                <h2 class="font-display font-extrabold text-3xl md:text-5xl text-ink leading-[1.1] tracking-tight mt-3">
+                    Sebelum memulai<br />
+                    <span class="text-accent">SEO Retainer.</span>
+                </h2>
+            </div>
+            <FaqAccordion items={faqs} client:visible />
+        </div>
+    </section>
+
+    <RelatedServices
+        items={relatedItems}
+        title="Layanan yang melengkapi SEO"
+        subtitle="Website, landing page, dan strategi multi-channel dapat bekerja bersama untuk mendukung pertumbuhan organik dan paid traffic."
+        client:visible
+    />
+
+    <section class="py-12 md:py-28 bg-gradient-to-br from-ink via-primary-2 to-ink text-white relative overflow-hidden">
+        <div class="absolute inset-0 pointer-events-none opacity-[0.08] cta-grid"></div>
+        <div class="container mx-auto px-6 relative">
+            <div class="max-w-3xl mx-auto text-center reveal">
+                <div class="inline-flex items-center gap-2 px-4 py-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full text-xs font-bold uppercase tracking-wider mb-6">
+                    <span class="relative flex h-2 w-2">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-accent"></span>
+                    </span>
+                    Tim online · respons dalam 1 jam (jam kerja)
+                </div>
+                <h2 class="font-display font-extrabold text-3xl md:text-5xl leading-[1.1] tracking-tight">
+                    Mulai dari audit,<br />
+                    <span class="text-accent">bukan dari janji ranking.</span>
+                </h2>
+                <p class="mt-5 text-white/70 text-base md:text-lg max-w-xl mx-auto leading-relaxed">
+                    Ceritakan kondisi website dan tujuan bisnis Anda. Kami bantu memetakan prioritas SEO Retainer Rp 2.500.000/bulan.
+                </p>
+                <a href={waLink} target="_blank" rel="noopener" class="mt-8 group relative inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-accent text-ink font-bold overflow-hidden hover:bg-accent-2 transition shadow-lg">
+                    Diskusi SEO via WhatsApp
+                    <ArrowRight class="w-4 h-4 group-hover:translate-x-1 transition" />
+                </a>
+                <div class="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-white/60">
+                    <span class="inline-flex items-center gap-1.5"><Check class="w-3.5 h-3.5 text-accent" /> Audit teknis + on-page</span>
+                    <span class="inline-flex items-center gap-1.5"><Check class="w-3.5 h-3.5 text-accent" /> Laporan bulanan</span>
+                    <span class="inline-flex items-center gap-1.5"><Check class="w-3.5 h-3.5 text-accent" /> Tanpa kontrak minimum</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <Footer />
+</Layout>

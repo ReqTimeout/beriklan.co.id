@@ -14,6 +14,20 @@
         { id: 'web', label: 'Web', count: 2 },
     ];
 
+    // Fee badge dari offer.json (single source) — BUKAN klaim metrik.
+    // AGENTS §4.2: "ROAS 4.2x (kami klaim)" dilarang di luar mock/demo.
+    const fees = {
+        fb: 'Rp 3,5jt/bln',
+        ig: 'via Meta 3,5jt',
+        tt: 'Rp 2,5–4jt/bln',
+        ga: 'Rp 2,5–5jt/bln',
+        yt: 'Rp 2,5–4jt/bln',
+        lp: 'Rp 2jt sekali',
+        web: 'Rp 5–15jt',
+        kt: 'Rp 2,5–7,5jt/bln',
+        ki: 'Rp 2,5–3,5jt/bln',
+    };
+
     const services = [
         {
             id: 'fb',
@@ -23,8 +37,6 @@
             title: 'Facebook Ads',
             promise: 'Jangkau 120jt+ user Indonesia — disaring by interest, behavior, sampai ke customer Anda yang paling mirip.',
             features: ['Lookalike audience', 'Retargeting pixel', 'Lead gen form', 'Catalog sale'],
-            metric: '4.2x',
-            metricLabel: 'ROAS median',
         },
         {
             id: 'ig',
@@ -32,10 +44,8 @@
             href: '/jasa-iklan-instagram',
             Icon: Camera,
             title: 'Instagram Ads',
-            promise: 'Reels & story yang dirancang untuk menarik perhatian di tiga detik pertama. Cocok untuk brand visual dan F&B — di mana keputusan beli terjadi dalam hitungan menit.',
+            promise: 'Reels & story yang dirancang untuk menarik perhatian di tiga detik pertama. Dikelola dalam satu retainer Meta — tidak dijual terpisah.',
             features: ['Reels ads', 'Story interaktif', 'Shopping tag', 'Branded content'],
-            metric: '2.3%',
-            metricLabel: 'CTR rerata',
         },
         {
             id: 'tt',
@@ -43,10 +53,8 @@
             href: '/jasa-iklan-tiktok',
             Icon: Music2,
             title: 'TikTok Ads',
-            promise: 'Konten native yang dirancang untuk masuk FYP secara organik. Bukan sekadar viral kosong — format yang kami produksi ditujukan untuk menggerakkan audiens hingga ke tahap closing.',
+            promise: 'Konten native yang dirancang untuk masuk FYP secara organik. Format yang kami produksi ditujukan untuk menggerakkan audiens hingga ke tahap closing.',
             features: ['Spark ads', 'In-feed', 'TopView', 'Branded effect'],
-            metric: 'ratusan',
-            metricLabel: 'Closing/bulan',
         },
         {
             id: 'ga',
@@ -56,8 +64,6 @@
             title: 'Google Search Ads',
             promise: 'Tangkap buyer yang lagi googling produk/jasa Anda. Intent tinggi = closing lebih cepat, value per lead lebih tinggi.',
             features: ['Search intent', 'Performance Max', 'Shopping ads', 'Display network'],
-            metric: 'Rp 1.2rb',
-            metricLabel: 'CPC rerata',
         },
         {
             id: 'yt',
@@ -67,8 +73,6 @@
             title: 'YouTube Ads',
             promise: 'Video 6 detik atau in-stream yang memorable. Brand recall yang awet — bukan cuma awareness sebulan.',
             features: ['In-stream skippable', 'Bumper 6 detik', 'Discovery', 'YouTube Shorts'],
-            metric: '65%',
-            metricLabel: 'View rate rerata',
         },
         {
             id: 'lp',
@@ -78,8 +82,6 @@
             title: 'Landing Page',
             promise: 'Halaman satu-layar yang dirancang untuk mengarahkan kunjungan menjadi chat atau order. Copywriting persuasif dengan A/B test yang sudah disiapkan sejak hari pertama.',
             features: ['Copywriting persuasif', 'A/B test ready', 'Mobile-first', 'Pixel integrated'],
-            metric: '< 2s',
-            metricLabel: 'Waktu muat',
         },
         {
             id: 'web',
@@ -89,8 +91,6 @@
             title: 'Custom Website',
             promise: 'Bukan template pasaran. Custom design, fast load, SEO-ready dari hari pertama — layak jadi "rumah digital" bisnis Anda.',
             features: ['Custom design', 'CMS integrasi', 'SEO on-page', 'Mobile-perfect'],
-            metric: '< 3s',
-            metricLabel: 'Waktu muat',
         },
         {
             id: 'kt',
@@ -98,10 +98,8 @@
             href: '/jasa-kelola-tiktok',
             Icon: Film,
             title: 'Kelola TikTok',
-            promise: '30 konten/bulan, dari script sampai report. Anda approve konsep, kami eksekusi. Cocok untuk tim yang tidak sempat.',
+            promise: 'Konten rutin, dari script sampai report. Anda approve konsep, kami eksekusi. Cocok untuk tim yang tidak sempat.',
             features: ['Scriptwriting', 'Edit profesional', 'Posting schedule', 'Monthly report'],
-            metric: '30',
-            metricLabel: 'Konten/bln',
         },
         {
             id: 'ki',
@@ -111,8 +109,6 @@
             title: 'Kelola Instagram',
             promise: 'Feed aesthetic, story aktif, DM dibalas. Sales ngalir tanpa Anda supervise harian — Anda fokus bisnis.',
             features: ['Feed aesthetic', 'Story aktif', 'Reels rutin', 'DM response'],
-            metric: 'ratusan',
-            metricLabel: 'Engagement/bulan',
         },
     ];
 
@@ -157,7 +153,7 @@
         <div class="text-center max-w-2xl mx-auto mb-10 reveal">
             <p class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-accent">
                 <span class="w-8 h-px bg-accent"></span>
-                9 Layanan, Satu Mind
+                9 Layanan · Satu Sistem
                 <span class="w-8 h-px bg-accent"></span>
             </p>
             <h2 class="font-display font-extrabold text-3xl md:text-5xl text-ink leading-[1.1] tracking-tight mt-3">
@@ -200,8 +196,7 @@
                             <svelte:component this={s.Icon} size="20" strokeWidth="2" />
                         </div>
                         <div class="text-right">
-                            <div class="text-xl font-display font-extrabold text-accent leading-none">{s.metric}</div>
-                            <div class="text-[9px] font-bold uppercase tracking-wider text-muted mt-1">{s.metricLabel}</div>
+                            <div class="num inline-block text-[11px] font-extrabold text-ink bg-accent/15 border border-accent/30 rounded-full px-2.5 py-1 leading-none">fee {fees[s.id]}</div>
                         </div>
                     </div>
 

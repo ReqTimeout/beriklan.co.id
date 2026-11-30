@@ -1,0 +1,499 @@
+---
+/* MetaAdsPreview — mock iklan Facebook di hero halaman /jasa-iklan-facebook/.
+ *
+ * FASE 2.1 (Midnight Studio): dari "gambar mati" jadi mock yang bisa dimainkan.
+ * - Tetap .astro (bukan island Svelte) → markup di-SERVER-RENDER, aman untuk
+ *   SEO + LCP. Interaksi pakai skrip inline bawaan Astro (module, deferred) + WAAPI.
+ *   NOL library (AGENTS.md §2).
+ * - Interaksi baru: (1) filter targeting bisa di-toggle → estimasi jangkauan &
+ *   kecocokan audiens dihitung ulang + angkanya di-tween; (2) carousel kreatif
+ *   (klik titik / auto-putar, pause saat hover) → CTR float ikut berubah;
+ *   (3) tombol "Suka" menyala + angkanya naik; (4) tilt pointer pada kartu.
+ * - Semua warna lewat token --bk-* dengan fallback terang: kartu tetap benar
+ *   kalau dipakai di luar [data-theme="midnight"].
+ * - Semua angka = CONTOH VISUAL (mock), bukan hasil klien (AGENTS.md §4.2).
+ * Sumber visual lama tersimpan di .bak-midnight-20261007-0945.
+ */
+import { Heart, MessageCircle, Share2, Users, MapPin, Sparkles, ThumbsUp, Eye } from 'lucide-svelte';
+
+/* BASE = kolam audiens kasar (ribu orang/hari). Tiap filter yang AKTIF
+   menyempitkan dengan `factor`-nya — jangkauan turun, kecocokan naik.
+   Model ini yang sedang kami pindahkan ke interaksi. */
+const BASE_K = 30;
+
+const chips = [
+    { Icon: Users, label: 'Usia 25-44', factor: 0.92 },
+    { Icon: MapPin, label: 'Bandung · Jakarta · Surabaya', factor: 0.86 },
+    { Icon: Sparkles, label: 'Minat: Skincare & Beauty', factor: 0.78 },
+    { Icon: ThumbsUp, label: 'Remarketing: 30 hari', factor: 0.70 },
+    { Icon: Eye, label: 'Lookalike 1%', factor: 0.88 },
+];
+
+const creatives = [
+    { Emoji: Sparkles, name: 'Kreatif A · Glow Facial', art: 'mp-art-a', ctr: 1.8, badge: '−40%' },
+    { Emoji: Heart, name: 'Kreatif B · Before/After', art: 'mp-art-b', ctr: 2.4, badge: 'BARU' },
+    { Emoji: MessageCircle, name: 'Kreatif C · Testimoni', art: 'mp-art-c', ctr: 1.3, badge: '−40%' },
+];
+---
+
+<div class="mp-root relative w-full max-w-lg mx-auto" data-mp>
+    <div class="absolute -inset-10 pointer-events-none" aria-hidden="true">
+        <div class="mp-aura"></div>
+    </div>
+
+    <div class="mp-card relative rounded-2xl overflow-hidden" data-mp-card>
+        <!-- Window chrome -->
+        <div class="flex items-center gap-1.5 px-4 py-2.5 mp-chrome border-b">
+            <span class="w-2.5 h-2.5 rounded-full bg-red-400/80"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-yellow-400/80"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-green-400/80"></span>
+            <span class="ml-3 text-[10px] font-mono mp-dim flex items-center gap-1.5">
+                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>
+                facebook.com/ads/manager
+            </span>
+            <span class="ml-auto flex items-center gap-1 text-[9px] mp-good font-bold">
+                <span class="mp-live relative w-1.5 h-1.5 rounded-full"></span>
+                LIVE
+            </span>
+        </div>
+
+        <div class="p-4 md:p-5 space-y-4">
+            <!-- Page header -->
+            <div class="flex items-start gap-3">
+                <div class="w-10 h-10 rounded-full mp-avatar flex items-center justify-center font-bold text-sm shrink-0">BS</div>
+                <div class="flex-1 min-w-0">
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                        <p class="text-sm font-bold mp-bright">Beauty Studio Bandung</p>
+                        <svg class="w-3.5 h-3.5 mp-verified" fill="currentColor" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>
+                    </div>
+                    <p class="text-[11px] mp-dim mt-0.5">Sponsored &middot; Global</p>
+                </div>
+                <span class="text-[10px] font-bold mp-tag px-2 py-1 rounded uppercase tracking-wider">Iklan</span>
+            </div>
+
+            <p class="text-sm mp-body leading-relaxed">
+                Kulit kusam dan bruntusan? Treatment <strong class="mp-bright">Glow Facial</strong> hanya <strong class="mp-accent">Rp 249rb</strong> untuk konsultasi pertama. Booking via WhatsApp &mdash; slot terbatas tiap minggunya.
+            </p>
+
+            <!-- Kreatif — bisa diganti (klik titik / auto-putar) -->
+            <div class="mp-stage relative rounded-xl overflow-hidden aspect-[1.91/1]" data-mp-stage>
+                {creatives.map((c, i) => (
+                    <div class="mp-art absolute inset-0 flex items-center justify-center" class:list={[c.art, { 'is-on': i === 0 }]} data-mp-art aria-hidden={i !== 0}>
+                        <div class="mp-art-grid absolute inset-0"></div>
+                        <div class="relative">
+                            <div class="w-24 h-24 md:w-32 md:h-32 rounded-full mp-disc flex items-center justify-center mp-floaty">
+                                <c.Emoji class="w-10 h-10 md:w-12 md:h-12 mp-accent" strokeWidth="1.6" />
+                            </div>
+                            <div class="absolute -top-2 -right-2 w-8 h-8 rounded-full mp-badge flex items-center justify-center font-bold text-[10px]">
+                                {i === 1 ? c.badge : '−40%'}
+                            </div>
+                        </div>
+                    </div>
+                ))}
+
+                <div class="absolute bottom-2.5 left-2.5 mp-pill rounded-lg px-3 py-1.5">
+                    <p class="text-[9px] font-bold mp-bright uppercase tracking-wider">Beauty Studio</p>
+                    <p class="text-[10px] mp-dim" data-mp-creative-name>Kreatif A · Glow Facial</p>
+                </div>
+
+                <!-- Titik carousel = interaksi -->
+                <div class="absolute bottom-2.5 right-2.5 flex items-center gap-1.5" role="tablist" aria-label="Ganti contoh kreatif iklan">
+                    {creatives.map((c, i) => (
+                        <button type="button" class="mp-dot" class:list={[{ 'is-on': i === 0 }]} data-mp-dot={i}
+                            role="tab" aria-selected={i === 0} aria-label={c.name}></button>
+                    ))}
+                </div>
+            </div>
+
+            <!-- Engagement — "Suka" bisa diklik -->
+            <div class="flex items-center justify-between text-[11px] mp-dim pt-1">
+                <div class="flex items-center -space-x-1">
+                    <span class="w-4 h-4 rounded-full mp-r-blue mp-ring flex items-center justify-center"><ThumbsUp class="w-2.5 h-2.5 mp-onlight" /></span>
+                    <span class="w-4 h-4 rounded-full mp-r-red mp-ring flex items-center justify-center"><Heart class="w-2.5 h-2.5 mp-onlight" fill="currentColor" /></span>
+                    <span class="ml-2"><span data-mp-likes>2,4</span> rb</span>
+                </div>
+                <span>187 komentar &middot; 43 kali dibagikan</span>
+            </div>
+
+            <div class="flex items-center justify-around pt-3 mp-hairline-top text-[11px] font-bold mp-dim">
+                <button type="button" class="mp-action" data-mp-like>
+                    <ThumbsUp class="w-4 h-4" /> <span data-mp-like-label>Suka</span>
+                </button>
+                <span class="mp-action mp-action-static"><MessageCircle class="w-4 h-4" /> Komentar</span>
+                <span class="mp-action mp-action-static"><Share2 class="w-4 h-4" /> Bagikan</span>
+            </div>
+
+            <!-- INTERAKSI UTAMA: filter targeting → jangkauan + kecocokan dihitung -->
+            <div class="mp-aud mp-panel rounded-xl p-3.5">
+                <div class="flex items-center justify-between mb-2.5">
+                    <p class="text-[9px] uppercase tracking-wider mp-dim font-bold">Coba atur filter audiens</p>
+                    <p class="text-[9px] mp-accent font-bold"><span data-mp-active>5</span>/5 aktif</p>
+                </div>
+
+                <div class="flex flex-wrap gap-1.5">
+                    {chips.map((item, i) => (
+                        <button type="button" class="mp-chip is-on" data-mp-chip={i} aria-pressed="true">
+                            <item.Icon class="w-3 h-3 shrink-0" />
+                            <span class="text-[10px] font-bold leading-tight">{item.label}</span>
+                        </button>
+                    ))}
+                </div>
+
+                <div class="mt-3 flex items-baseline gap-2">
+                    <p class="text-2xl font-display font-extrabold mp-bright tabular-nums leading-none">
+                        <span data-mp-reach>11</span><span class="text-sm mp-dim">K</span><span class="text-base mp-dim">&ndash;<span data-mp-reach-hi>14</span>K</span>
+                    </p>
+                    <p class="text-[10px] mp-dim">orang / hari</p>
+                </div>
+                <div class="mt-2 h-1.5 mp-track rounded-full overflow-hidden">
+                    <div class="mp-fill h-full rounded-full" data-mp-bar style="width: 37%;"></div>
+                </div>
+                <p class="mt-2 text-[10px] mp-dim leading-snug">
+                    Kecocokan audiens <span class="mp-accent font-bold" data-mp-rel>96%</span> —
+                    makin sempit filter, jangkauan turun tapi yang datang makin cocok.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Float desktop: CTR mengikuti kreatif aktif -->
+    <div class="mp-float absolute -right-3 md:-right-8 top-4 rounded-xl p-3 w-52 hidden md:block">
+        <p class="text-[9px] uppercase tracking-wider mp-dim font-bold">Click-through rate</p>
+        <p class="text-2xl font-display font-extrabold mp-bright mt-1 leading-none"><span data-mp-ctr>1,8</span><span class="text-sm mp-dim">%</span></p>
+        <p class="text-[10px] mp-dim mt-1 truncate" data-mp-ctr-sub>Kreatif A · Glow Facial</p>
+    </div>
+
+    <div class="mp-float mp-float-3 absolute -right-2 md:-right-6 bottom-4 rounded-xl p-3 w-56 hidden lg:flex items-center gap-2">
+        <div class="w-9 h-9 rounded-full mp-r-green flex items-center justify-center shrink-0">
+            <MessageCircle class="w-4 h-4 mp-good" fill="currentColor" />
+        </div>
+        <div class="min-w-0">
+            <p class="text-[9px] uppercase tracking-wider mp-dim font-bold">Pesan Masuk</p>
+            <p class="text-base font-display font-extrabold mp-bright leading-tight">47<span class="text-xs mp-dim font-bold ml-0.5">chat</span> hari ini</p>
+        </div>
+        <span class="mp-live relative w-1.5 h-1.5 rounded-full ml-auto mp-blink"></span>
+    </div>
+
+    <span class="bk-claim-mock">contoh visual</span>
+</div>
+
+<script is:inline>
+    /* MetaAdsPreview kit — vanilla JS + requestAnimationFrame, NOL library.
+       is:inline = mengikuti konvensi repo ini (Layout.astro, CookieConsent.astro):
+       skrip DOM murni, dijalankan di posisi penulisannya (setelah markup kartu),
+       jadi tidak perlu menunggu DOMContentLoaded dan tidak menambah bundle JS.
+       querySelectorAll dipakai supaya kode tetap aman kalau komponen ini
+       dipasang lebih dari satu kali dalam satu halaman. */
+    // @ts-nocheck -- glue DOM; tipe elemen dibaca dari atribut data-*, bukan TS.
+    const fmt = (n, dec) => n.toFixed(dec || 0).replace('.', ',');
+
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function tween(el, to, dec, dur) {
+        if (!el) return;
+        dec = dec || 0;
+        dur = dur || 620;
+        const from = parseFloat((el.textContent || '0').replace(',', '.')) || 0;
+        if (reduced) { el.textContent = fmt(to, dec); return; }
+        const t0 = performance.now();
+        if (el.__mpRaf) cancelAnimationFrame(el.__mpRaf);
+        const step = (now) => {
+            const p = Math.min((now - t0) / dur, 1);
+            const e = 1 - Math.pow(1 - p, 3);
+            el.textContent = fmt(from + (to - from) * e, dec);
+            if (p < 1) el.__mpRaf = requestAnimationFrame(step);
+        };
+        el.__mpRaf = requestAnimationFrame(step);
+    }
+
+    document.querySelectorAll('[data-mp]').forEach((root) => {
+        const chips = Array.from(root.querySelectorAll('[data-mp-chip]'));
+        const arts = Array.from(root.querySelectorAll('[data-mp-art]'));
+        const dots = Array.from(root.querySelectorAll('[data-mp-dot]'));
+        const card = root.querySelector('[data-mp-card]');
+        const q = (sel) => root.querySelector(sel);
+
+        /* BASE = kolam audiens kasar (ribu/hari); FACTORS harus searah
+           dengan urutan `chips` di frontmatter — satu-satunya kopling data. */
+        const BASE = 30;
+        const FACTORS = [0.92, 0.86, 0.78, 0.70, 0.88];
+
+        function recalc() {
+            let k = BASE;
+            let on = 0;
+            chips.forEach((c, i) => {
+                if (c.classList.contains('is-on')) { k *= FACTORS[i]; on++; }
+            });
+            const lo = Math.max(1, Math.round(k));
+            const pct = Math.min(100, Math.round((lo / BASE) * 100));
+            const rel = Math.min(96, 46 + on * 10);
+
+            tween(q('[data-mp-reach]'), lo);
+            tween(q('[data-mp-reach-hi]'), Math.round(lo * 1.28));
+            const active = q('[data-mp-active]');
+            if (active) active.textContent = String(on);
+            const relEl = q('[data-mp-rel]');
+            if (relEl) relEl.textContent = rel + '%';
+            const bar = q('[data-mp-bar]');
+            if (bar) bar.style.width = pct + '%';
+        }
+
+        chips.forEach((c) => {
+            c.addEventListener('click', () => {
+                c.classList.toggle('is-on');
+                c.setAttribute('aria-pressed', String(c.classList.contains('is-on')));
+                recalc();
+            });
+        });
+
+        /* --- carousel kreatif: CTR float ikut kreatif aktif --- */
+        const CTR = [1.8, 2.4, 1.3];
+        const LABELS = ['Kreatif A · Glow Facial', 'Kreatif B · Before/After', 'Kreatif C · Testimoni'];
+        let cur = 0;
+
+        function show(i) {
+            cur = i;
+            arts.forEach((a, n) => {
+                a.classList.toggle('is-on', n === i);
+                a.setAttribute('aria-hidden', String(n !== i));
+            });
+            dots.forEach((d, n) => {
+                d.classList.toggle('is-on', n === i);
+                d.setAttribute('aria-selected', String(n === i));
+            });
+            tween(q('[data-mp-ctr]'), CTR[i], 1);
+            const sub = q('[data-mp-ctr-sub]');
+            if (sub) sub.textContent = LABELS[i];
+            const nm = q('[data-mp-creative-name]');
+            if (nm) nm.textContent = LABELS[i];
+        }
+        dots.forEach((d, i) => d.addEventListener('click', () => { show(i); restart(); }));
+
+        /* auto-putar halus; pause saat pointer di atas kartu */
+        let timer = 0;
+        function restart() {
+            if (reduced) return;
+            window.clearInterval(timer);
+            timer = window.setInterval(() => show((cur + 1) % arts.length), 4600);
+        }
+        if (card) {
+            card.addEventListener('mouseenter', () => { if (!reduced) window.clearInterval(timer); });
+            card.addEventListener('mouseleave', restart);
+        }
+        restart();
+
+        /* --- "Suka" --- */
+        const likeBtn = q('[data-mp-like]');
+        let liked = false;
+        if (likeBtn) {
+            likeBtn.addEventListener('click', () => {
+                liked = !liked;
+                likeBtn.classList.toggle('is-on', liked);
+                const lbl = q('[data-mp-like-label]');
+                if (lbl) lbl.textContent = liked ? 'Disukai' : 'Suka';
+                tween(q('[data-mp-likes]'), liked ? 2.5 : 2.4, 1);
+            });
+        }
+
+        /* --- tilt pointer (hanya pointer presisi) --- */
+        if (card && !reduced && window.matchMedia('(pointer: fine)').matches) {
+            card.addEventListener('mousemove', (e) => {
+                const r = card.getBoundingClientRect();
+                const nx = (e.clientX - r.left) / r.width - 0.5;
+                const ny = (e.clientY - r.top) / r.height - 0.5;
+                root.style.setProperty('--mp-ty', (nx * 6).toFixed(2) + 'deg');
+                root.style.setProperty('--mp-tx', (-ny * 4).toFixed(2) + 'deg');
+            });
+            card.addEventListener('mouseleave', () => {
+                root.style.setProperty('--mp-ty', '0deg');
+                root.style.setProperty('--mp-tx', '0deg');
+            });
+        }
+    });
+</script>
+
+<style>
+    /* ============================ PERMUKAAN (token) ============================ */
+    .mp-root { perspective: 1200px; --mp-tx: 0deg; --mp-ty: 0deg; }
+
+    .mp-aura {
+        position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+        width: 480px; height: 480px; border-radius: 9999px;
+        background: radial-gradient(circle, rgba(247,178,59,.18) 0%, rgba(56,189,248,.10) 45%, transparent 70%);
+        filter: blur(48px);
+        animation: mp-aura 8s ease-in-out infinite;
+    }
+    @keyframes mp-aura {
+        0%, 100% { opacity: .7; transform: translate(-50%, -50%) scale(1); }
+        50%      { opacity: 1;  transform: translate(-50%, -50%) scale(1.07); }
+    }
+
+    .mp-card {
+        background: linear-gradient(165deg, rgba(255,255,255,.075) 0%, rgba(255,255,255,.035) 100%);
+        border: 1px solid var(--bk-line, rgba(15,30,61,.08));
+        box-shadow: var(--bk-sh-2, 0 12px 32px rgba(15,30,61,.10));
+        -webkit-backdrop-filter: blur(14px);
+        backdrop-filter: blur(14px);
+        color: var(--bk-ink, #0f1e3d);
+        transform: rotateX(var(--mp-tx)) rotateY(var(--mp-ty)) translateZ(0);
+        transform-style: preserve-3d;
+        transition: transform 420ms var(--bk-e-out, cubic-bezier(.16,1,.3,1)), box-shadow 420ms ease;
+        animation: cardIn .7s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .mp-card:hover {
+        box-shadow: var(--bk-sh-2, 0 12px 32px rgba(15,30,61,.10)), 0 0 76px -30px rgba(247,178,59,.5);
+    }
+    @keyframes cardIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .mp-chrome { background: rgba(255,255,255,.05); border-color: var(--bk-line, rgba(15,30,61,.08)); }
+    .mp-dim { color: var(--bk-ink-2, #6b7280); }
+    .mp-bright { color: var(--bk-ink, #0f1e3d); }
+    .mp-body { color: var(--bk-ink-2, #4b5563); }
+    .mp-accent { color: var(--bk-accent, #f59e0b); }
+    .mp-good { color: var(--bk-green, #10b981); }
+    .mp-verified { color: var(--bk-teal, #0ea5e9); }
+    .mp-onlight { color: #fff; }
+
+    .mp-avatar { background: linear-gradient(135deg, var(--bk-accent, #f59e0b), #fb923c); color: #14100a; }
+    .mp-tag { background: var(--bk-accent-soft, rgba(245,158,11,.12)); color: var(--bk-accent, #f59e0b); }
+    .mp-hairline-top { border-top: 1px solid var(--bk-line, rgba(15,30,61,.08)); }
+
+    .mp-r-blue { background: #3b82f6; }
+    .mp-r-red { background: #ef4444; }
+    .mp-r-green { background: rgba(52,211,153,.16); }
+    .mp-ring { box-shadow: 0 0 0 2px rgba(10,17,34,.9); }
+
+    /* ============================ KREATIF (carousel) ============================ */
+    .mp-stage { background: #060b17; }
+    .mp-art {
+        opacity: 0; transform: scale(1.02);
+        transition: opacity var(--bk-dur-2, 400ms) var(--bk-e-out), transform var(--bk-dur-3, 880ms) var(--bk-e-out);
+    }
+    .mp-art.is-on { opacity: 1; transform: scale(1); }
+    .mp-art-a { background: linear-gradient(135deg, rgba(247,178,59,.22), rgba(236,72,153,.16)); }
+    .mp-art-b { background: linear-gradient(135deg, rgba(56,189,248,.20), rgba(167,139,250,.16)); }
+    .mp-art-c { background: linear-gradient(135deg, rgba(52,211,153,.18), rgba(247,178,59,.14)); }
+    .mp-art-grid {
+        background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,.14) 1px, transparent 0);
+        background-size: 16px 16px; opacity: .35;
+    }
+    .mp-disc {
+        background: rgba(255,255,255,.12);
+        -webkit-backdrop-filter: blur(6px);
+        backdrop-filter: blur(6px);
+        box-shadow: 0 12px 32px rgba(0,0,0,.35);
+    }
+    .mp-badge {
+        background: var(--bk-accent, #f59e0b); color: #14100a;
+        box-shadow: 0 6px 18px -6px rgba(247,178,59,.7);
+        animation: pop .6s cubic-bezier(0.34, 1.56, 0.64, 1) 1.2s backwards;
+    }
+    @keyframes pop { 0% { transform: scale(0); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+
+    .mp-pill {
+        background: rgba(10,17,34,.82);
+        border: 1px solid var(--bk-line, rgba(255,255,255,.12));
+        -webkit-backdrop-filter: blur(8px);
+        backdrop-filter: blur(8px);
+    }
+    .mp-dot {
+        width: 8px; height: 8px; border-radius: 9999px; padding: 0; cursor: pointer;
+        background: rgba(255,255,255,.34); border: 0;
+        transition: background var(--bk-dur-1, 240ms) var(--bk-e-out), width var(--bk-dur-1, 240ms) var(--bk-e-out);
+    }
+    .mp-dot:hover { background: rgba(255,255,255,.6); }
+    .mp-dot.is-on { width: 20px; background: var(--bk-accent, #f59e0b); }
+    .mp-dot:focus-visible { outline: 2px solid var(--bk-accent, #f59e0b); outline-offset: 3px; }
+
+    /* ============================ AKSI & CHIP ============================ */
+    .mp-action {
+        display: inline-flex; align-items: center; gap: .375rem;
+        background: transparent; border: 0; padding: .375rem .625rem; border-radius: 10px;
+        font: inherit; font-weight: 700; color: var(--bk-ink-2, #6b7280); cursor: pointer;
+        transition: background var(--bk-dur-1, 240ms) ease, color var(--bk-dur-1, 240ms) ease, transform var(--bk-dur-1, 240ms) var(--bk-e-out);
+    }
+    .mp-action:hover { background: rgba(255,255,255,.06); color: var(--bk-ink, #0f1e3d); }
+    .mp-action.is-on { color: var(--bk-teal, #0ea5e9); }
+    .mp-action-static { cursor: default; }
+    .mp-action:focus-visible { outline: 2px solid var(--bk-accent, #f59e0b); outline-offset: 2px; }
+
+    .mp-panel {
+        background: rgba(255,255,255,.045);
+        border: 1px solid var(--bk-line, rgba(15,30,61,.08));
+    }
+    .mp-chip {
+        display: inline-flex; align-items: center; gap: .375rem;
+        padding: .3rem .55rem; border-radius: 9999px; cursor: pointer;
+        font-size: 10px; line-height: 1.15;
+        color: var(--bk-ink-2, #6b7280);
+        background: transparent;
+        border: 1px dashed var(--bk-line-strong, rgba(15,30,61,.16));
+        /* JANGAN meredam chip non-aktif dengan opacity: diukur 4,07:1 (gagal
+           WCAG 4,5). Status "off" cukup dibaca dari border dashed + tanpa
+           isi amber — teksnya tetap penuh terbaca (8,00:1). */
+        transition: background var(--bk-dur-1, 240ms) ease, border-color var(--bk-dur-1, 240ms) ease,
+                    color var(--bk-dur-1, 240ms) ease, transform var(--bk-dur-1, 240ms) var(--bk-e-out);
+        animation: chip-in .4s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    }
+    .mp-chip svg { opacity: .55; transition: opacity var(--bk-dur-1, 240ms) ease; }
+    .mp-chip:nth-child(1) { animation-delay: .60s; }
+    .mp-chip:nth-child(2) { animation-delay: .82s; }
+    .mp-chip:nth-child(3) { animation-delay: 1.04s; }
+    .mp-chip:nth-child(4) { animation-delay: 1.26s; }
+    .mp-chip:nth-child(5) { animation-delay: 1.48s; }
+    @keyframes chip-in { from { opacity: 0; transform: translateX(-8px); } }
+    .mp-chip.is-on {
+        color: var(--bk-accent, #f59e0b);
+        background: var(--bk-accent-soft, rgba(245,158,11,.10));
+        border-style: solid; border-color: rgba(247,178,59,.42);
+    }
+    .mp-chip.is-on svg { opacity: 1; }
+    .mp-chip:hover { transform: translateY(-1px); }
+    .mp-chip:focus-visible { outline: 2px solid var(--bk-accent, #f59e0b); outline-offset: 2px; }
+
+    .mp-track { background: rgba(255,255,255,.10); }
+    .mp-fill {
+        background: linear-gradient(90deg, var(--bk-accent, #f59e0b), #fde68a);
+        transition: width var(--bk-dur-3, 880ms) var(--bk-e-out);
+    }
+
+    /* ============================ FLOAT & LAIN-LAIN ============================ */
+    .mp-float {
+        background: rgba(10,17,34,.86);
+        border: 1px solid var(--bk-line, rgba(255,255,255,.12));
+        box-shadow: var(--bk-sh-1, 0 18px 40px -24px rgba(0,0,0,.8));
+        -webkit-backdrop-filter: blur(10px);
+        backdrop-filter: blur(10px);
+        border-radius: var(--bk-r-md, 18px);
+        animation: floatNotif 6s ease-in-out infinite;
+    }
+    .mp-float-3 { animation-delay: 2.2s; }
+    @keyframes floatNotif { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+    .mp-floaty { animation: floatY 7s ease-in-out infinite; }
+    @keyframes floatY {
+        0%, 100% { transform: translateY(0) rotate(0); }
+        50%      { transform: translateY(-12px) rotate(3deg); }
+    }
+
+    .mp-live { background: var(--bk-green, #10b981); }
+    .mp-live::after {
+        content: ''; position: absolute; inset: 0; border-radius: 9999px;
+        background: currentColor; color: var(--bk-green, #10b981);
+        animation: ping 1.5s ease-out infinite;
+    }
+    @keyframes ping { 0% { transform: scale(1); opacity: .7; } 80%, 100% { transform: scale(2.4); opacity: 0; } }
+    .mp-blink { animation: blink 2s ease-in-out infinite; }
+    @keyframes blink { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .6; transform: scale(1.15); } }
+
+    /* ============================ GATE AKSESIBILITAS ============================ */
+    @media (prefers-reduced-motion: reduce) {
+        .mp-aura, .mp-card, .mp-badge, .mp-chip, .mp-float, .mp-floaty,
+        .mp-live::after, .mp-blink { animation: none; }
+        .mp-card { transform: none; }
+        .mp-card, .mp-art, .mp-chip, .mp-action, .mp-float, .mp-fill, .mp-dot, .mp-chip svg { transition: none; }
+    }
+</style>

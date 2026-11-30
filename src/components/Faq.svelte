@@ -2,38 +2,40 @@
     import { slide } from 'svelte/transition';
     import { quintOut } from 'svelte/easing';
 
+    // Fee-model (Fase 2.1) — selaras dengan schema FAQPage di index.astro.
+    // Komponen ini HANYA dipakai homepage. Halaman jasa pakai FaqAccordion.
     const faqs = [
         {
-            q: 'Berapa minimum anggaran untuk memulai?',
-            a: 'Minimum Rp 500.000 per bulan untuk ad spend, ditambah biaya jasa sesuai paket yang dipilih. Angka ini memadai untuk membaca data awal dalam 2–4 minggu. Untuk hasil yang lebih stabil dan berkelanjutan, kami umumnya merekomendasikan mulai dari Rp 3–5 juta per bulan.'
+            q: 'Apakah fee sudah termasuk budget iklan?',
+            a: 'BELUM. Fee = biaya jasa pengelolaan. Budget iklan Anda bayar langsung ke platform di akun milik Anda sendiri — tanpa markup, tanpa biaya tersembunyi.'
         },
         {
-            q: 'Berapa lama hingga hasil mulai terlihat?',
-            a: 'Secara realistis: 2–4 minggu untuk membaca data awal, 1–3 bulan untuk menemukan pola yang stabil. Durasi bervariasi tergantung industri, platform, dan besaran anggaran. Kami tidak menjanjikan hasil instan — yang menjadi komitmen kami: optimasi konsisten berbasis data nyata, bukan asumsi.'
+            q: 'Berapa fee pengelolaan di Beriklan?',
+            a: 'Mulai Rp 2.500.000 per bulan (floor retainer ads). Meta Ads Rp 3.500.000, Google Ads Rp 2.500.000–5.000.000, TikTok/YouTube Rp 2.500.000–4.000.000, Combo Meta+Google Rp 6.000.000. Budget iklan selalu terpisah.'
+        },
+        {
+            q: 'Kenapa fee-nya flat, bukan persen dari budget?',
+            a: 'Agency lazim memungut 10–20% dari budget iklan — makin besar spend, makin besar fee mereka. Kami flat: fee naik hanya kalau scope kerja bertambah, bukan kalau dompet Anda terbuka.'
+        },
+        {
+            q: 'Berapa lama dari brief sampai iklan tayang?',
+            a: 'Rata-rata 7–14 hari: Hari 1 dengar (brief 30 menit), Hari 2–4 diagnosa (audit + Brief Strategi), Hari 5–10 bangun (kreatif/copy/LP/tracking), Hari 11+ jalan dan rawat. Maksimal 30 hari.'
         },
         {
             q: 'Apa bedanya dengan agency lain?',
-            a: 'Tiga hal: (1) Anda pegang akun Meta/Google/TikTok — kami hanya yang manage; (2) laporan bahasa yang mudah dipahami, bukan jargon CPM-CTR-CPC tanpa konteks; (3) tidak ada lock 6-12 bulan — bulanan saja, Anda bebas pindah kapan saja.'
+            a: 'Tiga hal: (1) Anda pegang akun Meta/Google/TikTok — kami hanya yang manage; (2) laporan tiap Senin dalam bahasa manusia, bukan jargon; (3) tidak ada lock 6-12 bulan — bulanan saja, berhenti kapan saja.'
         },
         {
             q: 'Perlu siapkan apa saja?',
             a: 'Cukup business profile singkat Anda + akses ke akun iklan (kalau sudah ada). Kalau belum ada, kami setup dari nol — Meta Pixel, Google Tag, TikTok Pixel, semuanya diurus.'
         },
         {
-            q: 'Apakah paket dapat disesuaikan?',
-            a: 'Ya, dapat disesuaikan. Rekomendasi kami umumnya disusun berdasarkan besaran anggaran iklan dan objective utama — apakah untuk membangun branding atau mengarahkan pada konversi. Untuk kebutuhan yang tidak lazim, kami akan berdiskusi secara personal terlebih dahulu, tanpa biaya.'
-        },
-        {
-            q: 'Berapa lama dari konsultasi pertama sampai iklan tayang?',
-            a: 'Rata-rata 7–14 hari setelah brief Anda kami terima. Termasuk persiapan akun iklan, materi iklan (foto, video, copy), dan pixel tracking. Untuk paket yang materinya sudah siap, biasanya lebih cepat.'
-        },
-        {
             q: 'Bagaimana jika hasil tidak sesuai target?',
-            a: 'Kami melakukan evaluasi terbuka pada bulan kedua dan ketiga. Apabila pendekatan kami terbukti tidak sesuai dengan karakter bisnis Anda, kami akan merekomendasikan pergantian strategi atau pengembalian sebagian biaya. Kasus ini jarang terjadi — namun kami transparan mengenai kemungkinan tersebut sejak awal.'
+            a: 'Kami melakukan evaluasi terbuka pada bulan kedua dan ketiga. Apabila pendekatan kami terbukti tidak sesuai dengan karakter bisnis Anda, kami akan merekomendasikan pergantian strategi. Kasus ini jarang terjadi — namun kami transparan mengenai kemungkinan tersebut sejak awal.'
         },
         {
             q: 'Kenapa tidak kasih guaranteed ROAS?',
-            a: 'Karena ROAS tergantung banyak faktor di luar kuasa kami (produk, harga, funnel, landing page). Yang kami jamin: effort maksimal + optimasi berdasarkan data + laporan yang jujur. Bukan sulap.'
+            a: 'Karena ROAS tergantung banyak faktor di luar kuasa kami (produk, harga, funnel, landing page). Tidak ada agency jujur yang bisa janji ranking 1 dalam 30 hari. Yang kami jamin: effort maksimal + optimasi berdasarkan data + laporan yang jujur.'
         },
     ];
 

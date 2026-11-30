@@ -1,0 +1,290 @@
+---
+/* SiteBuilderMock.astro — SSR (pengganti SiteBuilderMock.svelte island).
+ * Mock website/landing-page builder (visual demo). Pilih lewat prop `variant`:
+ *   jasa-pembuatan-website        → 'website' (bisnisanda.com, 4 badge fitur)
+ *   jasa-pembuatan-landing-page   → 'landing' (halaman kampanye + CTA konversi)
+ * Toggle perangkat desktop/tablet/mobile jalan tanpa JS (radio CSS-only), dan
+ * FASE 2.2 menambahkan auto-rotate lembut yang berhenti begitu user diklik.
+ * Tetap .astro → markup di-server-render (aman untuk SEO + LCP). */
+import { Globe, Layers, Mail, ShoppingCart, Smartphone, Zap, Eye, Search, Lock } from 'lucide-svelte';
+
+interface Props { variant?: 'website' | 'landing'; }
+const { variant = 'website' } = Astro.props;
+
+const devices = [
+    { id: 'desktop', label: 'Desktop', frame: 'w-full max-w-md h-72' },
+    { id: 'tablet', label: 'Tablet', frame: 'w-56 h-72' },
+    { id: 'mobile', label: 'Mobile', frame: 'w-32 h-56' },
+];
+
+/* Badge di bar bawah — beda fokus antara website dan landing page */
+const badges = variant === 'landing'
+    ? [{ Icon: Zap, text: 'Paket Konversi' }, { Icon: Layers, text: 'A/B Testing' }, { Icon: Mail, text: 'Form → WhatsApp' }, { Icon: Globe, text: 'Domain Sendiri' }]
+    : [{ Icon: Smartphone, text: 'Responsive' }, { Icon: Zap, text: 'Fast Load' }, { Icon: Search, text: 'SEO Ready' }, { Icon: Lock, text: 'SSL' }];
+
+const domainLabel = variant === 'landing' ? 'promo.bisnisanda.com' : 'bisnisanda.com';
+const heroMetric = variant === 'landing'
+    ? { k: 'Rasio Konversi', v: '4,8', suffix: '%', note: 'dari 100 pengunjung' }
+    : { k: 'Performance', v: '95', suffix: '/100', note: '' };
+
+const devIcons: Record<string, string> = {
+    desktop: 'M21 2H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h7v2H8v2h8v-2h-2v-2h7c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H3V4h18v12z',
+    tablet: 'M19 1H5c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V3c0-1.1-.9-2-2-2zm0 18H5V3h14v16z',
+    mobile: 'M17 1H7c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-2-2-2zm0 18H7V5h10v14z',
+};
+---
+
+<div class="site-mock relative w-full max-w-lg mx-auto" data-sb={variant}>
+    {/* Glow backdrop */}
+    <div class="absolute -inset-10 pointer-events-none" aria-hidden="true">
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[480px] h-[480px] bg-gradient-to-br from-blue-500/15 via-teal/12 to-accent/10 rounded-full" style="filter: blur(48px);"></div>
+    </div>
+
+    {devices.map((d, i) => (
+        <input type="radio" name="sitedev" id={`dev-${d.id}`} class="sr-only" checked={i === 0} />
+    ))}
+
+    {/* Browser frame */}
+    <div class="hv-card relative bg-white rounded-2xl shadow-pop border border-gray-100 overflow-hidden">
+        {/* Window chrome */}
+        <div class="flex items-center gap-1.5 px-4 py-2.5 bg-soft border-b border-gray-100">
+            <span class="w-2.5 h-2.5 rounded-full bg-red-400"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-yellow-400"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-green-400"></span>
+            <div class="ml-3 flex-1 bg-white rounded-md px-3 py-1 text-[10px] text-muted flex items-center gap-1.5 border border-gray-200 max-w-xs">
+                <Lock class="w-2.5 h-2.5 text-green" />
+                <span class="font-mono">{domainLabel}</span>
+            </div>
+            {/* Device toggle (label radio) */}
+            <div class="flex items-center gap-1 bg-white border border-gray-200 rounded-md p-0.5" role="group" aria-label="Pratinjau perangkat">
+                {devices.map((d) => (
+                    <label for={`dev-${d.id}`} class="dev-btn" aria-label={d.label} title={d.label}>
+                        <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24"><path d={devIcons[d.id]} /></svg>
+                    </label>
+                ))}
+            </div>
+        </div>
+
+        {/* Site preview with device frame */}
+        <div class="bg-soft p-6 flex items-center justify-center min-h-[260px]">
+            {devices.map((d) => (
+                <div class={`dev-frame ${d.frame}`} data-dev={d.id}>
+                    <div class="w-full h-full bg-white rounded-lg shadow-lg border-2 border-gray-800 overflow-hidden flex flex-col">
+                        {/* Mini browser bar */}
+                        <div class="bg-gray-100 px-2 py-1.5 flex items-center gap-1 border-b">
+                            <span class="w-1.5 h-1.5 rounded-full bg-red-400"></span>
+                            <span class="w-1.5 h-1.5 rounded-full bg-yellow-400"></span>
+                            <span class="w-1.5 h-1.5 rounded-full bg-green-400"></span>
+                        </div>
+                        {/* Site content */}
+                        <div class="flex-1 bg-white overflow-hidden">
+                            {/* Navbar mini */}
+                            <div class="px-3 py-2 border-b border-gray-100 flex items-center justify-between">
+                                <div class="w-12 h-2 bg-ink rounded"></div>
+                                <div class="flex gap-1">
+                                    <span class="w-4 h-1 bg-gray-300 rounded"></span>
+                                    <span class="w-4 h-1 bg-gray-300 rounded"></span>
+                                    <span class="w-4 h-1 bg-gray-300 rounded"></span>
+                                </div>
+                            </div>
+                            {/* Hero */}
+                            <div class="px-3 py-3 bg-gradient-to-br from-soft to-beige">
+                                <div class="w-3/4 h-2 bg-ink rounded mb-1.5"></div>
+                                <div class="w-1/2 h-2 bg-accent rounded mb-2"></div>
+                                <div class="w-full h-1 bg-gray-300 rounded mb-1"></div>
+                                <div class="w-5/6 h-1 bg-gray-300 rounded mb-2"></div>
+                                <div class="flex gap-1">
+                                    <div class="w-12 h-3 bg-ink rounded"></div>
+                                    <div class="w-10 h-3 bg-white border border-gray-200 rounded"></div>
+                                </div>
+                            </div>
+                            {/* Features row */}
+                            <div class="px-3 py-2 grid grid-cols-3 gap-1">
+                                <div class="aspect-square bg-soft rounded p-1 flex flex-col items-center justify-center">
+                                    <div class="w-3 h-3 rounded-full bg-accent/30 mb-0.5"></div>
+                                    <div class="w-6 h-0.5 bg-gray-300 rounded"></div>
+                                </div>
+                                <div class="aspect-square bg-soft rounded p-1 flex flex-col items-center justify-center">
+                                    <div class="w-3 h-3 rounded-full bg-teal/30 mb-0.5"></div>
+                                    <div class="w-6 h-0.5 bg-gray-300 rounded"></div>
+                                </div>
+                                <div class="aspect-square bg-soft rounded p-1 flex flex-col items-center justify-center">
+                                    <div class="w-3 h-3 rounded-full bg-green/30 mb-0.5"></div>
+                                    <div class="w-6 h-0.5 bg-gray-300 rounded"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            ))}
+        </div>
+
+        {/* Bottom: features tags */}
+        <div class="px-4 py-3 bg-white border-t border-gray-100 flex items-center gap-2 flex-wrap">
+            {badges.map(({ Icon, text }) => (
+                <span class="text-[9px] font-bold text-ink bg-soft px-2 py-1 rounded flex items-center gap-1">
+                    <Icon class="w-2.5 h-2.5" /> {text}
+                </span>
+            ))}
+        </div>
+    </div>
+
+    {/* FLOATING: Pages count */}
+    <div class="hv-float-1 sb-float absolute -left-2 md:-left-12 top-16 p-3 w-52 hidden md:block">
+        <div class="flex items-center gap-2">
+            <div class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center">
+                <Layers class="w-4 h-4 text-blue-600" />
+            </div>
+            <div>
+                <p class="sb-fk">{variant === 'landing' ? 'Versi Halaman' : 'Halaman'}</p>
+                <p class="text-base font-display font-extrabold leading-tight sb-fv">1–25<span class="sb-fx">{variant === 'landing' ? 'varian' : 'halaman'}</span></p>
+            </div>
+        </div>
+    </div>
+
+    {/* FLOATING: Email account */}
+    <div class="hv-float-2 sb-float absolute -right-2 md:-right-10 top-8 p-3 w-48 hidden md:block">
+        <div class="flex items-center gap-2">
+            <div class="w-8 h-8 rounded-full bg-teal/15 flex items-center justify-center">
+                <Mail class="w-4 h-4 text-teal" />
+            </div>
+            <div>
+                <p class="sb-fk">Email</p>
+                <p class="text-base font-display font-extrabold leading-tight sb-fv">1–25<span class="sb-fx">akun</span></p>
+            </div>
+        </div>
+    </div>
+
+    {/* FLOATING: Metric inti (performa website / konversi landing page) */}
+    <div class="hv-float-3 sb-float absolute -right-2 md:-right-12 bottom-12 p-3 w-48 hidden lg:flex items-center gap-2">
+        <div class="w-9 h-9 rounded-full bg-green/15 flex items-center justify-center shrink-0">
+            <Zap class="w-4 h-4 text-green" />
+        </div>
+        <div class="min-w-0">
+            <p class="sb-fk">{heroMetric.k}</p>
+            <p class="text-base font-display font-extrabold leading-tight sb-fv">{heroMetric.v}<span class="sb-fx">{heroMetric.suffix}</span></p>
+        </div>
+        <span class="live-dot relative w-1.5 h-1.5 rounded-full bg-green ml-auto anim-pulse"></span>
+    </div>
+
+    {/* Label keharusan: visual demo, bukan data live (AGENTS.md §4.2) */}
+    <span class="bk-claim-mock">Visual demo · bukan data live</span>
+</div>
+
+<style>
+    .hv-card { animation: cardIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    @keyframes cardIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Device toggle: label aktif gelap (NOL JS) */
+    .dev-btn {
+        width: 20px;
+        height: 20px;
+        border-radius: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #6b7280;
+        cursor: pointer;
+        transition: background-color 0.2s ease, color 0.2s ease;
+        -webkit-tap-highlight-color: transparent;
+    }
+    .dev-btn:hover { background: #f7f8fb; }
+    .site-mock:has(#dev-desktop:checked) label[for="dev-desktop"],
+    .site-mock:has(#dev-tablet:checked) label[for="dev-tablet"],
+    .site-mock:has(#dev-mobile:checked) label[for="dev-mobile"] {
+        background: #0f1e3d;
+        color: #fff;
+    }
+    .site-mock input:focus-visible ~ div label.dev-btn { outline: none; }
+
+    /* Frame: hanya perangkat aktif yang tampil */
+    .dev-frame { display: none; }
+    .site-mock:has(#dev-desktop:checked) .dev-frame[data-dev="desktop"],
+    .site-mock:has(#dev-tablet:checked) .dev-frame[data-dev="tablet"],
+    .site-mock:has(#dev-mobile:checked) .dev-frame[data-dev="mobile"] {
+        display: block;
+        animation: dev-in 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes dev-in {
+        from { opacity: 0; transform: scale(0.96); }
+        to { opacity: 1; transform: scale(1); }
+    }
+
+    .live-dot::after {
+        content: ''; position: absolute; inset: 0; border-radius: 9999px;
+        background: currentColor;
+        animation: ping 1.5s ease-out infinite;
+    }
+    @keyframes ping {
+        0% { transform: scale(1); opacity: 0.7; }
+        80%, 100% { transform: scale(2.4); opacity: 0; }
+    }
+
+    .anim-pulse { animation: pulse 2s ease-in-out infinite; }
+    @keyframes pulse {
+        0%, 100% { opacity: 1; transform: scale(1); }
+        50% { opacity: 0.6; transform: scale(1.15); }
+    }
+
+    .hv-float-1 { animation: floatNotif 6s ease-in-out infinite 0.3s; }
+    .hv-float-2 { animation: floatNotif 6s ease-in-out infinite 1.3s; }
+    .hv-float-3 { animation: floatNotif 6s ease-in-out infinite 2.1s; }
+    @keyframes floatNotif {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-8px); }
+    }
+
+    /* ================= MIDNIGHT STUDIO (Fase 2.2) ================= */
+    .sb-float {
+        background: var(--bk-glass, #ffffff);
+        border: 1px solid var(--bk-line, #f3f4f6);
+        border-radius: 14px;
+        box-shadow: var(--bk-sh-2, 0 12px 32px rgba(15, 30, 61, 0.10));
+        backdrop-filter: blur(14px) saturate(140%);
+        -webkit-backdrop-filter: blur(14px) saturate(140%);
+    }
+    .sb-fk { font-size: 9px; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700; color: var(--bk-ink-2, #6b7280); }
+    .sb-fx { font-size: 9px; font-weight: 700; margin-left: 4px; color: var(--bk-ink-2, #6b7280); }
+    .sb-fv { color: var(--bk-ink, #0f1e3d); }
+
+    /* Bingkai perangkat bertransisi lembut saat berpindah ukuran */
+    .dev-frame { will-change: transform; }
+
+    @media (prefers-reduced-motion: reduce) {
+        .hv-card { animation: none; }
+        .hv-float-1, .hv-float-2, .hv-float-3, .anim-pulse, .live-dot::after { animation: none; }
+        .site-mock .dev-frame { animation: none; }
+        .sb-float { backdrop-filter: none; -webkit-backdrop-filter: none; }
+    }
+</style>
+
+<script is:inline>
+// @ts-nocheck -- glue DOM mock. Radio perangkat tetap berfungsi tanpa JS;
+// skrip ini hanya menambah auto-rotate yang berhenti begitu user mengambil alih.
+(function () {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) return;
+
+    document.querySelectorAll('[data-sb]').forEach((root) => {
+        const order = ['desktop', 'tablet', 'mobile'];
+        const inputs = order.map((id) => root.querySelector('#dev-' + id)).filter(Boolean);
+        if (inputs.length < 2) return;
+
+        let i = 0, timer = 0, handed = false;
+        const tick = () => {
+            if (handed) { window.clearInterval(timer); return; }
+            i = (i + 1) % inputs.length;
+            inputs[i].checked = true;
+        };
+        timer = window.setInterval(tick, 4200);
+
+        /* User pegang kendali: klik label perangkat atau sentuh frame = stop */
+        root.querySelectorAll('label[for^="dev-"]').forEach((lb) =>
+            lb.addEventListener('click', () => { handed = true; }));
+        root.addEventListener('pointerdown', () => { handed = true; });
+    });
+})();
+</script>

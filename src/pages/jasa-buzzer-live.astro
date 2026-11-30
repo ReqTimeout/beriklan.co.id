@@ -1,0 +1,403 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.svelte';
+import StickyCTA from '../components/StickyCTA.svelte';
+import PricingCards from '../components/PricingCards.astro';
+import FaqAccordion from '../components/FaqAccordion.svelte';
+import RelatedServices from '../components/RelatedServices.svelte';
+import FeatureGrid from '../components/FeatureGrid.svelte';
+import StepGrid from '../components/StepGrid.svelte';
+import Footer from '../components/Footer.svelte';
+import relatedMap from '../data/related-services.json';
+import { Film, ArrowRight, Check, Users, Video } from 'lucide-svelte';
+
+const SERVICE_SLUG = 'jasa-buzzer-live' as const;
+const waLink = 'https://wa.me/62811919328?text=' + encodeURIComponent(
+    'Halo Beriklan, saya tertarik dengan Buzzer Live 25rb – 175rb per sesi. Mohon info ketersediaan talent.'
+);
+
+const tiers = [
+    {
+        name: 'Buzzer Live per sesi (1 jam)',
+        priceLabel: '25rb – 175rb',
+        priceMode: 'range' as const,
+        minPrice: 25000,
+        maxPrice: 175000,
+        duration: 'per sesi (1 jam)',
+        tagline: 'Sesi live bersama talent dengan script dan rundown yang disiapkan.',
+        features: [
+            'Talent live TikTok/Shopee/YouTube/IG/Twitch',
+            'Script + rundown sesi',
+            'Report views & interaksi',
+        ],
+        priceNote: 'Harga final menyesuaikan jumlah buzzer dan durasi sesi.',
+        disclaimer: 'Tidak ada kontrak minimum. Evaluasi bulanan; berhenti kapan saja tanpa penalti.',
+        highlight: true,
+    },
+];
+
+const features = [
+    { iconName: 'Users', title: 'Talent Live', desc: 'Talent menjalankan sesi live sesuai objective produk, platform, dan rundown yang telah disepakati.' },
+    { iconName: 'Layers', title: 'Script Sesi', desc: 'Alur pesan dan talking point disiapkan agar informasi produk tersampaikan secara terarah.' },
+    { iconName: 'Video', title: 'Rundown Live', desc: 'Durasi dan urutan aktivitas disusun untuk menjaga sesi tetap fokus pada objective aktivasi.' },
+    { iconName: 'ShoppingBag', title: 'Multi-Platform', desc: 'Sesi dapat direncanakan untuk TikTok, Shopee, YouTube, Instagram, atau Twitch sesuai kebutuhan.' },
+    { iconName: 'MessageCircle', title: 'Interaksi Audiens', desc: 'Talent membawakan sesi dan menangani interaksi langsung selama kegiatan live berlangsung.' },
+    { iconName: 'BarChart3', title: 'Report Views & Interaksi', desc: 'Setelah sesi, kami menyusun laporan views dan interaksi sebagai bahan evaluasi aktivasi.' },
+];
+
+const steps = [
+    { num: '01', tag: 'SEBELUM SESI', title: 'Brief Aktivasi', desc: 'Kami mengumpulkan detail produk, objective, platform, target audiens, tanggal, dan durasi sesi.' },
+    { num: '02', tag: 'SEBELUM SESI', title: 'Talent & Rundown', desc: 'Kami menyiapkan talent, script, serta rundown sesuai kebutuhan dan ketersediaan talent.' },
+    { num: '03', tag: 'HARI H', title: 'Sesi Live 1 Jam', desc: 'Talent menjalankan sesi live satu jam sesuai rundown yang telah disepakati.' },
+    { num: '04', tag: 'POST-LIVE', title: 'Report & Evaluasi', desc: 'Kami menyerahkan laporan views dan interaksi untuk membantu evaluasi aktivasi berikutnya.' },
+];
+
+const faqs = [
+    { q: 'Berapa biaya Buzzer Live?', a: 'Buzzer Live 25rb – 175rb per sesi. Harga final menyesuaikan jumlah buzzer dan durasi sesi.' },
+    { q: 'Apa yang termasuk dalam satu sesi?', a: 'Talent live, script dan rundown sesi, serta laporan views dan interaksi.' },
+    { q: 'Apa perbedaan Buzzer Live dan View Live?', a: 'Buzzer Live menggunakan talent untuk menjalankan sesi live beserta script dan rundown. View Live adalah layanan terpisah untuk boost viewers live streaming; keduanya bukan layanan yang sama.' },
+    { q: 'Apakah ada kontrak minimum?', a: 'Tidak ada kontrak minimum. Evaluasi bulanan; berhenti kapan saja tanpa penalti.' },
+];
+
+const relatedItems = (relatedMap.services[SERVICE_SLUG] || []).map(item => ({
+    icon: item.icon,
+    label: item.label,
+    desc: item.desc,
+    href: '/' + item.slug + '/',
+}));
+---
+
+<Layout
+    title="Jasa Buzzer Live — Talent Live per Sesi | Beriklan"
+    description="Jasa Buzzer Live 25rb – 175rb per sesi satu jam dengan talent, script, rundown, dan laporan views serta interaksi. Terpisah dari layanan View Live."
+    canonical="https://beriklan.co.id/jasa-buzzer-live/"
+    faq={faqs.map(item => ({ question: item.q, answer: item.a }))}
+    breadcrumb={[
+        { name: 'Beranda', url: 'https://beriklan.co.id/' },
+        { name: 'Jasa Buzzer Live', url: 'https://beriklan.co.id/jasa-buzzer-live/' },
+    ]}
+    service={{
+        name: 'Jasa Buzzer Live',
+        description: 'Buzzer Live per sesi dengan talent, script, rundown, dan laporan views serta interaksi.',
+        url: 'https://beriklan.co.id/jasa-buzzer-live/',
+        minPrice: 25000,
+        maxPrice: 175000,
+        priceMode: 'range',
+        serviceType: 'Buzzer Live',
+        areaServed: 'Indonesia',
+        provider: { name: 'Beriklan.co.id', url: 'https://beriklan.co.id' },
+    }}
+>
+
+    <Navbar client:only="svelte" />
+    <StickyCTA client:only="svelte" />
+
+    <header data-theme="midnight" class="hero bk-hero relative pt-24 md:pt-44 pb-12 md:pb-24 overflow-hidden">
+        <div class="absolute inset-0 opacity-[0.4] pointer-events-none hero-grid"></div>
+        <div class="bk-hero-glow" aria-hidden="true"></div>
+        <div class="abs-blob abs-blob-1"></div>
+        <div class="abs-blob abs-blob-2"></div>
+
+        <div class="container mx-auto px-6 grid lg:grid-cols-2 gap-12 lg:gap-16 items-center relative z-10">
+            <div class="space-y-7 text-center lg:text-left">
+                <div class="hero-eyebrow inline-flex items-center gap-2 font-semibold text-xs tracking-wider uppercase">
+                    <span class="relative flex h-2 w-2">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-accent"></span>
+                    </span>
+                    Buzzer Live · Talent · Script · Rundown
+                </div>
+
+                <h1 class="hero-h1 font-display font-extrabold text-4xl md:text-5xl lg:text-[2.6rem] xl:text-[2.9rem] text-ink leading-[1.05] tracking-tight">
+                    Jasa Buzzer Live untuk Aktivasi Produk yang Terarah.
+                </h1>
+
+                <p class="hero-sub text-base md:text-lg text-muted leading-relaxed max-w-xl mx-auto lg:mx-0">
+                    Sesi live satu jam bersama talent, dilengkapi script, rundown, dan laporan views serta interaksi. Harga final menyesuaikan jumlah buzzer dan durasi sesi.
+                </p>
+
+                <div class="hero-ctas flex flex-col sm:flex-row gap-3 justify-center lg:justify-start pt-2">
+                    <a href={waLink} target="_blank" rel="noopener" class="group relative inline-flex items-center justify-center gap-2 px-7 py-4 font-bold overflow-hidden btn-shine">
+                        <span class="relative z-10 flex items-center gap-2">
+                            Tanya Ketersediaan Talent
+                            <ArrowRight class="w-4 h-4 group-hover:translate-x-1 transition" />
+                        </span>
+                    </a>
+                    <a href="#pricing" class="inline-flex items-center justify-center gap-2 px-7 py-4 font-bold transition-all">
+                        Lihat Harga per Sesi
+                        <ArrowRight class="w-4 h-4" />
+                    </a>
+                </div>
+
+                <div class="hero-trust pt-6 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-3 text-xs md:text-sm">
+                    <div class="flex items-center gap-2 trust-item"><span class="check-icon"></span><span>25rb – 175rb/sesi</span></div>
+                    <div class="flex items-center gap-2 trust-item"><span class="check-icon"></span><span>Sesi live 1 jam</span></div>
+                    <div class="flex items-center gap-2 trust-item"><span class="check-icon"></span><span>Tanpa kontrak minimum</span></div>
+                </div>
+            </div>
+
+            <div class="relative flex justify-center lg:justify-end">
+                <div class="w-full max-w-md rounded-2xl border border-white/60 bg-white/90 shadow-pop p-5 md:p-6 backdrop-blur-sm">
+                    <div class="flex items-center justify-between pb-4 border-b border-gray-100">
+                        <div class="flex items-center gap-3">
+                            <span class="w-11 h-11 rounded-xl bg-accent/15 text-accent flex items-center justify-center">
+                                <Film size="22" strokeWidth="2.2" />
+                            </span>
+                            <div>
+                                <p class="font-display font-extrabold text-ink">Live Session</p>
+                                <p class="text-xs text-muted">Talent-led product activation</p>
+                            </div>
+                        </div>
+                        <span class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-red-600 bg-red-50 px-2.5 py-1 rounded-full">
+                            <span class="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse"></span>
+                            Live
+                        </span>
+                    </div>
+                    <div class="pt-5 space-y-3">
+                        {[
+                            ['Talent live', 'Pembawa sesi sesuai objective'],
+                            ['Script + rundown', 'Alur pesan dan durasi sesi'],
+                            ['Multi-platform', 'TikTok, Shopee, YouTube, IG, Twitch'],
+                            ['Report sesi', 'Views dan interaksi'],
+                        ].map(([title, desc]) => (
+                            <div class="flex items-center gap-3 rounded-xl border border-gray-100 bg-soft px-4 py-3">
+                                <span class="w-7 h-7 rounded-full bg-accent text-ink flex items-center justify-center shrink-0">
+                                    <Check class="w-3.5 h-3.5" strokeWidth="3" />
+                                </span>
+                                <div>
+                                    <p class="font-display font-bold text-sm text-ink">{title}</p>
+                                    <p class="text-xs text-muted">{desc}</p>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="py-12 md:py-28 bg-white relative overflow-hidden">
+        <div class="container mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+                <p class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-accent">
+                    <span class="w-8 h-px bg-accent"></span>
+                    Aktivasi Talent-Led
+                    <span class="w-8 h-px bg-accent"></span>
+                </p>
+                <h2 class="font-display font-extrabold text-3xl md:text-5xl text-ink leading-[1.1] tracking-tight mt-3">
+                    Bukan hanya menambah viewers,<br />
+                    <span class="text-accent">tetapi menjalankan sesi dengan talent.</span>
+                </h2>
+                <p class="mt-4 text-muted max-w-xl mx-auto text-base leading-relaxed">
+                    Buzzer Live berfokus pada talent yang membawakan produk, mengikuti rundown, dan berinteraksi dengan audiens selama sesi.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-5 max-w-5xl mx-auto reveal-stagger">
+                <div class="why-card group">
+                    <div class="why-icon">🎙️</div>
+                    <h3 class="why-title">Talent yang Membawakan Sesi</h3>
+                    <p class="why-desc">Talent menjalankan live sesuai objective aktivasi dan informasi produk yang telah disepakati.</p>
+                </div>
+                <div class="why-card group" style="animation-delay: 100ms;">
+                    <div class="why-icon">📝</div>
+                    <h3 class="why-title">Script & Rundown</h3>
+                    <p class="why-desc">Pesan utama, urutan materi, dan durasi disiapkan agar sesi berjalan lebih terarah.</p>
+                </div>
+                <div class="why-card group" style="animation-delay: 200ms;">
+                    <div class="why-icon">📊</div>
+                    <h3 class="why-title">Evaluasi Setelah Sesi</h3>
+                    <p class="why-desc">Laporan views dan interaksi membantu Anda meninjau jalannya aktivasi tanpa menjanjikan angka tertentu.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="fitur" class="py-12 md:py-28 bg-soft relative overflow-hidden">
+        <div class="container mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+                <p class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-accent">
+                    <span class="w-8 h-px bg-accent"></span>
+                    Cakupan Sesi
+                    <span class="w-8 h-px bg-accent"></span>
+                </p>
+                <h2 class="font-display font-extrabold text-3xl md:text-5xl text-ink leading-[1.1] tracking-tight mt-3">
+                    Persiapan, eksekusi,<br />
+                    <span class="text-accent">dan laporan dalam satu sesi.</span>
+                </h2>
+            </div>
+            <FeatureGrid items={features} client:visible />
+        </div>
+    </section>
+
+    <section class="py-12 md:py-28 bg-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-30 pointer-events-none" style="background-image: radial-gradient(circle at 2px 2px, rgba(15,30,61,0.05) 1px, transparent 0); background-size: 32px 32px;"></div>
+        <div class="container mx-auto px-6 relative">
+            <div class="max-w-2xl mx-auto text-center mb-14 reveal">
+                <p class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-accent">
+                    <span class="w-6 h-px bg-accent"></span>
+                    Cara Kerja
+                    <span class="w-6 h-px bg-accent"></span>
+                </p>
+                <h2 class="font-display font-extrabold text-3xl md:text-5xl text-ink leading-[1.1] tracking-tight mt-3">
+                    Empat langkah menuju<br />
+                    <span class="text-accent">sesi live yang terencana.</span>
+                </h2>
+            </div>
+            <StepGrid items={steps} client:visible />
+        </div>
+    </section>
+
+    <section class="py-12 md:py-28 bg-soft relative overflow-hidden">
+        <div class="container mx-auto px-6">
+            <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-5">
+                <article class="rounded-2xl bg-white border border-gray-100 p-6 md:p-8 shadow-soft">
+                    <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-accent bg-accent/10 px-3 py-1.5 rounded-full">
+                        <Users class="w-3.5 h-3.5" /> Buzzer Live
+                    </span>
+                    <h2 class="font-display font-extrabold text-2xl md:text-3xl text-ink mt-5 mb-3">Talent menjalankan sesi live.</h2>
+                    <p class="text-muted leading-relaxed">Talent membawakan produk dengan script dan rundown, berinteraksi dengan audiens, lalu disusun laporan views dan interaksi.</p>
+                </article>
+                <article class="rounded-2xl bg-white border border-gray-100 p-6 md:p-8 shadow-soft">
+                    <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-primary bg-soft px-3 py-1.5 rounded-full">
+                        <Video class="w-3.5 h-3.5" /> View Live
+                    </span>
+                    <h2 class="font-display font-extrabold text-2xl md:text-3xl text-ink mt-5 mb-3">Layanan boost viewers yang terpisah.</h2>
+                    <p class="text-muted leading-relaxed">View Live digunakan untuk menambah viewers pada live streaming yang sudah berjalan. Layanan ini berbeda dari Buzzer Live yang menyediakan talent untuk sesi.</p>
+                    <a href="/jasa-view-live/" class="inline-flex items-center gap-1.5 mt-5 text-sm font-bold text-accent hover:text-ink transition group">
+                        Lihat View Live
+                        <ArrowRight class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+                    </a>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section id="pricing" class="py-12 md:py-28 bg-gradient-to-br from-soft via-white to-beige relative overflow-hidden">
+        <div class="abs-blob abs-blob-3"></div>
+        <div class="container mx-auto px-6 relative">
+            <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+                <p class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-accent">
+                    <span class="w-8 h-px bg-accent"></span>
+                    Harga per Sesi
+                    <span class="w-8 h-px bg-accent"></span>
+                </p>
+                <h2 class="font-display font-extrabold text-3xl md:text-5xl text-ink leading-[1.1] tracking-tight mt-3">
+                    Satu sesi live satu jam,<br />
+                    <span class="text-accent">dengan talent dan rundown.</span>
+                </h2>
+                <p class="mt-4 text-muted max-w-xl mx-auto text-base leading-relaxed">
+                    Harga final menyesuaikan jumlah buzzer dan durasi sesi. Tidak ada kontrak minimum.
+                </p>
+            </div>
+
+            <PricingCards tiers={tiers} pageSlug={SERVICE_SLUG} highlightIndex={0} columns={1} />
+
+            <div class="mt-10 max-w-2xl mx-auto reveal">
+                <div class="bg-white rounded-2xl border border-gray-100 p-5 md:p-6 shadow-soft flex items-start gap-3">
+                    <span class="w-10 h-10 rounded-xl bg-accent/15 flex items-center justify-center shrink-0">
+                        <Users class="w-5 h-5 text-accent" strokeWidth="2.5" />
+                    </span>
+                    <div>
+                        <p class="font-display font-bold text-base text-ink mb-1">Butuh jadwal atau jumlah talent khusus?</p>
+                        <p class="text-sm text-muted leading-relaxed">Hubungi kami untuk mengecek ketersediaan talent dan menyepakati jumlah buzzer serta durasi sesi.</p>
+                        <a href={waLink} target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 mt-3 text-sm font-bold text-accent hover:text-ink transition-colors group">
+                            Cek Ketersediaan Talent
+                            <ArrowRight class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-12 md:py-28 bg-ink text-white relative overflow-hidden">
+        <div class="container mx-auto px-6 relative">
+            <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+                <p class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-accent">
+                    <span class="w-8 h-px bg-accent"></span>
+                    Kejelasan Layanan
+                    <span class="w-8 h-px bg-accent"></span>
+                </p>
+                <h2 class="font-display font-extrabold text-3xl md:text-5xl text-white leading-[1.1] tracking-tight mt-3">
+                    Pilih layanan sesuai<br />
+                    <span class="text-accent">kebutuhan live Anda.</span>
+                </h2>
+            </div>
+            <div class="grid md:grid-cols-3 gap-5 max-w-5xl mx-auto reveal-stagger">
+                <div class="trust-item-dark">
+                    <div class="trust-icon-dark">🎙️</div>
+                    <h3 class="trust-title-dark">Buzzer Live</h3>
+                    <p class="trust-desc-dark">Talent menjalankan sesi live dengan script, rundown, dan laporan views serta interaksi.</p>
+                </div>
+                <div class="trust-item-dark" style="animation-delay: 120ms;">
+                    <div class="trust-icon-dark">🔴</div>
+                    <h3 class="trust-title-dark">View Live</h3>
+                    <p class="trust-desc-dark">Layanan terpisah untuk boost viewers pada live streaming yang sudah berjalan.</p>
+                </div>
+                <div class="trust-item-dark" style="animation-delay: 240ms;">
+                    <div class="trust-icon-dark">🔄</div>
+                    <h3 class="trust-title-dark">Tanpa Kontrak Minimum</h3>
+                    <p class="trust-desc-dark">Anda dapat mengevaluasi setiap bulan dan berhenti kapan saja tanpa penalti.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq" class="py-12 md:py-28 bg-soft relative overflow-hidden">
+        <div class="container mx-auto px-6 relative">
+            <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+                <p class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-accent">
+                    <span class="w-8 h-px bg-accent"></span>
+                    Pertanyaan Umum
+                    <span class="w-8 h-px bg-accent"></span>
+                </p>
+                <h2 class="font-display font-extrabold text-3xl md:text-5xl text-ink leading-[1.1] tracking-tight mt-3">
+                    Sebelum menjadwalkan<br />
+                    <span class="text-accent">Buzzer Live.</span>
+                </h2>
+            </div>
+            <FaqAccordion items={faqs} client:visible />
+        </div>
+    </section>
+
+    <RelatedServices
+        items={relatedItems}
+        title="Layanan yang sering dipilih bersamaan"
+        subtitle="Kelola konten, perluas jangkauan melalui paid ads, atau gunakan View Live sebagai layanan viewers yang terpisah."
+        client:visible
+    />
+
+    <section class="py-12 md:py-28 bg-gradient-to-br from-ink via-primary-2 to-ink text-white relative overflow-hidden">
+        <div class="absolute inset-0 pointer-events-none opacity-[0.08] cta-grid"></div>
+        <div class="container mx-auto px-6 relative">
+            <div class="max-w-3xl mx-auto text-center reveal">
+                <div class="inline-flex items-center gap-2 px-4 py-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full text-xs font-bold uppercase tracking-wider mb-6">
+                    <span class="relative flex h-2 w-2">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-accent"></span>
+                    </span>
+                    Tim online · respons dalam 1 jam (jam kerja)
+                </div>
+                <h2 class="font-display font-extrabold text-3xl md:text-5xl leading-[1.1] tracking-tight">
+                    Siapkan sesi live<br />
+                    <span class="text-accent">yang terarah bersama talent.</span>
+                </h2>
+                <p class="mt-5 text-white/70 text-base md:text-lg max-w-xl mx-auto leading-relaxed">
+                    Ceritakan produk, platform, dan jadwal yang Anda inginkan. Kami bantu mengecek ketersediaan talent untuk sesi 25rb – 175rb.
+                </p>
+                <a href={waLink} target="_blank" rel="noopener" class="mt-8 group relative inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-accent text-ink font-bold overflow-hidden hover:bg-accent-2 transition shadow-lg">
+                    Cek Ketersediaan Talent
+                    <ArrowRight class="w-4 h-4 group-hover:translate-x-1 transition" />
+                </a>
+                <div class="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-white/60">
+                    <span class="inline-flex items-center gap-1.5"><Check class="w-3.5 h-3.5 text-accent" /> Talent live</span>
+                    <span class="inline-flex items-center gap-1.5"><Check class="w-3.5 h-3.5 text-accent" /> Script + rundown</span>
+                    <span class="inline-flex items-center gap-1.5"><Check class="w-3.5 h-3.5 text-accent" /> Report views & interaksi</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <Footer />
+</Layout>

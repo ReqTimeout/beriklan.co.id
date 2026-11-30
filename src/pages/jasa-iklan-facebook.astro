@@ -3,8 +3,7 @@ import Layout from '../layouts/Layout.astro';
 
 import Navbar from '../components/Navbar.svelte';
 import StickyCTA from '../components/StickyCTA.svelte';
-import MetaAdsPreview from '../components/MetaAdsPreview.svelte';
-import PricingCards from '../components/PricingCards.svelte';
+import MetaAdsPreview from '../components/MetaAdsPreview.astro';
 import FaqAccordion from '../components/FaqAccordion.svelte';
 import PAASection from '../components/PAASection.astro';
 import RelatedServices from '../components/RelatedServices.svelte';
@@ -17,44 +16,9 @@ import Footer from '../components/Footer.svelte';
 import relatedMap from '../data/related-services.json';
 import { MessageCircle, ArrowRight, Target, Sparkles, Repeat, MapPin, Database, Users, Check, TrendingUp } from 'lucide-svelte';
 
-const waLink = "https://wa.me/62811919328?text=Halo%20Beriklan%2C%20saya%20tertarik%20dengan%20jasa%20iklan%20Facebook.%20Mohon%20info%20paket%20dan%20harga.";
+const waLink = "https://wa.me/62811919328?text=Halo%20Beriklan%2C%20saya%20tertarik%20dengan%20jasa%20iklan%20Facebook.%20Mohon%20info%20lebih%20lanjut.";
 
-const tiers = [
-    {
-        name: 'Standart',
-        priceLabel: '1.750.000',
-        duration: '30 hari tayang',
-        tagline: 'Untuk bisnis yang ingin mulai rutin tampil di Facebook dengan iklan yang tertarget.',
-        features: [
-            'Estimasi jangkauan 3.000-9.000 orang per hari',
-            'Penayangan di seluruh placement Facebook',
-            '2 iklan aktif: 10 foto atau 1 video',
-            'Iklan dapat diganti di tengah periode',
-            'Laporan mingguan dalam bahasa yang mudah dipahami',
-            'Akses penuh ke akun iklan Facebook Anda',
-        ],
-        priceNote: 'belum termasuk ad spend Meta',
-        disclaimer: 'Tanpa kontrak panjang. Berhenti kapan saja.',
-    },
-    {
-        name: 'Business',
-        priceLabel: '3.750.000',
-        duration: '30 hari tayang',
-        tagline: 'Untuk bisnis yang ingin jangkauan lebih luas, variasi iklan lebih banyak, dan optimasi lebih agresif.',
-        features: [
-            'Estimasi jangkauan 4.000-15.000 orang per hari',
-            'Penayangan di seluruh placement Facebook',
-            '3 iklan aktif: 10 foto atau 1 video per iklan',
-            'Iklan dapat diganti kapan saja di tengah periode',
-            'Setup remarketing + lookalike audience',
-            'Laporan mingguan + review bulanan via video call',
-            'Akses penuh ke akun iklan Facebook Anda',
-        ],
-        priceNote: 'belum termasuk ad spend Meta',
-        disclaimer: 'Tanpa kontrak panjang. Berhenti kapan saja.',
-        highlight: true,
-    },
-];
+const inquiryNote = 'Biaya & scope kami susun bersama Anda dalam sesi konsultasi singkat — transparan, tanpa biaya tersembunyi.';
 
 const features = [
     { iconName: 'Target', title: 'Targeting Interest', desc: 'Lebih dari 100 kategori minat yang dapat dikombinasikan: perilaku, demografi, hingga hobby spesifik audiens Anda.' },
@@ -73,8 +37,8 @@ const steps = [
 ];
 
 const faqs = [
-    { q: 'Berapa budget iklan (ad spend) yang perlu disiapkan di luar biaya jasa?', a: 'Tergantung target jangkauan dan industri. Untuk Facebook Ads di Indonesia, umumnya mulai dari Rp 500.000 per hari untuk kampanye yang stabil. Pada sesi konsultasi, kami bantu estimasi ad spend yang ideal berdasarkan objective Anda.' },
-    { q: 'Apakah harga paket sudah termasuk ad spend Meta?', a: 'Belum. Angka tersebut adalah biaya jasa pengelolaan campaign. Ad spend Meta dibayar langsung ke Meta oleh Anda — Anda memegang penuh kendali akun, tidak ada biaya tersembunyi lewat kami.' },
+    { q: 'Berapa budget iklan (ad spend) yang perlu disiapkan di luar biaya jasa?', a: 'Tergantung target jangkauan dan industri. Pada sesi konsultasi, kami bantu estimasi ad spend yang ideal berdasarkan objective Anda — transparan, disesuaikan kebutuhan.' },
+    { q: 'Apakah biaya jasa sudah termasuk ad spend Meta?', a: 'Belum. Biaya jasa pengelolaan campaign terpisah dari ad spend. Ad spend Meta dibayar langsung ke Meta oleh Anda — Anda memegang penuh kendali akun, tanpa markup dan tanpa biaya tersembunyi lewat kami.' },
     { q: 'Berapa lama sampai iklan mulai menghasilkan chat WhatsApp atau leads?', a: '7-14 hari pertama adalah fase pembelajaran algoritma Meta. Data mulai terbaca di minggu ke-2. Pola yang konsisten biasanya terlihat di minggu ke-3 hingga ke-4. Bisa lebih cepat atau lambat tergantung industri dan kreative.' },
     { q: 'Bisakah iklan diganti di tengah periode berjalan?', a: 'Bisa, dan ini salah satu keuntungan paket kami. Jika Creative A tidak perform, kami ganti dengan Creative B di tengah jalan. Hal yang sama pada copy, audience, atau placement yang perlu disesuaikan.' },
     { q: 'Apakah ada kontrak minimum?', a: 'Tidak ada. Sistem kami bekerja secara bulanan. Anda bebas memutuskan untuk lanjut atau berhenti setiap periode. Ini bentuk komitmen kami untuk menjaga kualitas kerja — bukan jebakan kontrak.' },
@@ -103,7 +67,6 @@ import ServiceArticleLinks from '../components/ServiceArticleLinks.astro';
         name: "Jasa Iklan Facebook Ads",
         description: "Jasa iklan Facebook profesional dengan Meta Business Partner. Target audiens presisi, retargeting pixel Facebook, lead generation untuk UMKM. Laporan mingguan.",
         url: "https://www.beriklan.co.id/jasa-iklan-facebook/",
-        priceRange: "Rp 1.750.000 - Rp 3.750.000",
         serviceType: "Facebook Ads",
         areaServed: "Indonesia",
         provider: { name: "Beriklan.co.id", url: "https://www.beriklan.co.id" }
@@ -118,9 +81,12 @@ import ServiceArticleLinks from '../components/ServiceArticleLinks.astro';
     <Navbar client:only="svelte" />
     <StickyCTA client:only="svelte" />
 
-    <!-- ====================== HERO ====================== -->
-    <header class="hero relative pt-28 md:pt-44 pb-16 md:pb-24 overflow-hidden bg-gradient-to-br from-white via-soft to-beige">
+    <!-- ====================== HERO · MIDNIGHT STUDIO (Arah B, Fase 2.1) ======================
+         Kulit gelap diatur satu sumber: styles/midnight.css blok "HERO KIT".
+         Section DI BAWAH header ini sengaja tetap terang (scope = hero saja). -->
+    <header data-theme="midnight" class="hero bk-hero relative pt-24 md:pt-44 pb-12 md:pb-24 overflow-hidden">
         <div class="absolute inset-0 opacity-[0.4] pointer-events-none hero-grid"></div>
+        <div class="bk-hero-glow" aria-hidden="true"></div>
         <div class="abs-blob abs-blob-1"></div>
         <div class="abs-blob abs-blob-2"></div>
 
@@ -130,7 +96,7 @@ import ServiceArticleLinks from '../components/ServiceArticleLinks.astro';
 
         <div class="container mx-auto px-6 grid lg:grid-cols-2 gap-12 lg:gap-16 items-center relative z-10">
             <div class="space-y-7 text-center lg:text-left">
-                <div class="hero-eyebrow inline-flex items-center gap-2 px-4 py-2 bg-white border border-gray-200 text-ink font-semibold rounded-full text-xs tracking-wider uppercase shadow-sm">
+                <div class="hero-eyebrow inline-flex items-center gap-2 text-xs tracking-wider uppercase">
                     <span class="relative flex h-2 w-2">
                         <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75"></span>
                         <span class="relative inline-flex rounded-full h-2 w-2 bg-accent"></span>
@@ -140,7 +106,7 @@ import ServiceArticleLinks from '../components/ServiceArticleLinks.astro';
 
                 <h1 class="hero-h1 font-display font-extrabold text-4xl md:text-5xl lg:text-[2.6rem] xl:text-[2.9rem] text-ink leading-[1.05] tracking-tight">
                     <span class="anim-fade-up">Jasa Iklan Facebook</span><br/>
-                    <span class="anim-fade-up text-transparent bg-clip-text bg-gradient-to-r from-primary-2 to-accent" style="animation-delay: 80ms;">yang Menjangkau Audiens Tepat,</span><br/>
+                    <span class="anim-fade-up bk-hl" style="animation-delay: 80ms;">yang Menjangkau Audiens Tepat,</span><br/>
                     <span class="anim-fade-up" style="animation-delay: 160ms;">Mendorong Chat WhatsApp.</span>
                 </h1>
 
@@ -149,27 +115,27 @@ import ServiceArticleLinks from '../components/ServiceArticleLinks.astro';
                 </p>
 
                 <div class="hero-ctas flex flex-col sm:flex-row gap-3 justify-center lg:justify-start pt-2 anim-fade-up" style="animation-delay: 320ms;">
-                    <a href={waLink} target="_blank" rel="noopener" class="group relative inline-flex items-center justify-center gap-2 bg-ink text-white px-7 py-4 rounded-full font-bold shadow-lg hover:shadow-pop overflow-hidden btn-shine">
+                    <a href={waLink} target="_blank" rel="noopener" class="group relative inline-flex items-center justify-center gap-2 px-7 py-4 font-bold overflow-hidden btn-shine">
                         <span class="relative z-10 flex items-center gap-2">
                             Diskusi via WhatsApp
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 group-hover:translate-x-1 group-hover:rotate-12 transition" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                         </span>
                     </a>
-                    <a href="#pricing" class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full font-bold text-ink border border-gray-200 bg-white hover:border-ink hover:-translate-y-0.5 transition-all">
-                        Lihat Paket & Harga
+                    <a href="#inquiry" class="inline-flex items-center justify-center gap-2 px-7 py-4 font-bold transition-all">
+                        Kirim Inquiry
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
                     </a>
                 </div>
 
-                <div class="hero-trust pt-6 border-t border-gray-200/60 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-3 text-xs md:text-sm reveal" style="transition-delay: 200ms;">
-                    <div class="flex items-center gap-2 trust-item"><span class="check-icon"></span><span class="text-muted"><strong class="text-ink">9 tahun</strong> mengelola campaign iklan</span></div>
-                    <div class="flex items-center gap-2 trust-item"><span class="check-icon"></span><span class="text-muted">Optimasi berbasis data, bukan tebakan</span></div>
-                    <div class="flex items-center gap-2 trust-item"><span class="check-icon"></span><span class="text-muted">Laporan <strong class="text-ink">setiap Senin</strong>, bahasa yang mudah dipahami</span></div>
+                <div class="hero-trust pt-6 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-3 text-xs md:text-sm reveal" style="transition-delay: 200ms;">
+                    <div class="flex items-center gap-2 trust-item"><span class="check-icon"></span><span><strong>9 tahun</strong> mengelola campaign iklan</span></div>
+                    <div class="flex items-center gap-2 trust-item"><span class="check-icon"></span><span>Optimasi berbasis data, bukan tebakan</span></div>
+                    <div class="flex items-center gap-2 trust-item"><span class="check-icon"></span><span>Laporan <strong>setiap Senin</strong>, bahasa yang mudah dipahami</span></div>
                 </div>
             </div>
 
             <div class="relative flex justify-center lg:justify-end anim-fade-up" style="animation-delay: 400ms;">
-                <MetaAdsPreview client:only="svelte" />
+                <MetaAdsPreview />
             </div>
         </div>
     </header>
@@ -196,7 +162,7 @@ import ServiceArticleLinks from '../components/ServiceArticleLinks.astro';
     <StatsBand />
 
     <!-- ====================== WHY FACEBOOK ADS ====================== -->
-    <section class="py-20 md:py-28 bg-white relative overflow-hidden">
+    <section class="py-12 md:py-28 bg-white relative overflow-hidden">
         <div class="container mx-auto px-6">
             <div class="text-center max-w-2xl mx-auto mb-12 reveal">
                 <p class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-accent">
@@ -234,7 +200,7 @@ import ServiceArticleLinks from '../components/ServiceArticleLinks.astro';
     </section>
 
     <!-- ====================== FEATURES GRID ====================== -->
-    <section id="fitur" class="py-20 md:py-28 bg-soft relative overflow-hidden">
+    <section id="fitur" class="py-12 md:py-28 bg-soft relative overflow-hidden">
         <div class="container mx-auto px-6">
             <div class="text-center max-w-2xl mx-auto mb-12 reveal">
                 <p class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-accent">
@@ -253,7 +219,7 @@ import ServiceArticleLinks from '../components/ServiceArticleLinks.astro';
     </section>
 
     <!-- ====================== HOW IT WORKS ====================== -->
-    <section class="py-20 md:py-28 bg-white relative overflow-hidden">
+    <section class="py-12 md:py-28 bg-white relative overflow-hidden">
         <div class="absolute inset-0 opacity-30 pointer-events-none" style="background-image: radial-gradient(circle at 2px 2px, rgba(15,30,61,0.05) 1px, transparent 0); background-size: 32px 32px;"></div>
 
         <div class="container mx-auto px-6 relative">
@@ -273,41 +239,62 @@ import ServiceArticleLinks from '../components/ServiceArticleLinks.astro';
         </div>
     </section>
 
-    <!-- ====================== PRICING ====================== -->
-    <section id="pricing" class="py-20 md:py-28 bg-gradient-to-br from-soft via-white to-beige relative overflow-hidden">
+    <!-- ====================== INQUIRY ====================== -->
+    <section id="inquiry" class="py-12 md:py-28 bg-gradient-to-br from-soft via-white to-beige relative overflow-hidden">
         <div class="abs-blob abs-blob-3"></div>
         <div class="container mx-auto px-6 relative">
-            <div class="text-center max-w-2xl mx-auto mb-12 reveal">
-                <p class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-accent">
-                    <span class="w-8 h-px bg-accent"></span>
-                    Paket & Harga
-                    <span class="w-8 h-px bg-accent"></span>
-                </p>
-                <h2 class="font-display font-extrabold text-3xl md:text-5xl text-ink leading-[1.1] tracking-tight mt-3">
-                    Dua paket, disesuaikan dengan<br/>
-                    <span class="text-accent">tujuan bisnis Anda.</span>
-                </h2>
-                <p class="mt-4 text-muted max-w-xl mx-auto text-base leading-relaxed">
-                    Angka di bawah adalah biaya jasa pengelolaan campaign. Ad spend Meta dibayar langsung oleh Anda — tanpa markup, tanpa biaya tersembunyi.
-                </p>
-            </div>
-
-            <PricingCards tiers={tiers} pageSlug="Facebook Ads" highlightIndex={1} client:only="svelte" />
-
-            <div class="mt-10 max-w-2xl mx-auto reveal">
-                <div class="bg-white rounded-2xl border border-gray-100 p-5 md:p-6 shadow-soft">
-                    <div class="flex items-start gap-3">
-                        <div class="w-10 h-10 rounded-xl bg-accent/15 flex items-center justify-center shrink-0">
-                            <Check class="w-5 h-5 text-accent" strokeWidth="2.5" />
+            <div class="max-w-3xl mx-auto">
+                <div class="bg-white rounded-3xl border border-gray-100 shadow-pop overflow-hidden reveal">
+                    <div class="bg-gradient-to-br from-ink via-primary-2 to-ink text-white px-6 md:px-10 py-8 md:py-10 relative overflow-hidden">
+                        <div class="absolute inset-0 pointer-events-none opacity-[0.08] cta-grid"></div>
+                        <div class="relative">
+                            <p class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-accent mb-3">
+                                <span class="relative flex h-2 w-2">
+                                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75"></span>
+                                    <span class="relative inline-flex rounded-full h-2 w-2 bg-accent"></span>
+                                </span>
+                                Konsultasi Gratis · Respon 1 Jam
+                            </p>
+                            <h2 class="font-display font-extrabold text-3xl md:text-4xl leading-[1.1] tracking-tight">
+                                Dapatkan penawaran yang<br/>
+                                <span class="text-accent">disesuaikan tujuan bisnis Anda.</span>
+                            </h2>
+                            <p class="text-white/70 mt-3 text-base leading-relaxed max-w-xl">
+                                {inquiryNote}
+                            </p>
                         </div>
-                        <div>
-                            <p class="font-display font-bold text-base text-ink mb-1">Tidak yakin paket mana yang sesuai?</p>
-                            <p class="text-sm text-muted leading-relaxed">Hubungi kami untuk konsultasi via WhatsApp. Kami bantu pilih paket yang paling cocok dengan budget iklan dan objective campaign Anda.</p>
-                            <a href={waLink} target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 mt-3 text-sm font-bold text-accent hover:text-ink transition-colors group">
-                                Konsultasi via WhatsApp
-                                <ArrowRight class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+                    </div>
+
+                    <div class="px-6 md:px-10 py-8 md:py-10">
+                        <ul class="grid sm:grid-cols-3 gap-4 mb-8">
+                            <li class="flex items-start gap-2.5">
+                                <Check class="w-5 h-5 text-accent shrink-0" strokeWidth="2.5" />
+                                <span class="text-sm text-muted leading-snug"><strong class="text-ink">Strategi dulu.</strong> Kami diagnosa, baru rekomendasikan kanal &amp; budget.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <Check class="w-5 h-5 text-accent shrink-0" strokeWidth="2.5" />
+                                <span class="text-sm text-muted leading-snug"><strong class="text-ink">Penawaran transparan.</strong> Biaya jasa &amp; ad spend terpisah, tanpa markup.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <Check class="w-5 h-5 text-accent shrink-0" strokeWidth="2.5" />
+                                <span class="text-sm text-muted leading-snug"><strong class="text-ink">Tanpa kontrak minimum.</strong> Sistem bulanan, berhenti kapan saja.</span>
+                            </li>
+                        </ul>
+
+                        <div class="flex flex-col sm:flex-row gap-3">
+                            <a href="/order" class="group relative inline-flex items-center justify-center gap-2 bg-ink text-white px-8 py-4 rounded-full font-bold overflow-hidden hover:shadow-lg transition-all btn-shine">
+                                <span class="relative z-10 flex items-center gap-2">
+                                    <Sparkles class="w-5 h-5" />
+                                    Kirim Inquiry &amp; Minta Penawaran
+                                    <ArrowRight class="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                                </span>
+                            </a>
+                            <a href={waLink} target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full font-bold border-2 border-ink/15 text-ink hover:border-accent hover:bg-accent/10 transition-all">
+                                <MessageCircle class="w-5 h-5" />
+                                Chat WhatsApp
                             </a>
                         </div>
+                        <p class="text-xs mt-6" style="color:#9ca3af;">Setelah inquiry, tim kami menghubungi dalam 1 jam (jam kerja) untuk menjadwalkan konsultasi.</p>
                     </div>
                 </div>
             </div>
@@ -318,7 +305,7 @@ import ServiceArticleLinks from '../components/ServiceArticleLinks.astro';
     <ComparisonTable serviceName="Iklan Facebook" />
 
     <!-- ====================== STATS / TRUST ====================== -->
-    <section class="py-20 md:py-28 bg-ink text-white relative overflow-hidden">
+    <section class="py-12 md:py-28 bg-ink text-white relative overflow-hidden">
         <div class="abs-radaial-1"></div>
         <div class="stat-orb stat-orb-1"></div>
         <div class="stat-orb stat-orb-2"></div>
@@ -360,7 +347,7 @@ import ServiceArticleLinks from '../components/ServiceArticleLinks.astro';
     </section>
 
     <!-- ====================== TESTIMONIALS ====================== -->
-    <section class="py-20 md:py-28 bg-white relative overflow-hidden">
+    <section class="py-12 md:py-28 bg-white relative overflow-hidden">
         <div class="container mx-auto px-6">
             <div class="text-center max-w-2xl mx-auto mb-12 reveal">
                 <p class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-accent">
@@ -416,7 +403,7 @@ import ServiceArticleLinks from '../components/ServiceArticleLinks.astro';
     </section>
 
     <!-- ====================== FAQ ====================== -->
-    <section id="faq" class="py-20 md:py-28 bg-soft relative overflow-hidden">
+    <section id="faq" class="py-12 md:py-28 bg-soft relative overflow-hidden">
         <svg class="absolute -left-12 top-16 w-40 h-40 opacity-40 hidden md:block" viewBox="0 0 100 100" aria-hidden="true">
             <defs>
                 <linearGradient id="faqGradFb" x1="0" x2="1" y1="0" y2="1">
@@ -455,7 +442,7 @@ import ServiceArticleLinks from '../components/ServiceArticleLinks.astro';
     <AuthorBio />
 
     <!-- ====================== FINAL CTA ====================== -->
-    <section class="py-20 md:py-28 bg-gradient-to-br from-ink via-primary-2 to-ink text-white relative overflow-hidden">
+    <section class="py-12 md:py-28 bg-gradient-to-br from-ink via-primary-2 to-ink text-white relative overflow-hidden">
         <div class="absolute inset-0 pointer-events-none opacity-[0.08] cta-grid"></div>
         <div class="abs-radaial-2"></div>
 
@@ -482,8 +469,8 @@ import ServiceArticleLinks from '../components/ServiceArticleLinks.astro';
                             <ArrowRight class="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                         </span>
                     </a>
-                    <a href="#pricing" class="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full font-bold border border-white/30 text-white hover:bg-white/10 transition-all">
-                        Lihat Paket & Harga
+                    <a href="/order" class="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full font-bold border border-white/30 text-white hover:bg-white/10 transition-all">
+                        Kirim Inquiry
                     </a>
                 </div>
                 <p class="text-white/50 text-xs mt-6">Konsultasi via WhatsApp</p>

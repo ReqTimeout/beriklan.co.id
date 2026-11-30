@@ -1,0 +1,345 @@
+---
+/* ContentCalendarMock.astro — SSR. Dulu InstagramCalendarMock.astro (kembar .svelte
+ * yang basi tidak dipakai lagi).
+ * Mock content calendar (visual demo) untuk halaman kelola sosial media.
+ * Dipakai 2 halaman dengan profil platform berbeda lewat prop `platform`:
+ *   jasa-kelola-instagram → 'instagram' (Image/Reels/Story)
+ *   jasa-kelola-tiktok    → 'tiktok'    (Photo mode/Video pendek/Series)
+ *
+ * FASE 2.2 (Midnight Studio):
+ *  · kartu melayang + label pakai token --bk-* (ikut subtree data-theme="midnight")
+ *  · hari bisa diklik → baris detail berisi rencana konten hari itu
+ *  · legenda bisa diklik → filter jenis konten (melamkan chip lain)
+ *  · angka statistik naik saat masuk viewport (sama seperti hero homepage)
+ * Tetap .astro → markup di-server-render, aman untuk SEO + LCP. */
+import { Calendar, Users, Camera } from 'lucide-svelte';
+
+interface Props {
+    platform?: 'instagram' | 'tiktok';
+    month?: string;
+}
+
+const { platform = 'instagram', month = 'November 2026' } = Astro.props;
+
+const days = ['S', 'S', 'R', 'K', 'J', 'S', 'M'];
+
+// Mock: beberapa hari berisi rencana konten, yang lain kosong.
+const postsMap: Record<number, { type: string }[]> = {
+    0: [{ type: 'image' }, { type: 'story' }],
+    1: [{ type: 'video' }],
+    2: [{ type: 'image' }, { type: 'image' }, { type: 'story' }],
+    3: [],
+    4: [{ type: 'video' }, { type: 'story' }],
+    5: [{ type: 'image' }, { type: 'image' }],
+    6: [{ type: 'story' }, { type: 'image' }],
+};
+
+/* Label + warna per jenis konten, dibedakan per platform. */
+const TYPES: Record<string, Record<string, { label: string; grad: string; round?: boolean }>> = {
+    instagram: {
+        image: { label: 'Image / Carousel', grad: 'from-accent to-orange-500' },
+        video: { label: 'Reels', grad: 'from-pink-500 to-red-500' },
+        story: { label: 'Story', grad: 'from-purple-500 to-pink-500', round: true },
+    },
+    tiktok: {
+        image: { label: 'Photo mode', grad: 'from-cyan-400 to-teal-500' },
+        video: { label: 'Video pendek', grad: 'from-pink-500 to-cyan-400' },
+        story: { label: 'Series', grad: 'from-violet-500 to-fuchsia-500', round: true },
+    },
+};
+const typeMap = TYPES[platform];
+const audienceLabel = platform === 'tiktok' ? 'Followers TikTok' : 'Followers Instagram';
+const topPostLabel = platform === 'tiktok' ? 'Top Video' : 'Top Post';
+const topPostTitle = platform === 'tiktok' ? 'GRWM Klinik Lokal' : 'Tutorial Skincare';
+
+function chip(type: string) {
+    const t = typeMap[type];
+    return {
+        cls: `w-3 h-3 cc-chip bg-gradient-to-br ${t.grad}${t.round ? ' rounded-full' : ' rounded-sm'}`,
+        label: t.label,
+        type,
+    };
+}
+
+const legend = Object.keys(typeMap).map((k) => ({ key: k, label: typeMap[k].label, grad: typeMap[k].grad, round: !!typeMap[k].round }));
+---
+
+<div data-cal={platform} class="relative w-full max-w-lg mx-auto">
+    {/* Glow backdrop */}
+    <div class="absolute -inset-10 pointer-events-none" aria-hidden="true">
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[480px] h-[480px] bg-gradient-to-br from-pink-500/15 via-purple-500/12 to-orange-400/12 rounded-full" style="filter: blur(48px);"></div>
+    </div>
+
+    {/* Calendar card */}
+    <div class="hv-card relative bg-white rounded-2xl shadow-pop border border-gray-100 overflow-hidden">
+        <div class="flex items-center gap-1.5 px-4 py-2.5 bg-soft border-b border-gray-100">
+            <span class="w-2.5 h-2.5 rounded-full bg-red-400"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-yellow-400"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-green-400"></span>
+            <span class="ml-3 text-[10px] font-mono text-muted flex items-center gap-1.5">
+                <Calendar class="w-3 h-3" />
+                Content Calendar · {month}
+            </span>
+        </div>
+
+        <div class="p-4 md:p-5 space-y-4">
+            {/* Header */}
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-[10px] uppercase tracking-wider text-muted font-bold">Monthly Output</p>
+                    <p class="text-base font-bold text-ink mt-0.5">{month}</p>
+                </div>
+                <div class="flex items-center gap-1 bg-green/10 text-green text-[10px] font-bold px-2 py-1 rounded-full">
+                    <span class="live-dot relative w-1.5 h-1.5 rounded-full bg-green"></span>
+                    ACTIVE
+                </div>
+            </div>
+
+            {/* Calendar grid — tiap hari bisa diklik */}
+            <div class="border border-gray-100 rounded-xl overflow-hidden">
+                <div class="grid grid-cols-7 bg-soft border-b border-gray-100">
+                    {days.map((day) => (
+                        <div class="text-center text-[10px] font-bold text-muted uppercase tracking-wider py-2">{day}</div>
+                    ))}
+                </div>
+                <div class="grid grid-cols-7 gap-px bg-gray-100">
+                    {Array.from({ length: 7 }).map((_, dayIdx) => {
+                        const list = postsMap[dayIdx] || [];
+                        const chips = list.map((post) => chip(post.type));
+                        return (
+                            <button
+                                type="button"
+                                class:list={['cc-day bg-white min-h-[44px] p-1 flex flex-col gap-0.5', !chips.length && 'cc-day-empty']}
+                                data-cal-day={dayIdx + 1}
+                                data-detail={chips.length ? `${chips.length} rencana konten — ${chips.map((c) => c.label).join(', ')}` : 'Belum ada jadwal (hari kosong)'}
+                                aria-label={`Hari ${dayIdx + 1}`}
+                            >
+                                <span class="text-[10px] font-bold text-muted">{dayIdx + 1}</span>
+                                <span class="flex flex-wrap gap-0.5 mt-auto">
+                                    {chips.map((c) => <span class={c.cls} data-type={c.type} title={c.label}></span>)}
+                                </span>
+                            </button>
+                        );
+                    })}
+                </div>
+            </div>
+
+            {/* Baris detail — berubah saat hari diklik */}
+            <p class="text-[10px] font-bold text-muted cc-detail" data-cal-detail>Pilih satu hari untuk melihat rencana kontennya.</p>
+
+            {/* Legenda = tombol filter */}
+            <div class="flex items-center gap-3 text-[10px] text-muted flex-wrap">
+                {legend.map((l) => (
+                    <button type="button" data-cal-filter={l.key} class="cc-legend" aria-pressed="true">
+                        <span class={`w-3 h-3 ${l.round ? 'rounded-full' : 'rounded-sm'} bg-gradient-to-br ${l.grad}`}></span> {l.label}
+                    </button>
+                ))}
+                <span class="cc-hint">klik legenda untuk menyaring</span>
+            </div>
+
+            {/* Stats row — angka naik saat masuk viewport */}
+            <div class="grid grid-cols-3 gap-2 pt-3 border-t border-gray-100">
+                <div class="text-center">
+                    <p class="text-[9px] uppercase tracking-wider text-muted font-bold">Total</p>
+                    <p class="text-lg font-display font-extrabold text-ink leading-none mt-1" data-cal-num="35">35</p>
+                    <p class="text-[9px] text-muted">konten</p>
+                </div>
+                <div class="text-center">
+                    <p class="text-[9px] uppercase tracking-wider text-muted font-bold">Engagement</p>
+                    <p class="text-lg font-display font-extrabold text-ink leading-none mt-1" data-cal-num="4800" data-cal-format="k">4.8K</p>
+                    <p class="text-[9px] text-muted">/bulan</p>
+                </div>
+                <div class="text-center">
+                    <p class="text-[9px] uppercase tracking-wider text-muted font-bold">Reach</p>
+                    <p class="text-lg font-display font-extrabold text-green leading-none mt-1" data-cal-num="24" data-cal-format="pct">+24%</p>
+                    <p class="text-[9px] text-muted">vs bln lalu</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {/* FLOATING: Followers growth */}
+    <div class="hv-float-1 cc-float absolute -left-2 md:-left-12 top-16 p-3 w-52 hidden md:block">
+        <div class="flex items-center gap-2">
+            <div class="w-8 h-8 rounded-full bg-pink-100 flex items-center justify-center">
+                <Users class="w-4 h-4 text-pink-500" />
+            </div>
+            <div>
+                <p class="cc-fk">{audienceLabel}</p>
+                <p class="text-base font-display font-extrabold leading-tight cc-fv">12.4K <span class="text-[10px] cc-up">↑ 18%</span></p>
+            </div>
+        </div>
+    </div>
+
+    {/* FLOATING: Engagement rate */}
+    <div class="hv-float-2 cc-float absolute -right-2 md:-right-10 top-8 p-3 w-48 hidden md:block">
+        <p class="cc-fk">Avg. Engagement</p>
+        <p class="text-2xl font-display font-extrabold mt-1 cc-fv">6.8<span class="text-sm cc-fk2">%</span></p>
+        <div class="mt-2 h-1.5 cc-track rounded-full overflow-hidden">
+            <div class="h-full bg-gradient-to-r from-pink-500 via-red-500 to-orange-500 rounded-full" style="width: 68%;"></div>
+        </div>
+    </div>
+
+    {/* FLOATING: Top post */}
+    <div class="hv-float-3 cc-float absolute -right-2 md:-right-12 bottom-12 p-3 w-52 hidden lg:flex items-center gap-2">
+        <div class="w-12 h-12 rounded-lg bg-gradient-to-br from-pink-400 via-red-400 to-orange-400 flex items-center justify-center shrink-0">
+            <Camera class="w-5 h-5 text-white" />
+        </div>
+        <div class="min-w-0">
+            <p class="cc-fk">{topPostLabel}</p>
+            <p class="text-[11px] font-bold leading-tight cc-fv">{topPostTitle}</p>
+            <p class="text-[9px] cc-fk2">2,3K likes · 187 saves</p>
+        </div>
+    </div>
+
+    {/* Label keharusan: visual demo, bukan data live (AGENTS.md §4.2) */}
+    <span class="bk-claim-mock">Visual demo · bukan data live</span>
+</div>
+
+<style>
+    .hv-card { animation: cardIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    @keyframes cardIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .live-dot::after {
+        content: ''; position: absolute; inset: 0; border-radius: 9999px;
+        background: currentColor;
+        animation: ping 1.5s ease-out infinite;
+    }
+    @keyframes ping {
+        0% { transform: scale(1); opacity: 0.7; }
+        80%, 100% { transform: scale(2.4); opacity: 0; }
+    }
+
+    .hv-float-1 { animation: floatNotif 6s ease-in-out infinite 0.3s; }
+    .hv-float-2 { animation: floatNotif 6s ease-in-out infinite 1.3s; }
+    .hv-float-3 { animation: floatNotif 6s ease-in-out infinite 2.1s; }
+    @keyframes floatNotif {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-8px); }
+    }
+
+    /* ================= MIDNIGHT STUDIO (Fase 2.2) ================= */
+    .cc-float {
+        background: var(--bk-glass, #ffffff);
+        border: 1px solid var(--bk-line, #f3f4f6);
+        border-radius: 14px;
+        box-shadow: var(--bk-sh-2, 0 12px 32px rgba(15, 30, 61, 0.10));
+        backdrop-filter: blur(14px) saturate(140%);
+        -webkit-backdrop-filter: blur(14px) saturate(140%);
+    }
+    .cc-fk { font-size: 9px; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700; color: var(--bk-ink-2, #6b7280); }
+    .cc-fk2 { color: var(--bk-ink-2, #6b7280); }
+    .cc-fv { color: var(--bk-ink, #0f1e3d); }
+    .cc-up { color: #10b981; }
+    .cc-track { background: var(--bk-surface-2, #f7f8fb); }
+
+    /* Hari = tombol nyata (bukan kotak mati) */
+    .cc-day {
+        border: 0; padding: 0.25rem; cursor: pointer; text-align: left;
+        transition: background var(--bk-dur-1, 200ms) ease, box-shadow var(--bk-dur-1, 200ms) ease;
+    }
+    .cc-day:hover { background: #fff8ec; box-shadow: inset 0 0 0 1px rgba(245, 158, 11, 0.4); }
+    .cc-day.is-picked { background: rgba(245, 158, 11, 0.12); box-shadow: inset 0 0 0 1.5px var(--bk-accent, #f59e0b); }
+    .cc-day-empty { cursor: default; opacity: 0.72; }
+    .cc-detail { min-height: 14px; color: #0f1e3d; }
+    .cc-hint { font-size: 9px; letter-spacing: 0.04em; text-transform: uppercase; opacity: 0.6; }
+
+    /* Legenda yang menyaring */
+    .cc-legend {
+        display: inline-flex; align-items: center; gap: 0.375rem;
+        background: none; border: 0; padding: 2px 4px; border-radius: 8px;
+        font-size: 10px; font-weight: 700; color: #6b7280; cursor: pointer;
+        transition: background var(--bk-dur-1, 200ms) ease, opacity var(--bk-dur-1, 200ms) ease;
+    }
+    .cc-legend:hover { background: #f7f8fb; }
+    .cc-legend.is-off { opacity: 0.42; }
+    .cc-chip { transition: opacity var(--bk-dur-1, 200ms) ease, transform var(--bk-dur-1, 200ms) var(--bk-e-out, ease); }
+    .cc-chip.is-dim { opacity: 0.16; }
+    .cc-day:hover .cc-chip { transform: scale(1.18); }
+
+    @media (prefers-reduced-motion: reduce) {
+        .hv-card { animation: none; }
+        .hv-float-1, .hv-float-2, .hv-float-3, .live-dot::after { animation: none; }
+        .cc-float { backdrop-filter: none; -webkit-backdrop-filter: none; }
+        .cc-day, .cc-legend, .cc-chip { transition: none; }
+        .cc-day:hover .cc-chip { transform: none; }
+    }
+</style>
+
+<script is:inline>
+// @ts-nocheck -- glue DOM mock. Detail hari, angka statistik, dan legenda
+// semuanya punya nilai akhir di HTML, jadi tanpa JS pun mock tetap lengkap.
+(function () {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    document.querySelectorAll('[data-cal]').forEach((root) => {
+        const q = (sel) => root.querySelector(sel);
+        const detail = q('[data-cal-detail]');
+        const dayBtns = Array.from(root.querySelectorAll('[data-cal-day]'));
+
+        /* 1. Klik hari → tampilkan rencana kontennya */
+        dayBtns.forEach((btn) => {
+            if (!btn.dataset.detail) return;
+            btn.addEventListener('click', () => {
+                dayBtns.forEach((b) => b.classList.remove('is-picked'));
+                btn.classList.add('is-picked');
+                if (detail) detail.textContent = 'Hari ' + btn.dataset.calDay + ' · ' + btn.dataset.detail;
+            });
+        });
+
+        /* 2. Legenda → saring jenis konten */
+        const legendBtns = Array.from(root.querySelectorAll('[data-cal-filter]'));
+        const chips = Array.from(root.querySelectorAll('.cc-chip'));
+        const active = new Set(legendBtns.map((b) => b.dataset.calFilter));
+
+        function repaint() {
+            chips.forEach((c) => c.classList.toggle('is-dim', !active.has(c.dataset.type)));
+            legendBtns.forEach((b) => {
+                const on = active.has(b.dataset.calFilter);
+                b.classList.toggle('is-off', !on);
+                b.setAttribute('aria-pressed', String(on));
+            });
+        }
+        legendBtns.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const key = btn.dataset.calFilter;
+                if (active.has(key) && active.size > 1) active.delete(key);
+                else { active.clear(); active.add(key); }
+                repaint();
+            });
+        });
+
+        /* 3. Angka statistik naik saat kartu masuk viewport (seperti hero homepage) */
+        const nums = Array.from(root.querySelectorAll('[data-cal-num]'));
+        const fmt = (n, mode) => {
+            if (mode === 'k') return (n / 1000).toFixed(1) + 'K';
+            if (mode === 'pct') return '+' + Math.round(n) + '%';
+            return String(Math.round(n));
+        };
+        function countUp(el) {
+            const target = parseFloat(el.dataset.calNum);
+            const mode = el.dataset.calFormat || '';
+            if (reduce) { el.textContent = fmt(target, mode); return; }
+            const dur = 900, t0 = performance.now();
+            const step = (now) => {
+                const p = Math.min(1, (now - t0) / dur);
+                el.textContent = fmt(target * (1 - Math.pow(1 - p, 3)), mode);
+                if (p < 1) requestAnimationFrame(step);
+            };
+            requestAnimationFrame(step);
+        }
+        if (nums.length && 'IntersectionObserver' in window) {
+            const io = new IntersectionObserver((entries) => {
+                if (entries.some((e) => e.isIntersecting)) {
+                    nums.forEach(countUp);
+                    io.disconnect();
+                }
+            }, { threshold: 0.35 });
+            io.observe(root);
+        }
+    });
+})();
+</script>

@@ -10,16 +10,28 @@
 import cityContentMap from '../data/city-content.json';
 import { Calendar, Clock, BookOpen, Sparkles, ArrowRight, MapPin, TrendingUp, AlertCircle, CheckCircle2 } from 'lucide-svelte';
 
-const { route, content, cityName, serviceName, lastUpdated } = Astro.props;
-const html = content || cityContentMap[route] || '';
+interface Props {
+    route: string;
+    content?: string;
+    cityName: string;
+    serviceName: string;
+    lastUpdated?: string;
+}
+
+const { route, content, cityName, serviceName, lastUpdated } = Astro.props as Props;
+const routeContent = route in cityContentMap
+    ? cityContentMap[route as keyof typeof cityContentMap]
+    : '';
+const html = content || routeContent || '';
 
 // Extract service slug + city slug from route
 const routeParts = route.replace(/\/$/, '').split('/');
 const serviceSlug = routeParts[0] || '';
+const isLandingPage = serviceSlug === 'jasa-pembuatan-landing-page';
 const currentCitySlug = routeParts[1] || '';
 
 // City display name map (slug → Indonesian label)
-const CITY_DISPLAY = {
+const CITY_DISPLAY: Record<string, string> = {
     aceh: "Banda Aceh", bali: "Denpasar", bandung: "Bandung", batam: "Batam",
     bekasi: "Bekasi", bogor: "Bogor", cimahi: "Cimahi", denpasar: "Denpasar",
     depok: "Depok", jogja: "Yogyakarta", lampung: "Bandar Lampung",
@@ -36,7 +48,7 @@ const relatedCities = POPULAR_CITIES.filter(c => c !== currentCitySlug).slice(0,
 
 // Extract H2 headings to build TOC
 const h2Regex = /<h2[^>]*>([\s\S]*?)<\/h2>/gi;
-const toc = [];
+const toc: { id: string; text: string }[] = [];
 let m;
 while ((m = h2Regex.exec(html)) !== null) {
     const text = m[1].replace(/<[^>]+>/g, '').trim();
@@ -48,7 +60,7 @@ while ((m = h2Regex.exec(html)) !== null) {
 }
 
 // Auto-inject ids into H2 tags so anchor links work
-const htmlWithIds = html.replace(/<h2([^>]*)>([\s\S]*?)<\/h2>/gi, (match, attrs, inner) => {
+const htmlWithIds = html.replace(/<h2([^>]*)>([\s\S]*?)<\/h2>/gi, (match: string, attrs: string, inner: string) => {
     const text = inner.replace(/<[^>]+>/g, '').trim();
     const id = text.toLowerCase()
         .replace(/[^a-z0-9\s-]/g, '')
@@ -150,7 +162,7 @@ const updated = lastUpdated || new Date().toISOString().split('T')[0];
                             <a href={`/${serviceSlug}/pilar/`} class="font-bold text-ink hover:text-accent transition-colors">
                                 Panduan Lengkap {serviceName}
                             </a>
-                            <p class="text-xs text-muted mt-0.5">Strategi, format iklan, optimasi budget, dan cara ukur ROI untuk bisnis Indonesia.</p>
+                            <p class="text-xs text-muted mt-0.5">{isLandingPage ? 'Copywriting, desain, implementasi, form WhatsApp, tracking, dan QA landing page.' : 'Strategi, format iklan, optimasi budget, dan cara ukur ROI untuk bisnis Indonesia.'}</p>
                         </div>
                     </li>
                 )}
@@ -175,7 +187,7 @@ const updated = lastUpdated || new Date().toISOString().split('T')[0];
                         <a href="https://wa.me/62811919328?text=Halo%20Beriklan%2C%20saya%20tertarik%20konsultasi." target="_blank" rel="noopener" class="font-bold text-ink hover:text-accent transition-colors">
                             Hubungi kami via WhatsApp
                         </a>
-                        <p class="text-xs text-muted mt-0.5">Respon dalam 1 jam (jam kerja). Tim review campaign {serviceSlug ? serviceSlug.replace('jasa-', '').replace(/-/g, ' ') : 'Anda'} saat ini.</p>
+                        <p class="text-xs text-muted mt-0.5">{isLandingPage ? 'Tim kami meninjau kebutuhan landing page Anda dan memberi rekomendasi scope yang sesuai.' : `Respon dalam 1 jam (jam kerja). Tim review campaign ${serviceSlug ? serviceSlug.replace('jasa-', '').replace(/-/g, ' ') : 'Anda'} saat ini.`}</p>
                     </div>
                 </li>
             </ul>
@@ -192,7 +204,7 @@ const updated = lastUpdated || new Date().toISOString().split('T')[0];
                 </div>
                 <div>
                     <h3 class="font-display font-bold text-lg md:text-xl mb-2">Konsultasi untuk bisnis di {cityName}</h3>
-                    <p class="text-white/70 text-sm leading-relaxed mb-4">Diskusi via WhatsApp. Tim kami akan tinjau campaign {serviceName} Anda saat ini dan kasih rekomendasi konkret — tanpa komitmen.</p>
+                    <p class="text-white/70 text-sm leading-relaxed mb-4">{isLandingPage ? `Diskusi via WhatsApp. Kami bantu menyusun scope landing page sesuai objective bisnis Anda di ${cityName} — tanpa kontrak minimum.` : `Diskusi via WhatsApp. Tim kami akan tinjau campaign ${serviceName} Anda saat ini dan kasih rekomendasi konkret — tanpa komitmen.`}</p>
                     <a href={`https://wa.me/62811919328?text=${encodeURIComponent(`Halo Beriklan, saya baca panduan ${serviceName} di ${cityName} dan ingin diskusi.`)}`}
                        target="_blank" rel="noopener"
                        class="inline-flex items-center gap-2 bg-accent text-ink px-5 py-2.5 rounded-full font-bold text-sm shadow-lg hover:shadow-pop transition-all btn-shine-accent">

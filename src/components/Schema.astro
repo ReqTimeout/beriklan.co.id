@@ -35,6 +35,10 @@ export interface ServiceData {
   name: string;
   description: string;
   url: string;
+  price?: number;
+  minPrice?: number;
+  maxPrice?: number;
+  priceMode?: 'fixed' | 'quote' | 'range';
   priceRange?: string;
   serviceType?: string;
   areaServed?: string;
@@ -70,6 +74,67 @@ interface Props {
 }
 
 const { faq, breadcrumb, service, localBusiness, howTo } = Astro.props as Props;
+
+function parsePriceNumber(value: string): number | null {
+  const normalized = value
+    .trim()
+    .replace(/^rp\s*/i, '')
+    .replace(/\./g, '')
+    .replace(/\s/g, '')
+    .toLowerCase();
+  const match = normalized.match(/^(\d+(?:,\d+)?)(rb|jt)?$/);
+  if (!match) return null;
+  let amount = Number(match[1].replace(',', '.'));
+  if (match[2] === 'rb') amount *= 1_000;
+  if (match[2] === 'jt') amount *= 1_000_000;
+  return Number.isFinite(amount) && amount >= 0 ? amount : null;
+}
+
+function genServiceOffer(data: ServiceData) {
+  if (data.priceMode === 'quote') {
+    return { '@type': 'Offer', priceCurrency: 'IDR' };
+  }
+  if (typeof data.price === 'number' && Number.isFinite(data.price) && data.price >= 0) {
+    return { '@type': 'Offer', price: data.price, priceCurrency: 'IDR' };
+  }
+  if (typeof data.minPrice === 'number' && typeof data.maxPrice === 'number'
+      && Number.isFinite(data.minPrice) && Number.isFinite(data.maxPrice)
+      && data.minPrice >= 0 && data.maxPrice >= data.minPrice) {
+    return {
+      '@type': 'Offer',
+      'priceSpecification': {
+        '@type': 'PriceSpecification',
+        minPrice: data.minPrice,
+        maxPrice: data.maxPrice,
+        priceCurrency: 'IDR'
+      }
+    };
+  }
+  if (data.priceRange) {
+    const parts = data.priceRange.split(/\s*(?:–|—|-|\bto\b)\s*/i);
+    if (parts.length === 2) {
+      const minPrice = parsePriceNumber(parts[0]);
+      const maxPrice = parsePriceNumber(parts[1]);
+      if (minPrice != null && maxPrice != null && maxPrice >= minPrice) {
+        return {
+          '@type': 'Offer',
+          'priceSpecification': {
+            '@type': 'PriceSpecification',
+            minPrice,
+            maxPrice,
+            priceCurrency: 'IDR'
+          }
+        };
+      }
+    } else if (parts.length === 1) {
+      const price = parsePriceNumber(parts[0]);
+      if (price != null) return { '@type': 'Offer', price, priceCurrency: 'IDR' };
+    }
+  }
+  return null;
+}
+
+const serviceOffer = service ? genServiceOffer(service) : null;
 ---
 
 {howTo && howTo.steps && howTo.steps.length > 0 && (
@@ -130,11 +195,7 @@ const { faq, breadcrumb, service, localBusiness, howTo } = Astro.props as Props;
       name: service.provider.name,
       url: service.provider.url
     } : undefined,
-    offers: service.priceRange ? {
-      '@type': 'Offer',
-      priceRange: service.priceRange,
-      priceCurrency: 'IDR'
-    } : undefined
+    offers: serviceOffer || undefined
   })}></script>
 )}
 

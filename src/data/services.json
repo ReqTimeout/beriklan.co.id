@@ -7,7 +7,7 @@
     "faqs": [
       {
         "q": "Berapa biaya Jasa Iklan Facebook di Beriklan?",
-        "a": "Biaya bervariasi tergantung paket dan objectif campaign. Paket mulai Rp 12K untuk paket pemanasan, hingga paket premium Rp 175K untuk campaign terukur dengan pendampingan penuh. Hubungi kami untuk konsultasi via WhatsApp."
+        "a": "Fee pengelolaan Rp 3.500.000/bulan — flat untuk Facebook + Instagram sekaligus (Instagram Ads tidak dijual terpisah). Budget iklan terpisah: Anda bayar langsung ke Meta di akun milik Anda sendiri, disarankan ≥ Rp 5jt/bulan. Audit awal gratis — hubungi kami via WhatsApp."
       },
       {
         "q": "Berapa lama setup campaign Jasa Iklan Facebook?",
@@ -30,38 +30,21 @@
     "order": 1,
     "tiers": [
       {
-        "name": "Standart",
-        "priceLabel": "1.750.000",
-        "duration": "30 hari tayang",
-        "tagline": "Untuk bisnis yang ingin mulai rutin tampil di Facebook dengan iklan yang tertarget.",
+        "name": "Meta Ads",
+        "priceLabel": "3.500.000",
+        "duration": "per bulan",
+        "tagline": "Satu fee flat untuk Facebook + Instagram — tanpa potongan dari budget iklan Anda.",
         "features": [
-          "Estimasi jangkauan 3.000-9.000 orang per hari",
-          "Penayangan di seluruh placement Facebook",
-          "2 iklan aktif: 10 foto atau 1 video",
-          "Iklan dapat diganti di tengah periode",
-          "Laporan mingguan bahasa yang mudah dipahami",
-          "Akses penuh ke akun iklan Facebook Anda"
+          "Riset audience + targeting presisi",
+          "Setup & optimasi campaign FB+IG",
+          "Iterasi creative yang teruji",
+          "Dashboard real-time + laporan mingguan",
+          "Akses penuh ke akun iklan Anda"
         ],
-        "priceNote": "belum termasuk ad spend Meta",
-        "disclaimer": "Tanpa kontrak panjang. Berhenti kapan saja."
-      },
-      {
-        "name": "Business",
-        "priceLabel": "3.750.000",
-        "duration": "30 hari tayang",
-        "highlight": true,
-        "tagline": "Untuk bisnis yang ingin jangkauan lebih luas dan optimasi lebih agresif.",
-        "features": [
-          "Estimasi jangkauan 4.000-15.000 orang per hari",
-          "Penayangan di seluruh placement Facebook",
-          "3 iklan aktif: 10 foto atau 1 video per iklan",
-          "Iklan dapat diganti kapan saja di tengah periode",
-          "Setup remarketing + lookalike audience",
-          "Laporan mingguan + review bulanan via video call",
-          "Akses penuh ke akun iklan Facebook Anda"
-        ],
-        "priceNote": "belum termasuk ad spend Meta",
-        "disclaimer": "Tanpa kontrak panjang. Berhenti kapan saja."
+        "priceNote": "di luar budget iklan — dibayar langsung ke platform",
+        "disclaimer": "Minimum 1 bulan. Berhenti kapan saja tanpa penalti.",
+        "budgetSuggested": 5000000,
+        "highlight": true
       }
     ],
     "why_features": [
@@ -143,7 +126,7 @@
     "faqs": [
       {
         "q": "Berapa biaya Jasa Iklan Instagram di Beriklan?",
-        "a": "Biaya bervariasi tergantung paket dan objectif campaign. Paket mulai Rp 12K untuk paket pemanasan, hingga paket premium Rp 175K untuk campaign terukur dengan pendampingan penuh. Hubungi kami untuk konsultasi via WhatsApp."
+        "a": "Dikelola dalam satu retainer Meta Ads: fee Rp 3.500.000/bulan flat (Facebook + Instagram). Instagram Ads tidak dijual berdiri sendiri. Budget iklan terpisah, dibayar langsung ke Meta di akun milik Anda, disarankan ≥ Rp 5jt/bulan."
       },
       {
         "q": "Berapa lama setup campaign Jasa Iklan Instagram?",
@@ -166,38 +149,20 @@
     "order": 2,
     "tiers": [
       {
-        "name": "Standart",
-        "priceLabel": "1.750.000",
-        "duration": "30 hari tayang",
-        "tagline": "Untuk bisnis dengan produk visual yang ingin tampil rutin di Instagram.",
+        "name": "Via Meta Ads",
+        "priceLabel": "3.500.000",
+        "duration": "per bulan",
+        "tagline": "Instagram Ads dikelola dalam satu retainer Meta — tidak dijual terpisah.",
         "features": [
-          "Estimasi jangkauan 4.000-12.000 orang per hari",
-          "Tayang di Feed, Stories, dan Reels",
-          "2 iklan aktif: 10 foto atau 3 video",
-          "Iklan dapat diganti di tengah periode",
-          "Laporan mingguan dengan bahasa yang mudah dipahami",
-          "Akses penuh ke akun iklan Instagram Anda"
+          "Placement IG Feed/Reels/Story",
+          "Creative IG-native",
+          "Optimasi mingguan",
+          "Laporan mingguan"
         ],
-        "priceNote": "belum termasuk ad spend Meta",
-        "disclaimer": "Tanpa kontrak panjang. Berhenti kapan saja."
-      },
-      {
-        "name": "Business",
-        "priceLabel": "3.750.000",
-        "duration": "30 hari tayang",
-        "highlight": true,
-        "tagline": "Untuk brand yang ingin agresif tampil di discovery dan explore.",
-        "features": [
-          "Estimasi jangkauan 6.000-20.000 orang per hari",
-          "Tayang di Feed, Stories, Reels, dan Explore",
-          "3 iklan aktif: 15 foto atau 5 video per iklan",
-          "Setup influencer-style content collaboration",
-          "Setup lookalike audience dari customer existing",
-          "Laporan mingguan + review bulanan via video call",
-          "Akses penuh ke akun Instagram Business Anda"
-        ],
-        "priceNote": "belum termasuk ad spend Meta",
-        "disclaimer": "Tanpa kontrak panjang."
+        "priceNote": "di luar budget iklan — dibayar langsung ke platform",
+        "disclaimer": "Minimum 1 bulan. Berhenti kapan saja tanpa penalti.",
+        "budgetSuggested": 5000000,
+        "highlight": true
       }
     ],
     "why_features": [
@@ -253,7 +218,7 @@
     "faqs": [
       {
         "q": "Berapa biaya Jasa Iklan TikTok di Beriklan?",
-        "a": "Biaya bervariasi tergantung paket dan objectif campaign. Paket mulai Rp 12K untuk paket pemanasan, hingga paket premium Rp 175K untuk campaign terukur dengan pendampingan penuh. Hubungi kami untuk konsultasi via WhatsApp."
+        "a": "Dua tier: Core Rp 2.500.000/bulan (1–2 campaign, optimasi + laporan mingguan) atau Creative Engine Rp 4.000.000/bulan (3–5 campaign + 4 konsep kreatif/bulan). Budget iklan terpisah, disarankan ≥ Rp 3–5jt/bulan. Produksi kreatif dihitung terpisah dan opsional."
       },
       {
         "q": "Berapa lama setup campaign Jasa Iklan TikTok?",
@@ -276,51 +241,35 @@
     "order": 3,
     "tiers": [
       {
-        "name": "Basic",
-        "priceLabel": "1.000.000",
-        "duration": "30 hari tayang",
-        "tagline": "Untuk bisnis yang ingin mulai mencoba TikTok Ads dengan budget terbatas.",
+        "name": "Core",
+        "priceLabel": "2.500.000",
+        "duration": "per bulan",
+        "tagline": "Kelola campaign inti dengan optimasi dan laporan mingguan.",
         "features": [
-          "Estimasi jangkauan 5.000-15.000 orang per hari",
-          "Tayang di For You Page (FYP)",
-          "1 video Spark Ads aktif",
-          "Spark Ads menggunakan organic post yang sudah perform",
-          "Laporan mingguan dengan KPI utama"
+          "1–2 campaign aktif",
+          "Setup pixel + event tracking",
+          "Optimasi mingguan",
+          "Laporan mingguan"
         ],
-        "priceNote": "belum termasuk ad spend TikTok",
-        "disclaimer": "Tanpa kontrak panjang."
+        "priceNote": "di luar budget iklan — dibayar langsung ke platform",
+        "disclaimer": "Minimum 1 bulan. Berhenti kapan saja tanpa penalti.",
+        "budgetSuggested": 3000000
       },
       {
-        "name": "Standart",
-        "priceLabel": "1.600.000",
-        "duration": "30 hari tayang",
-        "highlight": true,
-        "tagline": "Untuk brand yang ingin scaling dengan multiple Spark Ads sekaligus.",
+        "name": "Creative Engine",
+        "priceLabel": "4.000.000",
+        "duration": "per bulan",
+        "tagline": "Campaign + mesin kreatif rutin untuk skala.",
         "features": [
-          "Estimasi jangkauan 8.000-25.000 orang per hari",
-          "Tayang di FYP + kategori relevan",
-          "3 video Spark Ads aktif simultan",
-          "Setup In-Feed Ads format native",
-          "Optimasi manual setiap minggu"
+          "3–5 campaign aktif",
+          "4 konsep kreatif per bulan",
+          "Testing Spark Ads / UGC-style",
+          "Laporan mingguan + review kreatif"
         ],
-        "priceNote": "belum termasuk ad spend TikTok",
-        "disclaimer": "Tanpa kontrak panjang."
-      },
-      {
-        "name": "Business",
-        "priceLabel": "3.750.000",
-        "duration": "30 hari tayang",
-        "tagline": "Untuk brand yang serius di TikTok dengan pendekatan multi-format.",
-        "features": [
-          "Estimasi jangkauan 15.000-50.000 orang per hari",
-          "Spark Ads + In-Feed + TopView (sesuai brief)",
-          "5-7 video Spark Ads aktif",
-          "Setup KOL/creator collaboration",
-          "Setup retargeting untuk viewer engaged",
-          "Laporan mingguan + review bulanan"
-        ],
-        "priceNote": "belum termasuk ad spend TikTok",
-        "disclaimer": "Tanpa kontrak panjang."
+        "priceNote": "di luar budget iklan — dibayar langsung ke platform",
+        "disclaimer": "Minimum 1 bulan. Berhenti kapan saja tanpa penalti.",
+        "budgetSuggested": 5000000,
+        "highlight": true
       }
     ],
     "why_features": [
@@ -376,7 +325,7 @@
     "faqs": [
       {
         "q": "Berapa biaya Jasa Iklan Google di Beriklan?",
-        "a": "Biaya bervariasi tergantung paket dan objectif campaign. Paket mulai Rp 12K untuk paket pemanasan, hingga paket premium Rp 175K untuk campaign terukur dengan pendampingan penuh. Hubungi kami untuk konsultasi via WhatsApp."
+        "a": "Satu retainer, tiga tier sesuai surface: Search & Shopping Rp 2.500.000, Search + PMax Rp 3.500.000 (rekomendasi), Full-Funnel Rp 5.000.000/bulan. Budget iklan terpisah (≥ Rp 3–8jt/bln). Akun baru & budget di bawah Rp 5jt? Kami sarankan Search dulu, bukan PMax."
       },
       {
         "q": "Berapa lama setup campaign Jasa Iklan Google?",
@@ -399,55 +348,50 @@
     "order": 4,
     "tiers": [
       {
-        "name": "Basic",
-        "priceLabel": "1.750.000",
-        "duration": "30 hari tayang",
-        "tagline": "Untuk bisnis baru yang ingin mulai tertangkap di pencarian Google.",
+        "name": "Search & Shopping",
+        "priceLabel": "2.500.000",
+        "duration": "per bulan",
+        "tagline": "Untuk akun baru atau budget di bawah Rp 5jt — fondasi yang benar dulu.",
         "features": [
-          "10 kata kunci aktif (long-tail)",
-          "10 iklan aktif per keyword",
-          "Tayang di Google Search (halaman 1)",
-          "Targeting lokasi Indonesia atau tertentu",
-          "Iklan dapat diganti di tengah periode",
-          "Laporan mingguan bahasa yang mudah dipahami",
-          "Akses penuh ke akun Google Ads Anda"
+          "Riset keyword + struktur campaign",
+          "Setup Search & Shopping",
+          "Optimasi mingguan",
+          "Laporan mingguan bahasa manusia"
         ],
-        "priceNote": "belum termasuk ad spend Google",
-        "disclaimer": "Tanpa kontrak panjang."
+        "priceNote": "di luar budget iklan — dibayar langsung ke platform",
+        "disclaimer": "Minimum 1 bulan. Berhenti kapan saja tanpa penalti.",
+        "budgetSuggested": 3000000
       },
       {
-        "name": "Standart",
-        "priceLabel": "3.750.000",
-        "duration": "30 hari tayang",
-        "highlight": true,
-        "tagline": "Untuk bisnis dengan search volume sedang dan perlu variasi iklan.",
+        "name": "Search + PMax (rekomendasi)",
+        "priceLabel": "3.500.000",
+        "duration": "per bulan",
+        "tagline": "Kombinasi paling seimbang untuk skala — rekomendasi kami.",
         "features": [
-          "15-20 kata kunci aktif",
-          "15 iklan aktif per keyword",
-          "Tayang di Search + Display Network",
-          "A/B testing iklan dan landing page",
-          "Conversion tracking setup",
-          "Laporan mingguan dengan rekomendasi iterasi"
+          "Semua tier Search & Shopping",
+          "Setup Performance Max + feed",
+          "Optimasi lintas surface",
+          "Laporan mingguan bahasa manusia"
         ],
-        "priceNote": "belum termasuk ad spend Google",
-        "disclaimer": "Tanpa kontrak panjang."
+        "priceNote": "di luar budget iklan — dibayar langsung ke platform",
+        "disclaimer": "Minimum 1 bulan. Berhenti kapan saja tanpa penalti.",
+        "budgetSuggested": 5000000,
+        "highlight": true
       },
       {
-        "name": "Business",
-        "priceLabel": "6.000.000",
-        "duration": "30 hari tayang",
-        "tagline": "Untuk bisnis dengan search volume tinggi dan target agresif.",
+        "name": "Full-Funnel (+Display, YouTube, A/B multi-surface)",
+        "priceLabel": "5.000.000",
+        "duration": "per bulan",
+        "tagline": "Cakupan penuh lintas surface dengan testing agresif.",
         "features": [
-          "25-30 kata kunci aktif",
-          "20 iklan aktif per keyword",
-          "Tayang di Search + Display + YouTube Ads",
-          "Setup Smart Bidding + Conversion AI",
-          "Analisa kompetitor keyword",
-          "Optimasi bidding strategy",
-          "Laporan mingguan + review bulanan video call"
+          "Semua tier Search + PMax",
+          "Display & YouTube remar/targeting",
+          "A/B testing multi-surface",
+          "Laporan mingguan + review strategi bulanan"
         ],
-        "priceNote": "belum termasuk ad spend Google",
-        "disclaimer": "Tanpa kontrak panjang."
+        "priceNote": "di luar budget iklan — dibayar langsung ke platform",
+        "disclaimer": "Minimum 1 bulan. Berhenti kapan saja tanpa penalti.",
+        "budgetSuggested": 8000000
       }
     ],
     "why_features": [
@@ -503,7 +447,7 @@
     "faqs": [
       {
         "q": "Berapa biaya Jasa Iklan YouTube di Beriklan?",
-        "a": "Biaya bervariasi tergantung paket dan objectif campaign. Paket mulai Rp 12K untuk paket pemanasan, hingga paket premium Rp 175K untuk campaign terukur dengan pendampingan penuh. Hubungi kami untuk konsultasi via WhatsApp."
+        "a": "Dua tier: Core Rp 2.500.000/bulan atau Creative Engine Rp 4.000.000/bulan. Budget iklan terpisah, disarankan ≥ Rp 3–5jt/bln. Produksi video dihitung terpisah dan opsional."
       },
       {
         "q": "Berapa lama setup campaign Jasa Iklan YouTube?",
@@ -526,66 +470,35 @@
     "order": 5,
     "tiers": [
       {
-        "name": "Basic",
-        "priceLabel": "1.250.000",
-        "duration": "30 hari tayang",
-        "tagline": "Untuk content creator / UMKM yang ingin lift awareness lewat video pendek.",
-        "features": [
-          "Estimasi 3.000-8.000 views per hari",
-          "Video in-stream 15-30 detik (skip-able)",
-          "Tayang di YouTube + Video Partner Network",
-          "Targeting channel + topic relevan",
-          "Targeting lokasi Indonesia atau tertentu"
-        ],
-        "priceNote": "belum termasuk ad spend",
-        "disclaimer": "Tanpa kontrak panjang."
-      },
-      {
-        "name": "Starter",
+        "name": "Core",
         "priceLabel": "2.500.000",
-        "duration": "30 hari tayang",
-        "tagline": "Untuk brand dengan video content library yang ingin scale distribusi.",
+        "duration": "per bulan",
+        "tagline": "Kelola campaign inti dengan optimasi dan laporan mingguan.",
         "features": [
-          "Estimasi 8.000-20.000 views per hari",
-          "In-stream + In-feed (Discovery)",
-          "3 video aktif sekaligus",
-          "Targeting affinity + in-market audiences",
-          "A/B test thumbnail dan hook 5 detik"
+          "Setup in-stream & discovery",
+          "Targeting audience + topic",
+          "Optimasi mingguan",
+          "Laporan mingguan"
         ],
-        "priceNote": "belum termasuk ad spend",
-        "disclaimer": "Tanpa kontrak panjang."
+        "priceNote": "di luar budget iklan — dibayar langsung ke platform",
+        "disclaimer": "Minimum 1 bulan. Berhenti kapan saja tanpa penalti.",
+        "budgetSuggested": 3000000
       },
       {
-        "name": "Standart",
-        "priceLabel": "3.750.000",
-        "duration": "30 hari tayang",
-        "highlight": true,
-        "tagline": "Untuk advertiser serius dengan strategi multi-format.",
+        "name": "Creative Engine",
+        "priceLabel": "4.000.000",
+        "duration": "per bulan",
+        "tagline": "Campaign + mesin kreatif rutin untuk skala.",
         "features": [
-          "Estimasi 15.000-50.000 views per hari",
-          "In-stream + Bumper + Shorts",
-          "5-7 video aktif simultan",
-          "Targeting by topic + interest + life event",
-          "Setup retargeting untuk viewer 50%+ completion"
+          "Semua tier Core",
+          "Konsep video ads per bulan",
+          "A/B bumper + skippable",
+          "Laporan mingguan + review kreatif"
         ],
-        "priceNote": "belum termasuk ad spend",
-        "disclaimer": "Tanpa kontrak panjang."
-      },
-      {
-        "name": "Business",
-        "priceLabel": "4.750.000",
-        "duration": "30 hari tayang",
-        "tagline": "Untuk brand besar dengan video content dan target high-intent.",
-        "features": [
-          "Estimasi 50.000-150.000 views per hari",
-          "Multi-format full (in-stream + bumper + shorts + masthead)",
-          "10+ video aktif simultan",
-          "Custom audience builder + similar audiences",
-          "Brand lift survey + view-through conversion tracking",
-          "Laporan mingguan + review bulanan"
-        ],
-        "priceNote": "belum termasuk ad spend",
-        "disclaimer": "Tanpa kontrak panjang."
+        "priceNote": "di luar budget iklan — dibayar langsung ke platform",
+        "disclaimer": "Minimum 1 bulan. Berhenti kapan saja tanpa penalti.",
+        "budgetSuggested": 5000000,
+        "highlight": true
       }
     ],
     "why_features": [
@@ -641,7 +554,7 @@
     "faqs": [
       {
         "q": "Berapa biaya Jasa Kelola Instagram bulanan?",
-        "a": "Paket mulai Rp 3jt/bulan untuk 12 posting + 60 story. Include content calendar, copywriting, design graphic, dan community management."
+        "a": "Tiga tier: Starter Rp 2.500.000, Growth Rp 3.500.000, Premium custom (konsultasi) per bulan. Boost ads bersifat opsional dan terpisah dari fee pengelolaan."
       },
       {
         "q": "Berapa posting per hari/minggu?",
@@ -657,12 +570,57 @@
       },
       {
         "q": "Berapa lama kontrak minimum?",
-        "a": "Minimum 3 bulan untuk hasil optimal. Setelah 3 bulan, evaluasi bulanan dengan opsi break dengan notice 30 hari."
+        "a": "Tidak ada kontrak minimum. Kami evaluasi hasil setiap bulan; Anda dapat melanjutkan atau berhenti kapan saja tanpa penalti."
       }
     ],
     "active": true,
     "order": 6,
-    "tiers": [],
+    "tiers": [
+      {
+        "name": "Starter",
+        "priceLabel": "2.500.000",
+        "duration": "per bulan",
+        "tagline": "Fee pengelolaan bulanan — transparan tanpa markup.",
+        "features": [
+          "Konten rutin mingguan",
+          "Caption + hashtag",
+          "Laporan engagement bulanan"
+        ],
+        "priceNote": "Fee jasa pengelolaan konten — boost ads opsional & terpisah",
+        "disclaimer": "Minimum 1 bulan. Berhenti kapan saja tanpa penalti.",
+        "budgetSuggested": 0
+      },
+      {
+        "name": "Growth",
+        "priceLabel": "3.500.000",
+        "duration": "per bulan",
+        "tagline": "Fee pengelolaan bulanan — transparan tanpa markup.",
+        "features": [
+          "Semua tier Starter + frekuensi lebih tinggi",
+          "Reels + story interaktif",
+          "Manajemen komentar/DM dasar"
+        ],
+        "priceNote": "Fee jasa pengelolaan konten — boost ads opsional & terpisah",
+        "disclaimer": "Minimum 1 bulan. Berhenti kapan saja tanpa penalti.",
+        "budgetSuggested": 0,
+        "highlight": true
+      },
+      {
+        "name": "Premium",
+        "priceLabel": "custom",
+        "priceMode": "quote",
+        "duration": "per bulan",
+        "tagline": "Fee pengelolaan bulanan — transparan tanpa markup.",
+        "features": [
+          "Strategi konten custom",
+          "Produksi konten premium",
+          "Community management penuh"
+        ],
+        "priceNote": "Fee jasa pengelolaan konten — boost ads opsional & terpisah",
+        "disclaimer": "Minimum 1 bulan. Berhenti kapan saja tanpa penalti.",
+        "budgetSuggested": 0
+      }
+    ],
     "why_features": [],
     "how_steps": [],
     "city_intro_template": ""
@@ -675,7 +633,7 @@
     "faqs": [
       {
         "q": "Berapa biaya Jasa Kelola TikTok bulanan?",
-        "a": "Paket mulai Rp 3jt/bulan untuk 12 posting + 60 story. Include content calendar, copywriting, design graphic, dan community management."
+        "a": "Tiga tier: Starter Rp 2.500.000, Growth Rp 4.500.000, Premium Rp 7.500.000 per bulan. Spark Ads bersifat opsional dan terpisah. Catatan: layanan ini kelola konten organik — paket iklan TikTok Shop tidak termasuk ad spend."
       },
       {
         "q": "Berapa posting per hari/minggu?",
@@ -691,12 +649,56 @@
       },
       {
         "q": "Berapa lama kontrak minimum?",
-        "a": "Minimum 3 bulan untuk hasil optimal. Setelah 3 bulan, evaluasi bulanan dengan opsi break dengan notice 30 hari."
+        "a": "Tidak ada kontrak minimum. Kami evaluasi hasil setiap bulan; Anda dapat melanjutkan atau berhenti kapan saja tanpa penalti."
       }
     ],
     "active": true,
     "order": 7,
-    "tiers": [],
+    "tiers": [
+      {
+        "name": "Starter",
+        "priceLabel": "2.500.000",
+        "duration": "per bulan",
+        "tagline": "Kelola konten TikTok organik rutin — tanpa janji viral instan.",
+        "features": [
+          "Konten video rutin",
+          "Hook + caption optimasi",
+          "Laporan views bulanan"
+        ],
+        "priceNote": "Fee jasa pengelolaan konten — boost ads opsional & terpisah",
+        "disclaimer": "Minimum 1 bulan. Berhenti kapan saja tanpa penalti.",
+        "budgetSuggested": 0
+      },
+      {
+        "name": "Growth",
+        "priceLabel": "4.500.000",
+        "duration": "per bulan",
+        "tagline": "Fee pengelolaan bulanan — transparan tanpa markup.",
+        "features": [
+          "Semua tier Starter + frekuensi lebih tinggi",
+          "Serial konten + tren",
+          "Live support dasar"
+        ],
+        "priceNote": "Fee jasa pengelolaan konten — boost ads opsional & terpisah",
+        "disclaimer": "Minimum 1 bulan. Berhenti kapan saja tanpa penalti.",
+        "budgetSuggested": 0,
+        "highlight": true
+      },
+      {
+        "name": "Premium",
+        "priceLabel": "7.500.000",
+        "duration": "per bulan",
+        "tagline": "Fee pengelolaan bulanan — transparan tanpa markup.",
+        "features": [
+          "Strategi konten custom",
+          "Produksi video premium",
+          "Kelola akun end-to-end"
+        ],
+        "priceNote": "Fee jasa pengelolaan konten — boost ads opsional & terpisah",
+        "disclaimer": "Minimum 1 bulan. Berhenti kapan saja tanpa penalti.",
+        "budgetSuggested": 0
+      }
+    ],
     "why_features": [],
     "how_steps": [],
     "city_intro_template": ""
@@ -709,11 +711,11 @@
     "faqs": [
       {
         "q": "Berapa biaya Jasa Pembuatan Website?",
-        "a": "Mulai Rp 3jt untuk landing page, Rp 8jt untuk company profile, Rp 25jt untuk toko online + payment gateway. Custom sesuai requirement."
+        "a": "Company profile Rp 5.000.000–8.000.000, toko online Rp 8.000.000–15.000.000, custom by quote. Sekali bayar: domain + hosting 1 tahun, SSL, SEO-ready, email resmi, support 30 hari, hak pakai selamanya."
       },
       {
         "q": "Berapa lama pengerjaan?",
-        "a": "Landing page 5-7 hari, company profile 14-21 hari, toko online 21-30 hari. Revisi 2-3× included sebelum launch."
+        "a": "Landing page 7–14 hari kerja, company profile 14-21 hari, toko online 21-30 hari. Revisi 2-3× included sebelum launch."
       },
       {
         "q": "Apakah include domain dan hosting?",
@@ -730,7 +732,105 @@
     ],
     "active": true,
     "order": 8,
-    "tiers": [],
+    "tiers": [
+      {
+        "name": "Website company profile",
+        "priceLabel": "5.000.000 – 8.000.000",
+        "priceMode": "range",
+        "minPrice": 5000000,
+        "maxPrice": 8000000,
+        "duration": "sekali bayar",
+        "tagline": "Website profesional SEO-ready untuk company profile.",
+        "features": [
+          "Domain + hosting 1 tahun",
+          "SSL + email resmi",
+          "SEO-ready",
+          "Support 30 hari"
+        ],
+        "priceNote": "",
+        "disclaimer": "Sekali bayar. Hak pakai selamanya.",
+        "budgetSuggested": 0
+      },
+      {
+        "name": "Toko online",
+        "priceLabel": "8.000.000 – 15.000.000",
+        "priceMode": "range",
+        "minPrice": 8000000,
+        "maxPrice": 15000000,
+        "duration": "sekali bayar",
+        "highlight": true,
+        "tagline": "Toko online siap jualan dengan payment gateway.",
+        "features": [
+          "Semua fitur company profile",
+          "Katalog + keranjang + checkout",
+          "Integrasi payment gateway",
+          "Support 30 hari"
+        ],
+        "priceNote": "",
+        "disclaimer": "Sekali bayar. Hak pakai selamanya.",
+        "budgetSuggested": 0
+      },
+      {
+        "name": "Custom",
+        "priceLabel": "quote",
+        "priceMode": "quote",
+        "duration": "konsultasi",
+        "tagline": "Kebutuhan khusus — hubungi untuk penawaran.",
+        "features": [
+          "Analisa kebutuhan",
+          "Proposal + estimasi waktu",
+          "Pendampingan teknis"
+        ],
+        "priceNote": "",
+        "disclaimer": "Quotation per project.",
+        "budgetSuggested": 0
+      }
+    ],
+    "why_features": [],
+    "how_steps": [],
+    "city_intro_template": ""
+  },
+  {
+    "slug": "jasa-buzzer-live",
+    "name": "Jasa Buzzer Live",
+    "category": "social",
+    "description": "Buzzer Live per sesi dengan talent, script, rundown, dan laporan views serta interaksi.",
+    "faqs": [
+      {
+        "q": "Berapa biaya Buzzer Live?",
+        "a": "Buzzer Live 25rb – 175rb per sesi. Harga final menyesuaikan jumlah buzzer dan durasi sesi."
+      },
+      {
+        "q": "Apa yang termasuk dalam satu sesi?",
+        "a": "Talent live, script dan rundown sesi, serta laporan views dan interaksi."
+      },
+      {
+        "q": "Apakah ada kontrak minimum?",
+        "a": "Tidak ada kontrak minimum. Evaluasi bulanan; berhenti kapan saja tanpa penalti."
+      }
+    ],
+    "active": true,
+    "order": 9,
+    "tiers": [
+      {
+        "name": "Buzzer Live per sesi (1 jam)",
+        "priceLabel": "25rb – 175rb",
+        "priceMode": "range",
+        "minPrice": 25000,
+        "maxPrice": 175000,
+        "duration": "per sesi",
+        "tagline": "Sesi live bersama talent dengan script dan rundown yang disiapkan.",
+        "features": [
+          "Talent live TikTok/Shopee/YouTube/IG/Twitch",
+          "Script + rundown sesi",
+          "Report views & interaksi"
+        ],
+        "priceNote": "Harga final menyesuaikan jumlah buzzer dan durasi sesi.",
+        "disclaimer": "Tidak ada kontrak minimum. Evaluasi bulanan; berhenti kapan saja tanpa penalti.",
+        "budgetSuggested": 0,
+        "highlight": true
+      }
+    ],
     "why_features": [],
     "how_steps": [],
     "city_intro_template": ""
@@ -739,7 +839,7 @@
     "slug": "jasa-pembuatan-landing-page",
     "name": "Jasa Landing Page",
     "category": "build",
-    "description": "Jasa Landing Page profesional dari Beriklan. Bergaransi tim online respon 1 jam, laporan mingguan, dashboard real-time.",
+    "description": "Jasa Landing Page profesional dengan copywriting, form WhatsApp, implementasi mobile-first, dan pixel tracking. Sekali bayar dengan hak pakai selamanya.",
     "faqs": [
       {
         "q": "Apa bedanya landing page dengan website biasa?",
@@ -747,11 +847,11 @@
       },
       {
         "q": "Berapa biaya?",
-        "a": "Single page Rp 3jt, multi-page funnel (3-5 halaman) Rp 8-15jt. Include copywriting, design, integrasi tracking pixel + form WA."
+        "a": "Landing page Rp 2.000.000 sekali bayar (7–14 hari: copywriting, form WhatsApp, mobile-first, pixel tracking; hak pakai selamanya). Funnel Multi-Page dan Custom Web App: Harga berdasarkan kebutuhan. Harga final disesuaikan setelah scope, fitur, dan kebutuhan integrasi disepakati. Budget iklan untuk mendatangkan traffic terpisah."
       },
       {
         "q": "Berapa lama pengerjaan?",
-        "a": "Single page 5-7 hari, multi-page 14-21 hari. Pengerjaan paralel dengan setup iklan."
+        "a": "Landing page 7–14 hari kerja. Funnel Multi-Page 14–21 hari kerja dan Custom Web App 21–60 hari kerja setelah scope disepakati."
       },
       {
         "q": "Apakah include copywriting?",
@@ -759,33 +859,34 @@
       },
       {
         "q": "Tracking dan analytics?",
-        "a": "Include Meta Pixel, Google Tag Manager, Google Analytics 4, dan event tracking button/CTA. Dilengkap heatmap monitoring."
+        "a": "Include Meta Pixel, Google Tag Manager, Google Analytics 4, dan event tracking button/CTA. Kami memverifikasi event dan menyerahkan laporan konfigurasi tracking saat landing page siap digunakan."
       }
     ],
     "active": true,
-    "order": 9,
+    "order": 10,
     "tiers": [
       {
-        "name": "Landing Page + Google Ads",
-        "priceLabel": "1.999.000",
-        "duration": "7-10 hari kerja",
-        "tagline": "Single landing page + setup Google Ads siap tayang.",
+        "name": "Landing Page",
+        "priceLabel": "2.000.000",
+        "priceMode": "fixed",
+        "duration": "7–14 hari kerja",
+        "highlight": true,
+        "tagline": "Satu landing page siap terima traffic iklan — tanpa bundel budget.",
         "features": [
-          "1 halaman landing page conversion-ready",
-          "Copywriting persuasif (proven frameworks)",
-          "Design responsive mobile + desktop",
-          "Integrasi Meta Pixel + GA4 + GTM",
-          "1x putar revisi included",
-          "Setup Google Ads siap launch"
+          "Copywriting konversi",
+          "Form + tombol WhatsApp",
+          "Mobile-first + pixel tracking",
+          "Hak pakai selamanya"
         ],
-        "priceNote": "",
-        "disclaimer": "Sekali bayar."
+        "priceNote": "Budget iklan untuk traffic terpisah — lihat retainer ads kami.",
+        "disclaimer": "Sekali bayar. Hak pakai selamanya.",
+        "budgetSuggested": 0
       },
       {
         "name": "Funnel Multi-Page",
-        "priceLabel": "4.500.000",
-        "duration": "14-21 hari kerja",
-        "highlight": true,
+        "priceLabel": "Harga berdasarkan kebutuhan",
+        "priceMode": "quote",
+        "duration": "14–21 hari kerja",
         "tagline": "Multi-page funnel untuk nurture prospek hingga konversi.",
         "features": [
           "3-5 halaman funnel (landing + thank you + upsell)",
@@ -795,13 +896,14 @@
           "Heatmap + analytics setup",
           "2x revisi included"
         ],
-        "priceNote": "",
+        "priceNote": "Harga final disesuaikan setelah scope, fitur, dan kebutuhan integrasi disepakati.",
         "disclaimer": "Sekali bayar."
       },
       {
         "name": "Custom Web App",
-        "priceLabel": "Konsultasi",
-        "duration": "21-60 hari kerja",
+        "priceLabel": "Harga berdasarkan kebutuhan",
+        "priceMode": "quote",
+        "duration": "21–60 hari kerja",
         "tagline": "Custom web app / e-commerce untuk requirement spesifik.",
         "features": [
           "Architecture planning",
@@ -811,7 +913,7 @@
           "Full testing + QA",
           "3x revisi included"
         ],
-        "priceNote": "Quotation per project",
+        "priceNote": "Harga final disesuaikan setelah scope, fitur, dan kebutuhan integrasi disepakati.",
         "disclaimer": "Term-based."
       }
     ],
@@ -849,13 +951,13 @@
         "num": "03",
         "tag": "HARI 6-9",
         "title": "Design & Build",
-        "desc": "Visual high-fidelity + integrasi tracking pixel + payment form."
+        "desc": "Visual high-fidelity + form WhatsApp + integrasi tracking."
       },
       {
         "num": "04",
         "tag": "HARI 10+",
-        "title": "Launch & Optimize",
-        "desc": "Go-live, monitoring, training tim Anda untuk manage sendiri."
+        "title": "QA & Handover",
+        "desc": "Kami memeriksa form, tampilan mobile, dan tracking, meluncurkan landing page, lalu menyerahkan akses serta laporan konfigurasi."
       }
     ],
     "city_intro_template": ""
@@ -868,15 +970,15 @@
     "faqs": [
       {
         "q": "Apa yang termasuk Jasa Digital Marketing?",
-        "a": "Strategi marketing online end-to-end: ads (Meta, Google, TikTok, YouTube) + organic content (Instagram, TikTok) + landing page + analytics. Bisa pilih paket atau full."
+        "a": "Strategi marketing online end-to-end: ads (Meta, Google, TikTok, YouTube) + konten organik (Instagram, TikTok) + landing page + analytics. Model fee transparan: Combo Meta + Google Rp 6jt/bln, atau Paket Start/Grow/Full. Budget iklan selalu terpisah."
       },
       {
         "q": "Berapa biaya keseluruhan?",
-        "a": "Tergantung scope dan channel. Konsultasi awal untuk audit bisnis + rekomendasi strategi + estimasi budget + ROI projection."
+        "a": "Mulai dari Combo Meta + Google Rp 6.000.000/bulan (hemat Rp 1jt dari satuan). Atau Paket Start Rp 4.900.000 bulan pertama, Grow Rp 6.900.000, Full Rp 9.900.000 — rutin Rp 3,5–5,5jt/bln. Budget iklan selalu terpisah, dibayar langsung ke platform."
       },
       {
         "q": "Berapa lama komitmen kontrak?",
-        "a": "Minimum 3 bulan untuk setup awal + learning phase. Setelah 3 bulan evaluasi, bisa lanjut bulanan."
+        "a": "Tidak ada kontrak minimum. Setup awal dan learning phase membutuhkan waktu, tetapi evaluasi dilakukan bulanan dan Anda dapat berhenti kapan saja tanpa penalti."
       },
       {
         "q": "Bagaimana jika belum pernah pakai iklan?",
@@ -888,53 +990,69 @@
       }
     ],
     "active": true,
-    "order": 10,
+    "order": 11,
     "tiers": [
       {
-        "name": "Starter",
-        "priceLabel": "Konsultasi",
-        "duration": "1 sesi 60 menit",
-        "tagline": "Untuk bisnis baru di digital marketing yang butuh clarity strategi.",
+        "name": "Combo Meta + Google",
+        "priceLabel": "6.000.000",
+        "duration": "per bulan",
+        "tagline": "Fee pengelolaan bulanan — transparan tanpa markup.",
         "features": [
-          "1 sesi konsultasi via Zoom 60 menit",
-          "Audit channel existing (ads + organic)",
-          "Rekomendasi 3 channel prioritas",
-          "Estimasi budget dan ROI projection",
-          "Ringkasan strategi tertulis 5-7 halaman"
+          "Meta Ads full (3,5jt)",
+          "Google Search + PMax (3,5jt)",
+          "Strategi lintas channel",
+          "Laporan gabungan mingguan"
         ],
-        "priceNote": "",
-        "disclaimer": "Sekali bayar, tidak ada kontrak."
+        "priceNote": "di luar budget iklan — dibayar langsung ke platform",
+        "disclaimer": "Minimum 1 bulan. Berhenti kapan saja tanpa penalti.",
+        "budgetSuggested": 10000000,
+        "highlight": true
       },
       {
-        "name": "Growth",
-        "priceLabel": "5.500.000",
-        "duration": "30 hari",
-        "highlight": true,
-        "tagline": "Untuk bisnis dengan budget iklan Rp 5-15jt/bulan dan butuh multi-channel.",
+        "name": "Paket Start",
+        "priceLabel": "4.900.000",
+        "duration": "bulan pertama, lalu Rp 3.500.000/bln",
+        "tagline": "Landing Page + Kelola Ads (Meta/Google). hemat 600rb dari satuan.",
         "features": [
-          "Manajemen 2 platform iklan",
-          "Setup organic content 12 post + 30 story/bulan",
-          "Weekly performance report",
-          "A/B testing mingguan",
-          "Monthly strategy review"
+          "Landing Page + Kelola Ads (Meta/Google)",
+          "Termasuk management fee. Budget iklan terpisah, dibayar langsung ke platform.",
+          "Laporan mingguan bahasa manusia",
+          "Akun iklan 100% milik Anda"
         ],
-        "priceNote": "belum termasuk ad spend",
-        "disclaimer": "Tanpa kontrak panjang."
+        "priceNote": "di luar budget iklan — dibayar langsung ke platform",
+        "disclaimer": "Minimum 1 bulan. Berhenti kapan saja tanpa penalti.",
+        "budgetSuggested": 5000000
       },
       {
-        "name": "Scale",
-        "priceLabel": "9.500.000",
-        "duration": "30 hari",
-        "tagline": "Untuk bisnis serius yang butuh full-service agency + brand exposure.",
+        "name": "Paket Grow",
+        "priceLabel": "6.900.000",
+        "duration": "bulan pertama, lalu Rp 5.500.000/bln",
+        "tagline": "Landing Page + Ads + SEO. hemat 1,1jt + 500rb/bln.",
         "features": [
-          "Manajemen 4+ platform iklan (Meta + Google + TikTok + YouTube)",
-          "Full content production 20 post + 60 story + 8 video/bulan",
-          "Dedicated account manager",
-          "Custom landing page bulanan",
-          "Bi-weekly strategy review"
+          "Landing Page + Ads + SEO",
+          "Termasuk management fee. Budget iklan terpisah, dibayar langsung ke platform.",
+          "Laporan mingguan bahasa manusia",
+          "Akun iklan 100% milik Anda"
         ],
-        "priceNote": "belum termasuk ad spend",
-        "disclaimer": "Tanpa kontrak panjang."
+        "priceNote": "di luar budget iklan — dibayar langsung ke platform",
+        "disclaimer": "Minimum 1 bulan. Berhenti kapan saja tanpa penalti.",
+        "budgetSuggested": 5000000,
+        "highlight": true
+      },
+      {
+        "name": "Paket Full",
+        "priceLabel": "9.900.000",
+        "duration": "bulan pertama, lalu Rp 5.500.000/bln",
+        "tagline": "Website + Ads + SEO. hemat 1,1jt (website mulai 5jt).",
+        "features": [
+          "Website + Ads + SEO",
+          "Termasuk management fee. Budget iklan terpisah, dibayar langsung ke platform.",
+          "Laporan mingguan bahasa manusia",
+          "Akun iklan 100% milik Anda"
+        ],
+        "priceNote": "di luar budget iklan — dibayar langsung ke platform",
+        "disclaimer": "Minimum 1 bulan. Berhenti kapan saja tanpa penalti.",
+        "budgetSuggested": 5000000
       }
     ],
     "why_features": [
@@ -980,6 +1098,54 @@
         "desc": "Setiap bulan: strategy review, budget reallocation, ekspansi winning channel."
       }
     ],
+    "city_intro_template": ""
+  },
+  {
+    "slug": "jasa-seo",
+    "name": "Jasa SEO",
+    "category": "build",
+    "description": "Retainer SEO bulanan dengan audit teknis, riset keyword, optimasi on-page, dan laporan progres untuk pertumbuhan organik yang terukur.",
+    "faqs": [
+      {
+        "q": "Berapa biaya Jasa SEO?",
+        "a": "SEO Retainer Rp 2.500.000/bulan. Fee ini terpisah dari budget iklan platform dan tidak mencakup jasa pembuatan website atau landing page."
+      },
+      {
+        "q": "Berapa lama efek SEO?",
+        "a": "Efek 3–6 bulan, tanpa janji ranking. Progres bergantung pada kondisi website, tingkat kompetisi, dan konsistensi optimasi."
+      },
+      {
+        "q": "Apa saja yang termasuk dalam SEO Retainer?",
+        "a": "Audit teknis + on-page, riset keyword + content plan, optimasi bulanan bertahap, dan laporan progres bulanan."
+      },
+      {
+        "q": "Apakah ada kontrak minimum?",
+        "a": "Tidak ada kontrak minimum. Evaluasi bulanan; berhenti kapan saja tanpa penalti."
+      }
+    ],
+    "active": true,
+    "order": 12,
+    "tiers": [
+      {
+        "name": "SEO Retainer",
+        "priceLabel": "2.500.000",
+        "priceMode": "fixed",
+        "duration": "per bulan",
+        "tagline": "Audit teknis, riset keyword, dan optimasi bulanan untuk pertumbuhan organik.",
+        "features": [
+          "Audit teknis + on-page",
+          "Riset keyword + content plan",
+          "Optimasi bulanan bertahap",
+          "Laporan progres bulanan"
+        ],
+        "priceNote": "Efek 3–6 bulan, tanpa janji ranking.",
+        "disclaimer": "Fee retainer bulanan. Budget iklan platform terpisah.",
+        "budgetSuggested": 0,
+        "highlight": true
+      }
+    ],
+    "why_features": [],
+    "how_steps": [],
     "city_intro_template": ""
   }
 ]

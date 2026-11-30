@@ -1,0 +1,303 @@
+/* =========================================================================
+   MIDNIGHT STUDIO — layer token desain Beriklan (Arah B)
+   -------------------------------------------------------------------------
+   Dipakai: web/src/layouts/Layout.astro (import ES → di-bundle Astro).
+
+   ATURAN DESAIN FILE INI (jangan dilanggar):
+   1. `:root` berisi default yang HASILNYA SAMA PERIS dengan tampilan sekarang.
+      396 halaman kota + halaman blog TIDAK boleh berubah sedikit pun saat
+      file ini mulai di-load. Semua perubahan visual harus datang dari
+      `data-theme="midnight"` yang dipasang eksplisit per-area.
+   2. Komponen membaca `var(--bk-*)`, BUKAN hardcode hex — supaya satu
+      pemasangan `data-theme` langsung mengubah seluruh subtree.
+   3. Prefix `--bk-` menghindari tabrakan dengan `--ink`/`--accent` yang
+      sudah dipakai di scope komponen (StickyCTA.svelte) dan tokens.css mati.
+   4. tokens.css lama (Beriklan Bold Ledger) TIDAK di-load — file ini
+      menggantikannya secara sengaja, dengan nilai yang sudah diaudit kontras.
+
+   Sumber arah: wireframes/directions/index.html · stage[data-dir="B"]
+   ========================================================================= */
+
+:root {
+  /* ---- permukaan (default = terang, sesuai situs hari ini) ---- */
+  --bk-bg: #ffffff;
+  --bk-bg-alt: #f7f8fb;            /* = tailwind `soft` */
+  --bk-bg-warm: #fdf6e8;           /* = tailwind `beige` */
+  --bk-surface: #ffffff;
+  --bk-surface-2: #f7f8fb;
+  --bk-glass: rgba(255, 255, 255, 0.85);
+
+  /* ---- teks ---- */
+  --bk-ink: #0f1e3d;               /* judul / teks utama (navy) */
+  --bk-ink-2: #6b7280;             /* teks sekunder = tailwind `muted` */
+  --bk-ink-3: #9ca3af;             /* label mikro, caption */
+
+  /* ---- garis & border ---- */
+  --bk-line: rgba(15, 30, 61, 0.08);
+  --bk-line-strong: rgba(15, 30, 61, 0.16);
+
+  /* ---- aksen ---- */
+  --bk-accent: #f59e0b;            /* amber brand — ISI: fill, garis, glow */
+  --bk-accent-2: #fb923c;
+  --bk-accent-soft: rgba(245, 158, 11, 0.10);
+  --bk-accent-ink: #ffffff;        /* teks di ATAS fill amber */
+  /* Teks amber di atas latar TERANG = 2,15:1 (gagal WCAG). Untuk keperluan
+     itu pakai --bk-accent-text, bukan --bk-accent. Lihat Fase 3. */
+  --bk-accent-text: #b45309;       /* 5,9:1 di atas putih */
+  --bk-teal: #0ea5e9;
+  --bk-green: #10b981;
+
+  /* ---- radius ---- */
+  --bk-r-sm: 12px;
+  --bk-r-md: 16px;
+  --bk-r-lg: 24px;
+  --bk-r-pill: 999px;
+
+  /* ---- kedalaman ---- */
+  --bk-sh-1: 0 1px 2px rgba(15, 30, 61, 0.04), 0 4px 12px rgba(15, 30, 61, 0.04);
+  --bk-sh-2: 0 12px 32px rgba(15, 30, 61, 0.10), 0 4px 8px rgba(15, 30, 61, 0.06);
+
+  /* ---- motion (dipakai semua section, jangan hardcode lagi) ---- */
+  --bk-e-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --bk-e-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --bk-dur-1: 200ms;               /* micro: hover, state */
+  --bk-dur-2: 400ms;               /* entrance elemen */
+  --bk-dur-3: 700ms;               /* entrance blok besar / draw */
+  --bk-stagger: 80ms;
+}
+
+/* =========================================================================
+   MIDNIGHT STUDIO — kulit gelap sinematik.
+   Amber = satu-satunya sumber cahaya; kedalaman datang dari lapisan
+   + highlight dalam + glow, BUKAN dari border tebal.
+   Pasang di <section data-theme="midnight"> atau <body> per halaman.
+   ========================================================================= */
+[data-theme="midnight"] {
+  --bk-bg: #0a1122;
+  --bk-bg-alt: #0d1526;
+  --bk-bg-warm: #121a2e;
+  --bk-surface: rgba(255, 255, 255, 0.045);
+  --bk-surface-2: rgba(255, 255, 255, 0.075);
+  --bk-glass: rgba(13, 21, 38, 0.72);
+
+  --bk-ink: #f4f6fb;               /* 17,1:1 di atas #0a1122 */
+  --bk-ink-2: #c2cbd9;             /* body text — #a8b3c7 cuma 3,4:1 di hotspot glow */
+  --bk-ink-3: #8b97ac;             /* caption mikro, non-esensial (>=4,5:1 di atas bg) */
+  /* CATATAN BATAS PAKAI --bk-ink-3: lolos 4,5:1 di atas PERMUKAAN kartu
+     (.hv-card, ~5,1:1) tetapi jatuh ke ~3,7:1 di atas latar hero polos yang
+     kena glow. Jadi: ink-3 HANYA untuk label mikro di dalam surface, JANGAN
+     untuk teks ukuran body di atas --bk-bg langsung — pakai --bk-ink-2. */
+
+  --bk-line: rgba(255, 255, 255, 0.10);
+  --bk-line-strong: rgba(255, 255, 255, 0.24);
+
+  --bk-accent: #f7b23b;            /* amber lebih hangat di gelap = 10,4:1 */
+  --bk-accent-2: #fbbf24;
+  --bk-accent-soft: rgba(247, 178, 59, 0.13);
+  --bk-accent-ink: #14100a;        /* teks DI ATAS fill amber: 12,1:1 */
+  --bk-accent-text: #f7b23b;       /* di gelap, amber justru aman jadi teks */
+  --bk-teal: #38bdf8;
+  --bk-green: #34d399;
+
+  --bk-r-sm: 12px;
+  --bk-r-md: 18px;
+  --bk-r-lg: 26px;
+
+  /* highlight dalam + glow — ciri khas Midnight */
+  --bk-sh-1: inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 18px 40px -24px rgba(0, 0, 0, 0.8);
+  --bk-sh-2: inset 0 1px 0 rgba(255, 255, 255, 0.12),
+             0 30px 70px -30px rgba(0, 0, 0, 0.9),
+             0 0 60px -30px rgba(247, 178, 59, 0.35);
+
+  /* motion lebih sinematik: panjang, ease-out dalam, tanpa pantulan */
+  --bk-e-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --bk-dur-1: 240ms;
+  --bk-dur-2: 520ms;
+  --bk-dur-3: 880ms;
+  --bk-stagger: 110ms;
+}
+
+/* Latar & teks dasar untuk area bergulir penuh (opt-in lewat class) */
+[data-theme="midnight"] .bk-canvas,
+[data-theme="midnight"].bk-canvas {
+  background: var(--bk-bg);
+  color: var(--bk-ink);
+}
+[data-theme="midnight"] .bk-surface {
+  background: var(--bk-surface);
+  border: 1px solid var(--bk-line);
+  border-radius: var(--bk-r-md);
+  box-shadow: var(--bk-sh-1);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+[data-theme="midnight"] .bk-hairline { border-color: var(--bk-line); }
+
+/* Blur wajib punya fallback solid (aturan §9 no.3) */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  [data-theme="midnight"] { --bk-surface: #101a2f; --bk-glass: #0d1526; }
+  [data-theme="midnight"] .bk-surface { background: var(--bk-surface); }
+}
+
+/* Hormati preferensi transparansi berkurang */
+@media (prefers-reduced-transparency: reduce) {
+  [data-theme="midnight"] { --bk-surface: #101a2f; --bk-surface-2: #16203a; }
+  [data-theme="midnight"] .bk-surface { -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+
+/* =========================================================================
+   HERO KIT — satu blok untuk SEMUA halaman (homepage + 10 jasa + order/kontak)
+   -------------------------------------------------------------------------
+   Cara pakai di sebuah halaman (hanya 2 titik edit markup):
+     1. <header data-theme="midnight" class="hero bk-hero ...">
+     2. di dalamnya: <div class="bk-hero-grid"></div> + <div class="bk-hero-glow"></div>
+   Selebihnya TIDAK perlu diganti: halaman jasa sudah memakai kelas semantik
+   .hero-eyebrow / .hero-h1 / .hero-sub / .hero-ctas / .hero-trust / .abs-blob,
+   jadi rule di bawah (spesifisitas 0,2,0) mengalahkan utilitas Tailwind-nya
+   (0,1,0) tanpa perlu menulis ulang tiap tombol.
+
+   Nilai di bawah = sudah diaudit kontras di homepage (Fase 1.5):
+   .bk-sub terburuk 6,99:1 · .bk-trust 8,30:1 · .bk-cue 10,52:1.
+   Jangan menaikkan opasitas glow/blob tanpa mengukur ulang.
+   ========================================================================= */
+.bk-hero {
+    background:
+        radial-gradient(ellipse 80% 60% at 78% 8%, rgba(247, 178, 59, 0.09), transparent 60%),
+        radial-gradient(ellipse 70% 55% at 12% 92%, rgba(56, 189, 248, 0.07), transparent 60%),
+        linear-gradient(160deg, #0a1122 0%, #0d1526 55%, #101a2e 100%);
+    color: var(--bk-ink);
+}
+.bk-hero-grid,
+.bk-hero .hero-grid {
+    background-image:
+        linear-gradient(rgba(255, 255, 255, .045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, .045) 1px, transparent 1px);
+    background-size: 48px 48px;
+    opacity: 1;
+    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 75%);
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 75%);
+}
+.bk-hero-glow {
+    position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(circle at 70% 30%, rgba(247, 178, 59, .10), transparent 45%);
+    animation: bk-breathe 9s ease-in-out infinite;
+}
+@keyframes bk-breathe {
+    0%, 100% { opacity: .35; transform: scale(1); }
+    50%      { opacity: .70; transform: scale(1.06); }
+}
+
+/* --- eyebrow (halaman jasa: bg-white border-gray-200 → jadi kaca gelap) --- */
+.bk-eyebrow,
+.bk-hero .hero-eyebrow {
+    padding: 8px 16px;
+    border-radius: var(--bk-r-pill);
+    background: var(--bk-surface);
+    border: 1px solid var(--bk-line);
+    box-shadow: var(--bk-sh-1);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    color: var(--bk-ink);
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: .075em;
+    text-transform: uppercase;
+}
+
+/* --- judul & sub --- */
+.bk-h1, .bk-hero .hero-h1 { color: var(--bk-ink); }
+.bk-hl {
+    color: transparent;
+    background: linear-gradient(100deg, #f7b23b 0%, #fde68a 55%, #f7b23b 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+}
+.bk-sub, .bk-hero .hero-sub { color: var(--bk-ink-2); }
+.bk-sub strong, .bk-hero .hero-sub strong { color: var(--bk-ink); font-weight: 600; }
+
+/* --- tombol: halaman jasa tidak perlu ganti kelas, posisi saja yang dibaca.
+   a:first-child = CTA primer (amber), a:last-child = sekunder (kaca). --- */
+.bk-btn-p,
+.bk-hero .hero-ctas a:first-child {
+    border-radius: var(--bk-r-pill);
+    background: var(--bk-accent);
+    color: var(--bk-accent-ink);
+    box-shadow: 0 18px 40px -14px rgba(247, 178, 59, 0.55), inset 0 1px 0 rgba(255, 255, 255, .35);
+    transition: transform var(--bk-dur-1) var(--bk-e-out), box-shadow var(--bk-dur-2) var(--bk-e-out);
+}
+.bk-btn-p:hover,
+.bk-hero .hero-ctas a:first-child:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 26px 56px -14px rgba(247, 178, 59, .7), inset 0 1px 0 rgba(255, 255, 255, .35);
+}
+.bk-btn-s,
+.bk-hero .hero-ctas a:last-child {
+    border-radius: var(--bk-r-pill);
+    background: var(--bk-surface);
+    border: 1px solid var(--bk-line-strong);
+    color: var(--bk-ink);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+}
+.bk-btn-s:hover,
+.bk-hero .hero-ctas a:last-child:hover {
+    background: var(--bk-surface-2);
+    border-color: var(--bk-accent);
+    transform: translateY(-2px);
+}
+
+/* --- baris trust --- */
+.bk-trust, .bk-hero .hero-trust {
+    border-top: 1px solid var(--bk-line);
+    color: var(--bk-ink-2);
+}
+.bk-trust strong, .bk-hero .hero-trust strong { color: var(--bk-ink); font-weight: 700; }
+.bk-cue { color: var(--bk-ink-2); }
+
+/* blob dekoratif = cahaya, bukan bentuk pastel. Opasitas rendah supaya
+   teks .bk-sub di atasnya tidak jatuh < 4,5:1. */
+.bk-hero .abs-blob-1 { background: rgba(247, 178, 59, 0.10); filter: blur(72px); }
+.bk-hero .abs-blob-2 { background: rgba(56, 189, 248, 0.09); filter: blur(64px); }
+.bk-hero .check-icon { background: var(--bk-accent-soft); }
+.bk-hero .trust-item {
+    background: transparent; border: 0; padding: 0; border-radius: 0;
+    transition: transform var(--bk-dur-1) var(--bk-e-out);
+}
+.bk-hero .trust-item:hover { background: transparent; transform: translateX(3px); }
+/* garis putus-putus dekoratif di atas hero (semua halaman jasa punya) */
+.bk-hero svg[viewBox="0 0 160 40"] path { stroke: var(--bk-accent); }
+
+/* --- penanda jujur untuk SEMUA mock angka (AGENTS.md §4.2: klaim ROAS/CPA
+   hanya boleh di dalam visual demo). Dipakai HeroVisual + 7 mock jasa.
+   letak label ini DI LUAR kartu (di atas --bk-bg), jadi wajib --bk-ink-2:
+   ink-3 hanya boleh untuk label mikro di dalam surface. --- */
+.bk-claim-mock {
+    position: absolute; top: -24px; right: 6px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 9px; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--bk-ink-2); pointer-events: none;
+}
+
+/* =========================================================================
+   MOTION GATE — satu tempat, semua komponen ikut.
+   (Hero lama mengabaikan ini; semua motion baru WAJIB baca token ini.)
+   ========================================================================= */
+@media (prefers-reduced-motion: reduce) {
+  :root,
+  [data-theme="midnight"] {
+    --bk-dur-1: 1ms;
+    --bk-dur-2: 1ms;
+    --bk-dur-3: 1ms;
+    --bk-stagger: 0ms;
+    --bk-e-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  /* kit hero: peredam napas + transisi tombol/trust (dulu didefinisikan
+     duplikat di index.astro, kini satu tempat di sini) */
+  .bk-hero-glow { animation: none; }
+  .bk-btn-p, .bk-btn-s,
+  .bk-hero .hero-ctas a,
+  .bk-hero .trust-item { transition: none; }
+  .bk-hero .hero-ctas a:hover,
+  .bk-btn-p:hover, .bk-btn-s:hover,
+  .bk-hero .trust-item:hover { transform: none; }
+}

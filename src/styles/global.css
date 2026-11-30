@@ -1,3 +1,4 @@
+@import './tokens.css';
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -22,3 +23,145 @@
 .prose-content td { padding: 0.625rem 0.75rem; border: 1px solid #e5e7eb; }
 .prose-content code { background: #f3f4f6; padding: 0.125rem 0.375rem; border-radius: 0.25rem; font-size: 0.875em; }
 .prose-content hr { border: 0; border-top: 1px solid #e5e7eb; margin: 2rem 0; }
+
+/* ============ BERIKLAN BOLD LEDGER utilities (Fase 1.5, CSS-only, 0kb JS) ============
+ * Semua animasi: transform + opacity saja (GPU). Token dari tokens.css.
+ * Additive — gaya existing (reveal di Layout.astro, anim-fade-up, btn-shine) tetap. */
+
+/* Craft: heading balance, prose pretty, angka tabular */
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+.num { font-variant-numeric: tabular-nums lining-nums; font-family: "Sora Variable", "Plus Jakarta Sans Variable", system-ui, sans-serif; }
+
+/* Aksara tangan — anotasi/doodle saja, max 2/halaman. DILARANG untuk body/prose. */
+.font-hand { font-family: "Caveat Hand", "Plus Jakarta Sans Variable", cursive; }
+
+/* Sticker chrome — border navy ink, max 4 elemen besar per halaman */
+.sticker {
+  border: var(--sticker-border);
+  border-radius: var(--radius-sticker);
+  box-shadow: var(--sticker-shadow);
+  background: #fff;
+}
+.sticker-lg {
+  border: var(--sticker-border);
+  border-radius: var(--radius-sticker-lg);
+  box-shadow: var(--sticker-shadow);
+  background: #fff;
+}
+.sticker-hover { transition: transform 250ms var(--ease-spring), box-shadow 250ms var(--ease-spring); }
+.sticker-hover:hover { transform: translate(-2px, -2px) rotate(-1deg); box-shadow: var(--sticker-shadow-hover); }
+
+/* Tilt aksen — ±2° maksimum, hanya elemen aksen */
+.tilt-l { transform: rotate(-2deg); }
+.tilt-r { transform: rotate(2deg); }
+
+/* Pop-in spring — entrance sticker/chip/stat (trigger .is-visible via IO) */
+.pop-in { opacity: 0; transform: scale(0.8); animation: reveal-failsafe 0.6s ease 4s forwards; }
+.pop-in.is-visible { animation: pop-in 500ms var(--ease-spring) both; }
+@keyframes pop-in { from { opacity: 0; transform: scale(0.8); } to { opacity: 1; transform: scale(1); } }
+@keyframes reveal-failsafe { to { opacity: 1; transform: none; } }
+
+/* Marker swipe — stabilo amber di belakang kata (1 keyword H1).
+ * Teknik background-size (bukan ::after): aman untuk teks wrap multi-baris. */
+.marker-swipe {
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  background: linear-gradient(oklch(0.75 0.15 75 / 0.4), oklch(0.75 0.15 75 / 0.4)) no-repeat;
+  background-size: 0% 82%;
+  background-position: 0 62%;
+  border-radius: 0.18em;
+  padding-inline: 0.08em;
+}
+.marker-swipe.is-visible { animation: marker-swipe 450ms var(--ease-dramatic) 150ms both; }
+@keyframes marker-swipe { from { background-size: 0% 82%; } to { background-size: 100% 82%; } }
+
+/* Ledger — data harga/fakta pakai <dl> beneran, bukan card */
+.ledger { margin: 0; padding: 0; }
+.ledger > div { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.625rem 0; border-bottom: 1px solid var(--hairline); }
+.ledger > div:last-child { border-bottom: 0; }
+.ledger dt { font-weight: 600; color: #0f1e3d; }
+.ledger dd { margin: 0; text-align: right; color: #5b6478; }
+
+/* Price table — pricing = <table>, BUKAN 3-tier card */
+.price-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.9375rem; }
+.price-table th { text-align: left; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: #5b6478; padding: 0.75rem 1rem; border-bottom: 2px solid var(--hairline-strong); }
+.price-table td { padding: 0.875rem 1rem; border-bottom: 1px solid var(--hairline); vertical-align: top; }
+.price-table tbody tr:last-child td { border-bottom: 0; }
+.price-table tr.row-pick td { background: #fffbeb; }
+.price-table tr.row-pick td:first-child { border-left: 3px solid #f59e0b; }
+@media (max-width: 640px) {
+  .price-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .price-table, .price-table tbody, .price-table tr, .price-table td { display: block; width: 100%; }
+  .price-table tbody tr { border: var(--sticker-border); border-radius: 16px; margin-bottom: 0.75rem; padding: 0.25rem 0.25rem; background: #fff; }
+  .price-table td { border-bottom: 1px dashed var(--hairline); padding: 0.5rem 1rem; }
+  .price-table td::before { content: attr(data-th); display: block; font-size: 0.6875rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #5b6478; margin-bottom: 0.125rem; }
+  .price-table tr.row-pick td:first-child { border-left: 0; border-top: 3px solid #f59e0b; border-radius: 16px 16px 0 0; }
+}
+
+/* Pocket — kartu 3 kantong (fee → Beriklan / budget → platform / kreatif → opsional) */
+.pocket { border: var(--sticker-border); border-radius: var(--radius-sticker); background: #fff; padding: 1.25rem; }
+.pocket-fee { box-shadow: var(--sticker-shadow-sm); }
+.pocket + .pocket { margin-top: 0.75rem; }
+@media (min-width: 768px) {
+  .pocket-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
+  .pocket + .pocket { margin-top: 0; }
+}
+
+/* Hero mesh — 2 lapis radial amber/teal + grain SVG, pure CSS */
+.hero-mesh { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.hero-mesh-inner, .hero-mesh-inner-2 { position: absolute; inset: -20%; filter: blur(48px) saturate(1.4); scale: 1.2; }
+.hero-mesh-inner {
+  background:
+    radial-gradient(42% 52% at 22% 28%, oklch(0.85 0.13 75), transparent 62%),
+    radial-gradient(46% 44% at 72% 18%, oklch(0.82 0.11 235), transparent 60%),
+    radial-gradient(52% 50% at 48% 42%, oklch(0.9 0.08 85), transparent 62%),
+    var(--paper);
+  opacity: 0.55;
+  animation: hero-mesh-drift-a 18s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+}
+.hero-mesh-inner-2 {
+  background:
+    radial-gradient(40% 46% at 68% 62%, oklch(0.8 0.12 235), transparent 60%),
+    radial-gradient(36% 40% at 30% 70%, oklch(0.86 0.12 75), transparent 58%);
+  opacity: 0.4;
+  animation: hero-mesh-drift-b 24s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+}
+.hero-grain {
+  position: absolute; inset: 0; pointer-events: none; opacity: 0.18; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+@keyframes hero-mesh-drift-a {
+  0% { transform: translate3d(-2.5%, -1.5%, 0) scale(1.2); }
+  50% { transform: translate3d(2%, 2%, 0) scale(1.26); }
+  100% { transform: translate3d(2.5%, -2%, 0) scale(1.2); }
+}
+@keyframes hero-mesh-drift-b {
+  0% { transform: translate3d(2%, 1.5%, 0) scale(1.22); }
+  50% { transform: translate3d(-2%, -2%, 0) scale(1.28); }
+  100% { transform: translate3d(-2.5%, 1.5%, 0) scale(1.22); }
+}
+
+/* CTA glow — denyut lembut tombol konversi utama (2.6s, premium bukan norak) */
+.cta-glow { animation: cta-glow 2.6s ease-in-out infinite; }
+@keyframes cta-glow {
+  0%, 100% { box-shadow: 0 8px 24px -8px var(--accent-ink); }
+  50% { box-shadow: 0 8px 34px -4px var(--accent-ink); }
+}
+
+/* Magnetic button — desktop pointer:fine saja (JS opsional). Tanpa JS = tombol biasa. */
+.magnetic { will-change: transform; transition: box-shadow 200ms ease; }
+.magnetic:hover { box-shadow: 0 12px 32px -8px var(--accent-ink); }
+
+/* Reduced motion — semua utility baru diam */
+@media (prefers-reduced-motion: reduce) {
+  .pop-in { opacity: 1; transform: none; animation: none; }
+  .pop-in.is-visible { animation: none; }
+  .marker-swipe { background-size: 100% 82%; }
+  .marker-swipe.is-visible { animation: none; }
+  .hero-mesh-inner, .hero-mesh-inner-2 { animation: none; opacity: 0.4; }
+  .cta-glow { animation: none; }
+  .magnetic { transform: none; }
+  .sticker-hover:hover { transform: none; }
+}

@@ -15,6 +15,10 @@
     let isMobile = false;
     let hideOnScroll = false;
 
+    // D14 M-BAR-01: pill dock di StickyCTA mengambil alih CTA mobile → FAB+sheet mobile OFF.
+    // Island tetap dipasang di Layout (kontrak worker _getBlogTpl). Desktop tidak berubah.
+    const dockTakeover = true;
+
     onMount(() => {
         const checkMobile = () => {
             isMobile = window.innerWidth < 768;
@@ -58,8 +62,8 @@
     }
 </script>
 
-<!-- Mobile bottom sheet -->
-{#if isMobile && isOpen}
+<!-- Mobile bottom sheet — OFF selama dockTakeover (digantikan slot Chat WA di pill dock) -->
+{#if !dockTakeover && isMobile && isOpen}
     <button
         type="button"
         class="fixed inset-0 z-[58] bg-ink/55 backdrop-blur-sm"
@@ -68,7 +72,8 @@
         transition:fade={{ duration: 200 }}
     ></button>
     <div
-        class="fixed left-3 right-3 bottom-[5.25rem] z-[60] md:hidden"
+        class="fixed left-3 right-3 z-[60] md:hidden"
+        style="bottom: max(5.25rem, calc(env(safe-area-inset-bottom) + 4.25rem));"
         in:fly={{ y: 24, duration: 320, delay: 60 }}
         out:fly={{ y: 24, duration: 200 }}
     >
@@ -135,8 +140,8 @@
     </div>
 {/if}
 
-<!-- FAB launcher — mobile only, hide when sheet open to avoid confusion -->
-{#if (!hideOnScroll || !isMobile) && isMobile && !isOpen}
+<!-- FAB launcher — OFF di mobile selama dockTakeover (digantikan pill dock) -->
+{#if !dockTakeover && (!hideOnScroll || !isMobile) && isMobile && !isOpen}
 <button
     type="button"
     on:click={toggleOpen}

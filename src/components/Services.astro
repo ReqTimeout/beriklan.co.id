@@ -1,0 +1,391 @@
+---
+/* Services.astro — SSR (pengganti Services.svelte island).
+ * - Filter tab CSS-only (radio + :checked, NOL JS) → 11 link /jasa-* tetap di HTML (fix P0-1).
+ * - Tiap kartu dapat mini-mock SVG per kategori (bahasa HeroVisual): ads = bar chart,
+ *   web = browser window, social = post player. Animasi jalan via .revealed milik Layout.
+ * - Copy, fee, fitur, href 100% sama. */
+import { Megaphone, Camera, Music2, Search, Play, FileText, Globe, Film, Smartphone, ArrowUpRight, Check } from 'lucide-svelte';
+
+const waLink = 'https://wa.me/62811919328?text=' + encodeURIComponent('Halo Beriklan, saya mau konsultasi');
+
+const categories = [
+    { id: 'all', label: 'Semua', count: 11 },
+    { id: 'ads', label: 'Iklan', count: 5 },
+    { id: 'social', label: 'Sosmed', count: 3 },
+    { id: 'web', label: 'Web', count: 3 },
+];
+
+// Fee badge dari offer.json (single source) — BUKAN klaim metrik.
+const fees = {
+    fb: 'Rp 3,5jt/bln',
+    ig: 'via Meta 3,5jt',
+    tt: 'Rp 2,5–4jt/bln',
+    ga: 'Rp 2,5–5jt/bln',
+    yt: 'Rp 2,5–4jt/bln',
+    lp: 'Rp 2jt sekali',
+    web: 'Rp 5–15jt',
+    kt: 'Rp 2,5–7,5jt/bln',
+    ki: 'Rp 2,5–3,5jt/bln',
+    seo: 'Rp 2,5jt/bln',
+    buzzer: '25rb – 175rb/sesi',
+};
+
+const services = [
+    {
+        id: 'fb', cat: 'ads', href: '/jasa-iklan-facebook', Icon: Megaphone,
+        title: 'Facebook Ads',
+        promise: 'Jangkau 120jt+ user Indonesia — disaring by interest, behavior, sampai ke customer Anda yang paling mirip.',
+        features: ['Lookalike audience', 'Retargeting pixel', 'Lead gen form', 'Catalog sale'],
+    },
+    {
+        id: 'ig', cat: 'ads', href: '/jasa-iklan-instagram', Icon: Camera,
+        title: 'Instagram Ads',
+        promise: 'Reels & story yang dirancang untuk menarik perhatian di tiga detik pertama. Dikelola dalam satu retainer Meta — tidak dijual terpisah.',
+        features: ['Reels ads', 'Story interaktif', 'Shopping tag', 'Branded content'],
+    },
+    {
+        id: 'tt', cat: 'ads', href: '/jasa-iklan-tiktok', Icon: Music2,
+        title: 'TikTok Ads',
+        promise: 'Konten native yang dirancang untuk masuk FYP secara organik. Format yang kami produksi ditujukan untuk menggerakkan audiens hingga ke tahap closing.',
+        features: ['Spark ads', 'In-feed', 'TopView', 'Branded effect'],
+    },
+    {
+        id: 'ga', cat: 'ads', href: '/jasa-iklan-google', Icon: Search,
+        title: 'Google Search Ads',
+        promise: 'Tangkap buyer yang lagi googling produk/jasa Anda. Intent tinggi = closing lebih cepat, value per lead lebih tinggi.',
+        features: ['Search intent', 'Performance Max', 'Shopping ads', 'Display network'],
+    },
+    {
+        id: 'yt', cat: 'ads', href: '/jasa-iklan-youtube', Icon: Play,
+        title: 'YouTube Ads',
+        promise: 'Video 6 detik atau in-stream yang memorable. Brand recall yang awet — bukan cuma awareness sebulan.',
+        features: ['In-stream skippable', 'Bumper 6 detik', 'Discovery', 'YouTube Shorts'],
+    },
+    {
+        id: 'lp', cat: 'web', href: '/jasa-pembuatan-landing-page', Icon: FileText,
+        title: 'Landing Page',
+        promise: 'Halaman satu-layar yang dirancang untuk mengarahkan kunjungan menjadi chat atau order. Copywriting persuasif dengan A/B test yang sudah disiapkan sejak hari pertama.',
+        features: ['Copywriting persuasif', 'A/B test ready', 'Mobile-first', 'Pixel integrated'],
+    },
+    {
+        id: 'web', cat: 'web', href: '/jasa-pembuatan-website', Icon: Globe,
+        title: 'Custom Website',
+        promise: 'Bukan template pasaran. Custom design, fast load, SEO-ready dari hari pertama — layak jadi "rumah digital" bisnis Anda.',
+        features: ['Custom design', 'CMS integrasi', 'SEO on-page', 'Mobile-perfect'],
+    },
+    {
+        id: 'seo', cat: 'web', href: '/jasa-seo', Icon: Search,
+        title: 'SEO',
+        promise: 'Audit teknis, riset keyword, dan optimasi bulanan untuk demand organik. Efek 3–6 bulan, tanpa janji ranking.',
+        features: ['Audit teknis + on-page', 'Riset keyword + content plan', 'Optimasi + laporan bulanan'],
+    },
+    {
+        id: 'kt', cat: 'social', href: '/jasa-kelola-tiktok', Icon: Film,
+        title: 'Kelola TikTok',
+        promise: 'Konten rutin, dari script sampai report. Anda approve konsep, kami eksekusi. Cocok untuk tim yang tidak sempat.',
+        features: ['Scriptwriting', 'Edit profesional', 'Posting schedule', 'Monthly report'],
+    },
+    {
+        id: 'ki', cat: 'social', href: '/jasa-kelola-instagram', Icon: Smartphone,
+        title: 'Kelola Instagram',
+        promise: 'Feed aesthetic, story aktif, DM dibalas. Sales ngalir tanpa Anda supervise harian — Anda fokus bisnis.',
+        features: ['Feed aesthetic', 'Story aktif', 'Reels rutin', 'DM response'],
+    },
+    {
+        id: 'buzzer', cat: 'social', href: '/jasa-buzzer-live', Icon: Film,
+        title: 'Buzzer Live',
+        promise: 'Sesi live bersama talent dengan script, rundown, dan laporan views serta interaksi.',
+        features: ['Talent live multi-platform', 'Script + rundown sesi', 'Report views & interaksi'],
+    },
+];
+---
+
+<section id="layanan" class="py-12 md:py-28 bg-gradient-to-b from-white to-soft relative overflow-hidden">
+    {/* Floating SVG illustrations (dipertahankan, desktop) */}
+    <div class="absolute top-12 left-4 w-36 h-36 opacity-60 pointer-events-none hidden md:block" aria-hidden="true">
+        <svg viewBox="0 0 100 100" class="w-full h-full">
+            <circle cx="50" cy="50" r="40" fill="none" stroke="#f59e0b" stroke-opacity="0.2" stroke-width="1.5" stroke-dasharray="2 6" />
+            <circle cx="50" cy="50" r="22" fill="#f59e0b" fill-opacity="0.08">
+                <animate attributeName="r" values="22;26;22" dur="3s" repeatCount="indefinite" />
+            </circle>
+            <text x="50" y="58" text-anchor="middle" font-size="26" fill="#f59e0b" fill-opacity="0.7" font-weight="900">11</text>
+            <text x="50" y="84" text-anchor="middle" font-size="7" fill="#0f1e3d" fill-opacity="0.5" font-weight="700" letter-spacing="1.5">LAYANAN</text>
+        </svg>
+    </div>
+    <div class="absolute bottom-24 right-4 w-28 h-28 opacity-40 pointer-events-none hidden md:block" aria-hidden="true">
+        <svg viewBox="0 0 100 100" class="w-full h-full">
+            <path d="M15,80 Q40,20 85,15" stroke="#0ea5e9" stroke-opacity="0.5" stroke-width="3" fill="none" stroke-linecap="round" />
+            <circle cx="85" cy="15" r="5" fill="#0ea5e9">
+                <animate attributeName="r" values="5;8;5" dur="2s" repeatCount="indefinite" />
+            </circle>
+            <circle cx="15" cy="80" r="3" fill="#0ea5e9" fill-opacity="0.5" />
+        </svg>
+    </div>
+
+    <div class="container mx-auto px-6 relative">
+        <div class="text-center max-w-2xl mx-auto mb-7 md:mb-10 reveal">
+            <p class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-accent">
+                <span class="w-8 h-px bg-accent"></span>
+                11 Layanan · Satu Sistem
+                <span class="w-8 h-px bg-accent"></span>
+            </p>
+            <h2 class="font-display font-extrabold text-3xl md:text-5xl text-ink leading-[1.1] tracking-tight mt-3">
+                Semua kebutuhan performance<br />
+                <span class="text-accent">marketing, di satu tempat.</span>
+            </h2>
+            <p class="mt-4 text-muted max-w-xl mx-auto text-base leading-relaxed">
+                Tidak perlu koordinasi 3 vendor berbeda. Iklan, landing page, social media — semua disusun sebagai satu sistem yang saling menguatkan.
+            </p>
+        </div>
+
+        <div class="svc-filter max-w-6xl mx-auto">
+            {/* Filter tabs CSS-only: radio + label, NOL JS */}
+            <div class="flex flex-wrap items-center justify-center gap-1.5 mb-6 md:mb-10 p-1.5 bg-white rounded-full max-w-md mx-auto border border-gray-100 shadow-soft" role="group" aria-label="Filter layanan">
+                {categories.map((cat, ci) => (
+                    <>
+                        <input type="radio" name="svcf" id={`svcf-${cat.id}`} class="sr-only" checked={ci === 0} />
+                        <label for={`svcf-${cat.id}`} class="tab-btn">
+                            {cat.label}
+                            <span class="tab-count">{cat.count}</span>
+                        </label>
+                    </>
+                ))}
+            </div>
+
+            <div class="svc-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4 reveal-stagger">
+                {services.map((s, i) => (
+                    <a
+                        href={s.href}
+                        data-cat={s.cat}
+                        class="svc-card group relative bg-white rounded-2xl border border-gray-100 p-4 md:p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-pop hover:border-accent/40 active:scale-[0.98] overflow-hidden"
+                    >
+                        <span class="svc-watermark absolute -top-2 -right-2 text-[80px] font-display font-black text-gray-50 leading-none select-none transition-colors duration-500 group-hover:text-accent/10" aria-hidden="true">
+                            {String(i + 1).padStart(2, '0')}
+                        </span>
+
+                        <div class="relative flex items-start justify-between mb-3 md:mb-4">
+                            <div class="svc-icon w-11 h-11 rounded-xl bg-ink/5 text-ink flex items-center justify-center transition-all duration-300">
+                                <s.Icon size="20" strokeWidth="2" />
+                            </div>
+                            <div class="text-right">
+                                <div class="num inline-block text-[11px] font-extrabold text-ink bg-accent/15 border border-accent/30 rounded-full px-2.5 py-1 leading-none">fee {fees[s.id as keyof typeof fees]}</div>
+                            </div>
+                        </div>
+
+                        <div class="relative">
+                            <h3 class="font-display font-extrabold text-lg md:text-xl text-ink leading-tight mb-2 transition-colors duration-300">
+                                {s.title}
+                            </h3>
+                            <p class="text-xs md:text-sm text-muted leading-relaxed mb-2 md:mb-3">
+                                {s.promise}
+                            </p>
+                        </div>
+
+                        {/* mini-mock per kategori (ilustrasi ala hero, aria-hidden) */}
+                        {s.cat === 'ads' && (
+                            <div class="mock mock-ads" aria-hidden="true">
+                                <div class="mock-bars">
+                                    <span style="--h: 35%; --d: 0ms"></span>
+                                    <span style="--h: 55%; --d: 80ms"></span>
+                                    <span style="--h: 45%; --d: 160ms"></span>
+                                    <span style="--h: 70%; --d: 240ms"></span>
+                                    <span style="--h: 92%; --d: 320ms"></span>
+                                </div>
+                                <span class="mock-pill">+24%</span>
+                            </div>
+                        )}
+                        {s.cat === 'web' && (
+                            <div class="mock mock-web" aria-hidden="true">
+                                <span class="mock-dots"><i></i><i></i><i></i></span>
+                                <span class="mock-url"></span>
+                                <span class="mock-lines"><i style="width: 82%"></i><i style="width: 58%"></i></span>
+                                <span class="mock-cursor"></span>
+                            </div>
+                        )}
+                        {s.cat === 'social' && (
+                            <div class="mock mock-social" aria-hidden="true">
+                                <span class="mock-play">
+                                    <svg viewBox="0 0 24 24" class="w-4 h-4" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+                                </span>
+                                <span class="mock-eq"><i style="--d: 0ms"></i><i style="--d: 200ms"></i><i style="--d: 400ms"></i><i style="--d: 600ms"></i></span>
+                                <span class="mock-live"><i></i>FYP</span>
+                            </div>
+                        )}
+
+                        <div class="relative flex flex-wrap gap-1 mb-3 md:mb-4 mt-2 md:mt-3">
+                            {s.features.slice(0, 3).map((f) => (
+                                <span class="text-[10px] font-medium text-ink bg-soft border border-gray-100 px-2 py-0.5 rounded-full">
+                                    {f}
+                                </span>
+                            ))}
+                            {s.features.length > 3 && (
+                                <span class="text-[10px] font-bold text-accent">+{s.features.length - 3}</span>
+                            )}
+                        </div>
+
+                        <div class="relative flex items-center justify-between">
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-muted flex items-center gap-1 group-hover:text-accent transition-colors">
+                                <Check size="10" strokeWidth="3" class="svc-check opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all" />
+                                <span class="opacity-0 group-hover:opacity-100 transition-opacity">Detail</span>
+                            </span>
+                            <span class="svc-arrow w-7 h-7 rounded-full bg-soft flex items-center justify-center text-ink transition-all duration-300">
+                                <ArrowUpRight size="14" strokeWidth="2.5" />
+                            </span>
+                        </div>
+                    </a>
+                ))}
+            </div>
+        </div>
+
+        <div class="mt-8 md:mt-10 text-center">
+            <p class="text-sm text-muted">
+                Butuh rekomendasi atau ingin mendiskusikan anggaran?
+                <a
+                    href={waLink}
+                    target="_blank"
+                    rel="noopener"
+                    data-cta="services_whatsapp"
+                    data-cta-location="services_section"
+                    class="text-accent font-bold hover:underline ml-1 group inline-flex items-center gap-1"
+                >
+                    Hubungi kami via WhatsApp
+                    <span class="group-hover:translate-x-1 transition-transform">→</span>
+                </a>
+            </p>
+        </div>
+    </div>
+</section>
+
+<style>
+    /* Filter tabs: status aktif dari radio :checked (NOL JS) */
+    .tab-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        flex: 1;
+        padding: 8px 16px;
+        border-radius: 9999px;
+        font-size: 12px;
+        font-weight: 700;
+        color: #6b7280;
+        cursor: pointer;
+        transition: background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
+        -webkit-tap-highlight-color: transparent;
+    }
+    @media (min-width: 768px) {
+        .tab-btn { font-size: 14px; }
+    }
+    .tab-btn:active { transform: scale(0.97); }
+    .tab-count { font-size: 10px; font-weight: 800; color: #6b7280; }
+    .svc-filter input:checked + .tab-btn {
+        background: #0f1e3d;
+        color: #fff;
+        box-shadow: 0 4px 12px rgba(15, 30, 61, 0.25);
+    }
+    .svc-filter input:checked + .tab-btn .tab-count { color: #f59e0b; }
+    .svc-filter input:focus-visible + .tab-btn {
+        outline: 2px solid #f59e0b;
+        outline-offset: 2px;
+    }
+    /* Filter: sembunyikan kartu di luar kategori aktif (tetap di HTML/DOM) */
+    .svc-filter:has(#svcf-ads:checked) .svc-card:not([data-cat="ads"]),
+    .svc-filter:has(#svcf-social:checked) .svc-card:not([data-cat="social"]),
+    .svc-filter:has(#svcf-web:checked) .svc-card:not([data-cat="web"]) {
+        display: none;
+    }
+
+    .svc-card {
+        transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+                    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+                    box-shadow 0.3s ease,
+                    border-color 0.3s ease;
+    }
+    .svc-card:hover .svc-icon { background: #f59e0b; color: #0f1e3d; transform: rotate(-4deg); }
+    .svc-card:hover .svc-arrow { background: #f59e0b; color: #0f1e3d; transform: translate(2px, -2px); }
+
+    /* mini-mock bands (ilustrasi ala hero, dekoratif) */
+    .mock {
+        position: relative;
+        height: 64px;
+        border-radius: 12px;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        padding: 0 12px;
+        gap: 10px;
+    }
+    .mock-ads { background: linear-gradient(135deg, rgba(245, 158, 11, 0.1), rgba(245, 158, 11, 0.03)); border: 1px solid rgba(245, 158, 11, 0.18); }
+    .mock-web { background: rgba(15, 30, 61, 0.04); border: 1px solid rgba(15, 30, 61, 0.08); }
+    .mock-social { background: linear-gradient(135deg, rgba(14, 165, 233, 0.1), rgba(245, 158, 11, 0.08)); border: 1px solid rgba(14, 165, 233, 0.18); }
+
+    .mock-bars { display: flex; align-items: flex-end; gap: 4px; height: 36px; flex: 1; }
+    .mock-bars span {
+        flex: 1;
+        max-width: 14px;
+        height: var(--h);
+        border-radius: 3px 3px 1px 1px;
+        background: linear-gradient(to top, rgba(245, 158, 11, 0.55), #f59e0b);
+        transform: scaleY(0);
+        transform-origin: bottom;
+    }
+    .revealed .mock-bars span { animation: mock-bar 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; animation-delay: var(--d); }
+    @keyframes mock-bar { to { transform: scaleY(1); } }
+    .mock-pill {
+        font-size: 10px;
+        font-weight: 800;
+        color: #0f1e3d;
+        background: #f59e0b;
+        border-radius: 9999px;
+        padding: 3px 8px;
+        line-height: 1;
+        flex-shrink: 0;
+    }
+
+    .mock-dots { display: flex; gap: 4px; flex-shrink: 0; }
+    .mock-dots i { width: 7px; height: 7px; border-radius: 9999px; background: rgba(15, 30, 61, 0.18); }
+    .mock-dots i:first-child { background: rgba(239, 68, 68, 0.55); }
+    .mock-url { flex: 1; height: 14px; border-radius: 9999px; background: rgba(15, 30, 61, 0.07); }
+    .mock-lines { display: flex; flex-direction: column; gap: 4px; flex: 1.4; }
+    .mock-lines i { display: block; height: 6px; border-radius: 9999px; background: linear-gradient(90deg, rgba(15,30,61,0.16), rgba(15,30,61,0.06)); }
+    .mock-cursor {
+        width: 8px; height: 8px; border-radius: 9999px;
+        background: #f59e0b; flex-shrink: 0;
+        animation: mock-ping 1.8s ease-in-out infinite;
+    }
+    @keyframes mock-ping {
+        0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.5); }
+        50% { box-shadow: 0 0 0 6px rgba(245, 158, 11, 0); }
+    }
+
+    .mock-play {
+        width: 30px; height: 30px; border-radius: 9999px;
+        background: #0f1e3d; color: #fff;
+        display: flex; align-items: center; justify-content: center;
+        flex-shrink: 0;
+    }
+    .mock-eq { display: flex; align-items: flex-end; gap: 3px; height: 26px; flex: 1; }
+    .mock-eq i {
+        width: 5px; border-radius: 3px;
+        background: linear-gradient(to top, #0ea5e9, #f59e0b);
+        animation: mock-eq 1.1s ease-in-out infinite;
+        animation-delay: var(--d);
+        height: 40%;
+    }
+    @keyframes mock-eq {
+        0%, 100% { height: 30%; }
+        50% { height: 100%; }
+    }
+    .mock-live {
+        display: inline-flex; align-items: center; gap: 4px;
+        font-size: 9px; font-weight: 800; letter-spacing: 0.08em;
+        color: #0f1e3d; background: rgba(255, 255, 255, 0.7);
+        border-radius: 9999px; padding: 3px 8px; flex-shrink: 0;
+    }
+    .mock-live i { width: 6px; height: 6px; border-radius: 9999px; background: #ef4444; animation: mock-ping 1.6s ease-in-out infinite; }
+
+    @media (prefers-reduced-motion: reduce) {
+        .revealed .mock-bars span { animation: none; transform: none; }
+        .mock-cursor, .mock-eq i, .mock-live i { animation: none; }
+    }
+</style>

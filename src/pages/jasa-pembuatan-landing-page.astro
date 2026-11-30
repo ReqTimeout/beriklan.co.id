@@ -3,16 +3,15 @@ import Layout from '../layouts/Layout.astro';
 
 import Navbar from '../components/Navbar.svelte';
 import StickyCTA from '../components/StickyCTA.svelte';
-import SiteBuilderMock from '../components/SiteBuilderMock.svelte';
-import PricingCards from '../components/PricingCards.svelte';
+import SiteBuilderMock from '../components/SiteBuilderMock.astro';
+import PricingCards from '../components/PricingCards.astro';
 import FaqAccordion from '../components/FaqAccordion.svelte';
 import PAASection from '../components/PAASection.astro';
-import LocalSchema from '../components/LocalSchema.astro';
 import RelatedServices from '../components/RelatedServices.svelte';
 import FeatureGrid from '../components/FeatureGrid.svelte';
 import StepGrid from '../components/StepGrid.svelte';
 import StatsBand from '../components/StatsBand.astro';
-import ComparisonTable from '../components/ComparisonTable.astro';
+import LocalSchema from '../components/LocalSchema.astro';
 import AuthorBio from '../components/AuthorBio.astro';
 import Footer from '../components/Footer.svelte';
 import relatedMap from '../data/related-services.json';
@@ -20,54 +19,93 @@ import { MessageCircle, ArrowRight, Target, Sparkles, Repeat, MapPin, Database, 
 
 const SERVICE_SLUG = 'jasa-pembuatan-landing-page';
 const SERVICE_NAME = 'Jasa Landing Page';
-const waLink = "https://wa.me/62811919328?text=Halo%20Beriklan%2C%20saya%20tertarik%20dengan%20paket%20promo%20Landing%20Page%20%2B%20Google%20Ads.%20Mohon%20info%20lebih%20lanjut.";
+const waLink = "https://wa.me/62811919328?text=Halo%20Beriklan%2C%20saya%20tertarik%20dengan%20Jasa%20Landing%20Page.%20Mau%20konsultasi%20awal.";
 
-const tiers = [
+const tiers: {
+    name: string;
+    priceLabel: string;
+    priceMode?: 'fixed' | 'quote' | 'range';
+    duration?: string;
+    tagline?: string;
+    features: string[];
+    priceNote?: string;
+    disclaimer?: string;
+    highlight?: boolean;
+}[] = [
     {
-        name: 'Landing Page + Google Ads',
-        priceLabel: '1.999.000',
-        duration: '1 LP + 1 bulan iklan',
-        tagline: 'Paket promo all-in-one untuk Anda yang ingin langsung dapat leads dari internet.',
+        name: 'Landing Page',
+        priceLabel: '2.000.000',
+        priceMode: 'fixed',
+        duration: '7–14 hari kerja',
+        tagline: 'Satu landing page siap terima traffic iklan — tanpa bundel budget.',
         features: [
-            '1 Landing Page profesional (desain custom)',
-            'Copywriting yang teruji konversi',
-            'Form kontak / WhatsApp integration',
-            '1 bulan Google Ads (budget harian Rp 50.000)',
-            'Setup conversion tracking',
-            'Riset kata kunci + analisis kompetitor',
-            'Tracking & analisis performa',
-            'Akses penuh ke akun Google Ads',
+            'Copywriting konversi',
+            'Form + tombol WhatsApp',
+            'Mobile-first + pixel tracking',
+            'Hak pakai selamanya',
         ],
-        priceNote: 'sudah termasuk 1 bulan ad spend Rp 1,5jt',
-        disclaimer: 'Paket khusus promo. Berlaku untuk periode terbatas.',
+        priceNote: 'Budget iklan untuk traffic terpisah — lihat retainer ads kami.',
+        disclaimer: 'Sekali bayar. Hak pakai selamanya.',
         highlight: true,
+    },
+    {
+        name: 'Funnel Multi-Page',
+        priceLabel: 'Harga berdasarkan kebutuhan',
+        priceMode: 'quote',
+        duration: '14–21 hari kerja',
+        tagline: 'Multi-page funnel untuk nurture prospek hingga konversi.',
+        features: [
+            '3-5 halaman funnel (landing + thank you + upsell)',
+            'Wireframe + design semua halaman',
+            'Copywriting per halaman dengan logic',
+            'A/B testing infrastructure',
+            'Heatmap + analytics setup',
+            '2x revisi included',
+        ],
+        priceNote: 'Harga final disesuaikan setelah scope, fitur, dan kebutuhan integrasi disepakati.',
+        disclaimer: 'Sekali bayar.',
+    },
+    {
+        name: 'Custom Web App',
+        priceLabel: 'Harga berdasarkan kebutuhan',
+        priceMode: 'quote',
+        duration: '21–60 hari kerja',
+        tagline: 'Custom web app / e-commerce untuk requirement spesifik.',
+        features: [
+            'Architecture planning',
+            'Custom UI/UX design',
+            'Backend development',
+            'Payment gateway integration (jika e-commerce)',
+            'Full testing + QA',
+            '3x revisi included',
+        ],
+        priceNote: 'Harga final disesuaikan setelah scope, fitur, dan kebutuhan integrasi disepakati.',
+        disclaimer: 'Term-based.',
     },
 ];
 
 const features = [
-    { iconName: 'Sparkles', title: 'Copywriting Teruji', desc: 'Headline, sub-headline, dan CTA yang dirancang untuk konversi. Copy yang sama pentingnya dengan desain.' },
-    { iconName: 'Eye', title: 'Desain Conversion-Focused', desc: 'Setiap elemen mengarahkan visitor ke action: WhatsApp button, form kontak, atau telepon.' },
-    { iconName: 'Search', title: 'Riset Kata Kunci', desc: 'Analisis kata kunci Google yang relevan: volume pencarian, kompetisi, dan intent di baliknya.' },
-    { iconName: 'Target', title: 'Targeting Google Ads', desc: 'Penargetan berdasarkan lokasi, waktu, device, dan audience yang sesuai dengan bisnis Anda.' },
-    { iconName: 'BarChart3', title: 'Tracking & Analisis', desc: 'Conversion tracking ter-setup dari hari pertama. Anda melihat: kata kunci mana yang mendatangkan leads.' },
-    { iconName: 'TrendingUp', title: 'Optimasi Berkelanjutan', desc: 'Selama 1 bulan, kami optimasi keyword, copy, dan bidding strategy untuk hasil terbaik.' },
+    { iconName: 'Sparkles', title: 'Copywriting Konversi', desc: 'Headline, benefit, dan CTA disusun untuk satu objective bisnis yang jelas.' },
+    { iconName: 'Smartphone', title: 'Mobile-First', desc: 'Layout dioptimalkan untuk pengunjung mobile sejak tahap desain, bukan sebagai tambahan.' },
+    { iconName: 'MessageCircle', title: 'Form & WhatsApp', desc: 'Form kontak dan tombol WhatsApp memudahkan prospek melakukan langkah berikutnya.' },
+    { iconName: 'BarChart3', title: 'Pixel & Event Tracking', desc: 'Meta Pixel, Google Tag Manager, Google Analytics 4, dan event CTA dikonfigurasi.' },
+    { iconName: 'Zap', title: 'QA Sebelum Handover', desc: 'Form, tampilan mobile, dan tracking diperiksa sebelum landing page digunakan.' },
+    { iconName: 'Lock', title: 'Hak Pakai Selamanya', desc: 'Anda memperoleh akses dan hak pakai landing page setelah pembayaran selesai.' },
 ];
 
 const steps = [
-    { num: '01', tag: 'HARI 1-2', title: 'Brief & Riset', desc: 'Diskusi 30 menit untuk menggali produk, target market, dan layanan Anda. Kami riset kata kunci Google yang relevan.' },
-    { num: '02', tag: 'HARI 3-5', title: 'Desain & Copywriting', desc: 'Tim kami desain landing page dan撰写 copywriting yang relevan untuk setiap section. Anda approve konsep dan hasil akhir.' },
-    { num: '03', tag: 'HARI 6-7', title: 'Launch Landing Page', desc: 'Landing page live dengan domain aktif, SSL, dan tracking ter-setup. Conversion tracking siap menerima data dari hari pertama.' },
-    { num: '04', tag: 'MINGGU 2+', title: 'Launch Google Ads', desc: 'Google Ads tayang dengan targeting yang sudah disesuaikan. Selama 1 bulan, kami monitor performa dan optimasi keyword untuk hasil terbaik.' },
+    { num: '01', tag: 'HARI 1-2', title: 'Brief & Research', desc: 'Diskusi objective, target audience, dan unique selling proposition Anda.' },
+    { num: '02', tag: 'HARI 3-5', title: 'Wireframe & Copy', desc: 'Layout dirancang, copy disusun. Anda melihat mockup sebelum design final.' },
+    { num: '03', tag: 'HARI 6-9', title: 'Design & Build', desc: 'Visual high-fidelity + form WhatsApp + integrasi tracking.' },
+    { num: '04', tag: 'HARI 10+', title: 'QA & Handover', desc: 'Kami memeriksa form, tampilan mobile, dan tracking, meluncurkan landing page, lalu menyerahkan akses serta laporan konfigurasi.' },
 ];
 
 const faqs = [
-    { q: 'Apa yang sudah termasuk dalam paket Rp 1.999.000 ini?', a: 'Paket ini all-in-one: 1 landing page profesional (desain custom + copywriting), form kontak / integrasi WhatsApp, 1 bulan Google Ads (budget harian Rp 50.000, total Rp 1,5 juta), conversion tracking, riset kata kunci, dan akses penuh ke akun Google Ads Anda.' },
-    { q: 'Apa yang perlu saya siapkan untuk paket ini?', a: 'Materi produk Anda (foto, deskripsi singkat, benefit utama), akses ke akun Google Ads jika sudah ada (kalau belum, kami buat dari awal). Sisanya kami yang urus.' },
-    { q: 'Berapa lama sampai landing page dan Google Ads live?', a: 'Landing page live dalam 7 hari setelah brief. Google Ads mulai tayang setelahnya — umumnya minggu ke-2. Jadi total sekitar 10-14 hari sampai iklan tayang.' },
-    { q: 'Bagaimana jika landing page saya butuh revisi?', a: 'Kami sediakan 2-3x ronde revisi untuk desain dan copy. Setelah approve dan live, revisi besar akan dikenakan biaya tambahan. Revisi minor (typo, warna, detail kecil) gratis.' },
-    { q: 'Apakah ada kontrak minimum?', a: 'Paket promo ini tidak ada kontrak. Setelah 1 bulan, Anda bebas: lanjut dengan paket Google Ads bulanan (mulai Rp 1,75jt/bln), atau berhenti. Tidak ada pinalti.' },
-    { q: 'Setelah 1 bulan, bagaimana jika saya ingin lanjut?', a: 'Anda bisa lanjut ke paket Google Ads bulanan Standart (Rp 3,75jt/bln) untuk pengelolaan iklan jangka panjang, atau paket Business (Rp 6jt/bln) untuk iklan + maintenance landing page sekaligus.' },
-    { q: 'Bagaimana laporan yang diberikan?', a: 'Laporan mingguan: jumlah visitor landing page, kata kunci yang mendatangkan klik, jumlah chat WhatsApp yang masuk, dan rekomendasi iterasi untuk minggu depan. Formatnya satu halaman, bahasa yang mudah dipahami.' },
+    { q: 'Apa bedanya landing page dengan website biasa?', a: 'Landing page fokus 1 objectif (lead/sale) tanpa distraksi menu/navigasi. Konversi rate biasanya 3-5× lebih tinggi dari website umum.' },
+    { q: 'Berapa biaya?', a: 'Landing page Rp 2.000.000 sekali bayar (7–14 hari: copywriting, form WhatsApp, mobile-first, pixel tracking; hak pakai selamanya). Funnel Multi-Page dan Custom Web App: Harga berdasarkan kebutuhan. Harga final disesuaikan setelah scope, fitur, dan kebutuhan integrasi disepakati. Budget iklan untuk mendatangkan traffic terpisah.' },
+    { q: 'Berapa lama pengerjaan?', a: 'Landing page 7–14 hari kerja. Funnel Multi-Page 14–21 hari kerja dan Custom Web App 21–60 hari kerja setelah scope disepakati.' },
+    { q: 'Apakah include copywriting?', a: 'Ya. Kami riset pain point, benefit, dan objection handling. Copywriting persuasif mengikuti best practice direct response.' },
+    { q: 'Tracking dan analytics?', a: 'Include Meta Pixel, Google Tag Manager, Google Analytics 4, dan event tracking button/CTA. Kami memverifikasi event dan menyerahkan laporan konfigurasi tracking saat landing page siap digunakan.' },
 ];
 
 const relatedItems = (relatedMap.services['jasa-pembuatan-landing-page'] || []).map(item => ({
@@ -79,33 +117,19 @@ const relatedItems = (relatedMap.services['jasa-pembuatan-landing-page'] || []).
 import ServiceArticleLinks from '../components/ServiceArticleLinks.astro';
 ---
 
-<Layout title="Landing Page + Google Ads Bundle — Beriklan" description="Paket promo eksklusif: 1 landing page profesional + 1 bulan Google Ads. Copywriting persuasif, form integrasi, tracking analytics — siap generate leads dari hari pertama. Limited slot per bulan." canonical="https://beriklan.co.id/jasa-pembuatan-landing-page/"
-    breadcrumb={[
-        { name: "Beranda", url: "https://www.beriklan.co.id/" },
-        { name: "Jasa Pembuatan Landing Page", url: "https://www.beriklan.co.id/jasa-pembuatan-landing-page/" }
-    ]}
-    service={{
-        name: "Jasa Pembuatan Landing Page",
-        description: "Jasa pembuatan landing page profesional dari Beriklan.co.id. Tim bersertifikat, strategi terukur, laporan mingguan, dan optimasi rutin untuk UMKM & bisnis menengah di Indonesia.",
-        url: "https://www.beriklan.co.id/jasa-pembuatan-landing-page/",
-        priceRange: "Rp 1.000.000 - Rp 1.500.000",
-        serviceType: "Landing Page",
-        areaServed: "Indonesia",
-        provider: { name: "Beriklan.co.id", url: "https://www.beriklan.co.id" }
-    }}
-    howTo={{
-        name: "Cara Membuat Landing Page",
-        description: "Proses pembuatan landing page oleh tim Beriklan — dari brief riset hingga optimasi berkelanjutan, selama 4 tahap terstruktur.",
-        steps: steps.map(s => ({ name: s.title, text: `${s.tag}: ${s.desc}` }))
-    }}
+<Layout
+    title="Jasa Pembuatan Landing Page Konversi | Beriklan"
+    description="Jasa pembuatan landing page Rp 2.000.000 sekali bayar, pengerjaan 7–14 hari kerja. Include copywriting, form WhatsApp, mobile-first, pixel tracking, dan hak pakai selamanya."
+    canonical="https://beriklan.co.id/jasa-pembuatan-landing-page/"
 >>
 
     <Navbar client:only="svelte" />
     <StickyCTA client:only="svelte" />
 
     <!-- ====================== HERO ====================== -->
-    <header class="hero relative pt-28 md:pt-44 pb-16 md:pb-24 overflow-hidden bg-gradient-to-br from-white via-soft to-beige">
+    <header data-theme="midnight" class="hero bk-hero relative pt-24 md:pt-44 pb-12 md:pb-24 overflow-hidden">
         <div class="absolute inset-0 opacity-[0.4] pointer-events-none hero-grid"></div>
+        <div class="bk-hero-glow" aria-hidden="true"></div>
         <div class="abs-blob abs-blob-1"></div>
         <div class="abs-blob abs-blob-2"></div>
 
@@ -115,46 +139,46 @@ import ServiceArticleLinks from '../components/ServiceArticleLinks.astro';
 
         <div class="container mx-auto px-6 grid lg:grid-cols-2 gap-12 lg:gap-16 items-center relative z-10">
             <div class="space-y-7 text-center lg:text-left">
-                <div class="hero-eyebrow inline-flex items-center gap-2 px-4 py-2 bg-white border border-gray-200 text-ink font-semibold rounded-full text-xs tracking-wider uppercase shadow-sm">
+                <div class="hero-eyebrow inline-flex items-center gap-2 font-semibold text-xs tracking-wider uppercase">
                     <span class="relative flex h-2 w-2">
                         <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75"></span>
                         <span class="relative inline-flex rounded-full h-2 w-2 bg-accent"></span>
                     </span>
-                    <span class="opacity-0 anim-fade-in">Landing Page + Google Ads · Paket Konversi</span>
+                    <span class="opacity-0 anim-fade-in">Jasa Pembuatan Landing Page · Konversi · Sekali Bayar</span>
                 </div>
 
                 <h1 class="hero-h1 font-display font-extrabold text-4xl md:text-5xl lg:text-[2.6rem] xl:text-[2.9rem] text-ink leading-[1.05] tracking-tight">
-                    <span class="anim-fade-up">Landing Page + Google Ads</span><br/>
-                    <span class="anim-fade-up text-transparent bg-clip-text bg-gradient-to-r from-primary-2 to-accent" style="animation-delay: 80ms;">Langsung Dapat Leads</span><br/>
-                    <span class="anim-fade-up" style="animation-delay: 160ms;">dari Hari Pertama.</span>
+                    <span class="anim-fade-up">Jasa Pembuatan Landing Page</span><br/>
+                    <span class="anim-fade-up bk-hl" style="animation-delay: 80ms;">yang Siap Menerima</span><br/>
+                    <span class="anim-fade-up" style="animation-delay: 160ms;">Traffic Iklan.</span>
                 </h1>
 
                 <p class="hero-sub text-base md:text-lg text-muted leading-relaxed max-w-xl mx-auto lg:mx-0 anim-fade-up" style="animation-delay: 240ms;">
-                    Paket promo khusus untuk Anda yang ingin langsung mendatangkan pelanggan lewat internet: 1 landing page profesional + 1 bulan Google Ads. Kami yang bangun halaman, tulis copy, jalankan iklan — Anda tinggal terima leads.
+                    Tim Beriklan membangun landing page dengan copywriting, form WhatsApp, implementasi mobile-first, dan tracking. Sekali bayar dengan hak pakai selamanya; budget iklan untuk traffic dihitung terpisah.
                 </p>
 
                 <div class="hero-ctas flex flex-col sm:flex-row gap-3 justify-center lg:justify-start pt-2 anim-fade-up" style="animation-delay: 320ms;">
-                    <a href={waLink} target="_blank" rel="noopener" class="group relative inline-flex items-center justify-center gap-2 bg-ink text-white px-7 py-4 rounded-full font-bold shadow-lg hover:shadow-pop overflow-hidden btn-shine">
+                    <a href={waLink} target="_blank" rel="noopener" class="group relative inline-flex items-center justify-center gap-2 px-7 py-4 font-bold overflow-hidden btn-shine">
                         <span class="relative z-10 flex items-center gap-2">
                             Diskusi via WhatsApp
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 group-hover:translate-x-1 group-hover:rotate-12 transition" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                         </span>
                     </a>
-                    <a href="#pricing" class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full font-bold text-ink border border-gray-200 bg-white hover:border-ink hover:-translate-y-0.5 transition-all">
+                    <a href="#pricing" class="inline-flex items-center justify-center gap-2 px-7 py-4 font-bold transition-all">
                         Lihat Paket & Harga
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
                     </a>
                 </div>
 
-                <div class="hero-trust pt-6 border-t border-gray-200/60 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-3 text-xs md:text-sm reveal" style="transition-delay: 200ms;">
-                    <div class="flex items-center gap-2 trust-item"><span class="check-icon"></span><span class="text-muted"><strong class="text-ink">9 tahun</strong> mengelola campaign iklan</span></div>
-                    <div class="flex items-center gap-2 trust-item"><span class="check-icon"></span><span class="text-muted">Optimasi berbasis data, bukan tebakan</span></div>
-                    <div class="flex items-center gap-2 trust-item"><span class="check-icon"></span><span class="text-muted">Laporan <strong class="text-ink">setiap Senin</strong>, bahasa yang mudah dipahami</span></div>
+                <div class="hero-trust pt-6 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-3 text-xs md:text-sm reveal" style="transition-delay: 200ms;">
+                    <div class="flex items-center gap-2 trust-item"><span class="check-icon"></span><span><strong>9 tahun</strong> mengelola campaign iklan</span></div>
+                    <div class="flex items-center gap-2 trust-item"><span class="check-icon"></span><span>QA dan tracking diverifikasi sebelum handover</span></div>
+                    <div class="flex items-center gap-2 trust-item"><span class="check-icon"></span><span>Sekali bayar · hak pakai selamanya</span></div>
                 </div>
             </div>
 
             <div class="relative flex justify-center lg:justify-end anim-fade-up" style="animation-delay: 400ms;">
-                <SiteBuilderMock client:only="svelte" />
+                <SiteBuilderMock variant="landing" />
             </div>
         </div>
     </header>
@@ -181,55 +205,55 @@ import ServiceArticleLinks from '../components/ServiceArticleLinks.astro';
     <StatsBand />
 
     <!-- ====================== WHY FACEBOOK ADS ====================== -->
-    <section class="py-20 md:py-28 bg-white relative overflow-hidden">
+    <section class="py-12 md:py-28 bg-white relative overflow-hidden">
         <div class="container mx-auto px-6">
             <div class="text-center max-w-2xl mx-auto mb-12 reveal">
                 <p class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-accent">
                     <span class="w-8 h-px bg-accent"></span>
-                    Kenapa Paket Ini
+                    Kenapa Landing Page
                     <span class="w-8 h-px bg-accent"></span>
                 </p>
                 <h2 class="font-display font-extrabold text-3xl md:text-5xl text-ink leading-[1.1] tracking-tight mt-3">
-                    Bukan sekadar landing page dan iklan,<br/>
-                    <span class="text-accent">tapi sistem yang menghasilkan leads dari hari pertama.</span>
+                    Bukan sekadar halaman promosi,<br/>
+                    <span class="text-accent">tapi aset konversi yang Anda miliki.</span>
                 </h2>
                 <p class="mt-4 text-muted max-w-xl mx-auto text-base leading-relaxed">
-                    Paket ini dirancang untuk satu outcome spesifik: leads masuk ke WhatsApp atau kontak Anda. Landing page yang conversion-focused, copy yang teruji, plus Google Ads yang sudah tertarget dengan riset kata kunci. Tidak perlu pusing setup teknis — tim kami yang urus semuanya.
+                    Landing page dirancang untuk satu objective bisnis: copywriting yang jelas, form WhatsApp, implementasi mobile-first, dan tracking yang siap mengukur interaksi prospek.
                 </p>
             </div>
 
             <div class="grid md:grid-cols-3 gap-5 max-w-5xl mx-auto reveal-stagger">
                 <div class="why-card group">
                     <div class="why-icon">⚡</div>
-                    <h3 class="why-title">Cepat & Conversion-Ready</h3>
-                    <p class="why-desc">Landing page dioptimasi untuk kecepatan dan konversi. Copywriting teruji, CTA yang jelas, dan form yang sederhana untuk visitor yang siap berkonsultasi.</p>
+                    <h3 class="why-title">Copywriting yang Fokus</h3>
+                    <p class="why-desc">Pesan utama, benefit, dan CTA disusun untuk objective bisnis Anda, bukan template generik.</p>
                 </div>
                 <div class="why-card group" style="animation-delay: 100ms;">
                     <div class="why-icon">🔍</div>
-                    <h3 class="why-title">Target Google Ads</h3>
-                    <p class="why-desc">Google Ads menjangkau orang yang sedang aktif mencari — intent-nya sudah tinggi. Kami riset kata kunci dan atur targeting yang relevan dengan bisnis Anda.</p>
+                    <h3 class="why-title">Mobile-First</h3>
+                    <p class="why-desc">Sebagian besar traffic digital berasal dari mobile. Layout, form, dan CTA dirancang untuk pengalaman tersebut.</p>
                 </div>
                 <div class="why-card group" style="animation-delay: 200ms;">
                     <div class="why-icon">📊</div>
-                    <h3 class="why-title">Tracking Lengkap</h3>
-                    <p class="why-desc">Conversion tracking ter-setup dari hari pertama. Anda dapat melihat: kata kunci mana yang menghasilkan leads, dan berapa biaya per lead yang Anda dapatkan.</p>
+                    <h3 class="why-title">Tracking & QA</h3>
+                    <p class="why-desc">Event button/CTA dikonfigurasi dan diperiksa. Anda menerima laporan konfigurasi tracking saat handover.</p>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- ====================== FEATURES GRID ====================== -->
-    <section id="fitur" class="py-20 md:py-28 bg-soft relative overflow-hidden">
+    <section id="fitur" class="py-12 md:py-28 bg-soft relative overflow-hidden">
         <div class="container mx-auto px-6">
             <div class="text-center max-w-2xl mx-auto mb-12 reveal">
                 <p class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-accent">
                     <span class="w-8 h-px bg-accent"></span>
-                    6 Kemampuan Targeting
+                    6 Elemen Landing Page
                     <span class="w-8 h-px bg-accent"></span>
                 </p>
                 <h2 class="font-display font-extrabold text-3xl md:text-5xl text-ink leading-[1.1] tracking-tight mt-3">
-                    Fitur yang kami optimalkan<br/>
-                    <span class="text-accent">di setiap campaign.</span>
+                    Dirancang untuk satu tujuan:<br/>
+                    <span class="text-accent">mengubah visitor menjadi prospek.</span>
                 </h2>
             </div>
 
@@ -238,7 +262,7 @@ import ServiceArticleLinks from '../components/ServiceArticleLinks.astro';
     </section>
 
     <!-- ====================== HOW IT WORKS ====================== -->
-    <section class="py-20 md:py-28 bg-white relative overflow-hidden">
+    <section class="py-12 md:py-28 bg-white relative overflow-hidden">
         <div class="absolute inset-0 opacity-30 pointer-events-none" style="background-image: radial-gradient(circle at 2px 2px, rgba(15,30,61,0.05) 1px, transparent 0); background-size: 32px 32px;"></div>
 
         <div class="container mx-auto px-6 relative">
@@ -250,7 +274,7 @@ import ServiceArticleLinks from '../components/ServiceArticleLinks.astro';
                 </p>
                 <h2 class="font-display font-extrabold text-3xl md:text-5xl text-ink leading-[1.1] tracking-tight mt-3">
                     Empat langkah dari brief<br/>
-                    <span class="text-accent">menuju iklan yang tayang optimal.</span>
+                    <span class="text-accent">menuju landing page siap digunakan.</span>
                 </h2>
             </div>
 
@@ -259,7 +283,7 @@ import ServiceArticleLinks from '../components/ServiceArticleLinks.astro';
     </section>
 
     <!-- ====================== PRICING ====================== -->
-    <section id="pricing" class="py-20 md:py-28 bg-gradient-to-br from-soft via-white to-beige relative overflow-hidden">
+    <section id="pricing" class="py-12 md:py-28 bg-gradient-to-br from-soft via-white to-beige relative overflow-hidden">
         <div class="abs-blob abs-blob-3"></div>
         <div class="container mx-auto px-6 relative">
             <div class="text-center max-w-2xl mx-auto mb-12 reveal">
@@ -269,15 +293,15 @@ import ServiceArticleLinks from '../components/ServiceArticleLinks.astro';
                     <span class="w-8 h-px bg-accent"></span>
                 </p>
                 <h2 class="font-display font-extrabold text-3xl md:text-5xl text-ink leading-[1.1] tracking-tight mt-3">
-                    Dua paket, disesuaikan dengan<br/>
-                    <span class="text-accent">tujuan bisnis Anda.</span>
+                    Tiga format, disesuaikan dengan<br/>
+                    <span class="text-accent">kebutuhan bisnis Anda.</span>
                 </h2>
                 <p class="mt-4 text-muted max-w-xl mx-auto text-base leading-relaxed">
-                    Pilih paket sesuai objective campaign: Standart untuk jangkauan rutin, Business untuk skala lebih besar dengan remarketing aktif.
+                    Landing Page dikerjakan sekali bayar. Funnel Multi-Page dan Custom Web App dihitung berdasarkan scope, fitur, dan kebutuhan integrasi. Budget iklan untuk mendatangkan traffic dihitung terpisah.
                 </p>
             </div>
 
-            <PricingCards tiers={tiers} pageSlug="Landing Page + Google Ads" highlightIndex={0} columns={1} client:only="svelte" />
+            <PricingCards tiers={tiers} pageSlug={SERVICE_NAME} highlightIndex={0} columns={3} />
 
             <div class="mt-10 max-w-2xl mx-auto reveal">
                 <div class="bg-white rounded-2xl border border-gray-100 p-5 md:p-6 shadow-soft">
@@ -287,7 +311,7 @@ import ServiceArticleLinks from '../components/ServiceArticleLinks.astro';
                         </div>
                         <div>
                             <p class="font-display font-bold text-base text-ink mb-1">Tidak yakin paket mana yang sesuai?</p>
-                            <p class="text-sm text-muted leading-relaxed">Hubungi kami untuk konsultasi via WhatsApp. Kami bantu pilih paket yang paling cocok dengan budget iklan dan objective campaign Anda.</p>
+                            <p class="text-sm text-muted leading-relaxed">Hubungi kami untuk konsultasi via WhatsApp. Kami bantu pilih paket yang paling cocok dengan scope, fitur, dan objective bisnis Anda.</p>
                             <a href={waLink} target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 mt-3 text-sm font-bold text-accent hover:text-ink transition-colors group">
                                 Konsultasi via WhatsApp
                                 <ArrowRight class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
@@ -299,11 +323,8 @@ import ServiceArticleLinks from '../components/ServiceArticleLinks.astro';
         </div>
     </section>
 
-    <!-- ====================== COMPARISON TABLE ====================== -->
-    <ComparisonTable serviceName="Landing Page" />
-
     <!-- ====================== STATS / TRUST ====================== -->
-    <section class="py-20 md:py-28 bg-ink text-white relative overflow-hidden">
+    <section class="py-12 md:py-28 bg-ink text-white relative overflow-hidden">
         <div class="abs-radaial-1"></div>
         <div class="stat-orb stat-orb-1"></div>
         <div class="stat-orb stat-orb-2"></div>
@@ -327,81 +348,25 @@ import ServiceArticleLinks from '../components/ServiceArticleLinks.astro';
             <div class="grid md:grid-cols-3 gap-5 max-w-5xl mx-auto reveal-stagger">
                 <div class="trust-item-dark">
                     <div class="trust-icon-dark">🔒</div>
-                    <h3 class="trust-title-dark">Akses penuh ke akun Anda</h3>
-                    <p class="trust-desc-dark">Seluruh akun Meta Ads tetap di bawah kendali Anda. Bila sewaktu-waktu dibutuhkan, seluruh data historis dan konfigurasi berpindah tanpa hambatan.</p>
+                    <h3 class="trust-title-dark">Akses penuh ke aset digital Anda</h3>
+                    <p class="trust-desc-dark">Anda memperoleh akses ke landing page dan konfigurasi tracking sehingga dapat mengelola aset digital bisnis Anda.</p>
                 </div>
                 <div class="trust-item-dark" style="animation-delay: 120ms;">
                     <div class="trust-icon-dark">📊</div>
-                    <h3 class="trust-title-dark">Laporan setiap Senin pagi</h3>
-                    <p class="trust-desc-dark">Disusun dalam satu halaman dengan bahasa yang mudah dipahami. Bukan sekadar deretan CPM-CTR-CPC — Anda mendapat kejelasan: mana yang berjalan optimal, dan mana yang perlu disesuaikan.</p>
+                    <h3 class="trust-title-dark">QA & Handover</h3>
+                    <p class="trust-desc-dark">Kami memeriksa form, tampilan mobile, dan tracking, lalu menyerahkan akses serta laporan konfigurasi saat landing page siap digunakan.</p>
                 </div>
                 <div class="trust-item-dark" style="animation-delay: 240ms;">
                     <div class="trust-icon-dark">🔄</div>
-                    <h3 class="trust-title-dark">Tanpa minimum contract</h3>
-                    <p class="trust-desc-dark">Sistem kerja bulanan. Anda bebas memutuskan untuk lanjut atau berhenti setiap saat — tidak ada kontrak 6-12 bulan yang lazim diterapkan oleh kebanyakan agency lain.</p>
+                    <h3 class="trust-title-dark">Tanpa kontrak berulang</h3>
+                    <p class="trust-desc-dark">Landing Page dikerjakan sekali bayar dengan hak pakai selamanya. Layanan pengelolaan iklan bersifat terpisah dan tanpa kontrak minimum.</p>
                 </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ====================== TESTIMONIALS ====================== -->
-    <section class="py-20 md:py-28 bg-white relative overflow-hidden">
-        <div class="container mx-auto px-6">
-            <div class="text-center max-w-2xl mx-auto mb-12 reveal">
-                <p class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-accent">
-                    <span class="w-8 h-px bg-accent"></span>
-                    Studi Kasus & Testimoni
-                    <span class="w-8 h-px bg-accent"></span>
-                </p>
-                <h2 class="font-display font-extrabold text-3xl md:text-5xl text-ink leading-[1.1] tracking-tight mt-3">
-                    Pengalaman mereka yang telah<br/>
-                    <span class="text-accent">bekerja sama dengan Tim Beriklan.</span>
-                </h2>
-            </div>
-
-            <div class="grid md:grid-cols-3 gap-5 max-w-6xl mx-auto reveal-stagger">
-                <article class="tst-card">
-                    <div class="tst-quote-mark">"</div>
-                    <p class="tst-body">ROAS kami meningkat dari 1.8x menjadi 4.5x dalam empat bulan. Yang paling kami apresiasi: laporan disusun dengan bahasa yang jelas dan setiap perubahan dapat kami pahami.</p>
-                    <div class="tst-author">
-                        <div class="tst-avatar bg-gradient-to-br from-amber-500 to-orange-500">🧴</div>
-                        <div>
-                            <p class="tst-name">Andini Pratiwi</p>
-                            <p class="tst-role">Owner · Brand Skincare, Bandung</p>
-                            <p class="tst-metric">ROAS 1.8x → 4.5x dalam 4 bulan</p>
-                        </div>
-                    </div>
-                </article>
-                <article class="tst-card" style="animation-delay: 100ms;">
-                    <div class="tst-quote-mark">"</div>
-                    <p class="tst-body">Setiap Senin pagi selalu ada laporan dalam bahasa yang mudah dipahami — bukan hanya deretan CPM dan CTR, tetapi apa yang perlu diubah dan mengapa.</p>
-                    <div class="tst-author">
-                        <div class="tst-avatar bg-gradient-to-br from-pink-500 to-rose-500">💆</div>
-                        <div>
-                            <p class="tst-name">Rizky Maulana</p>
-                            <p class="tst-role">Marketing Manager · Klinik Kecantikan, Jakarta</p>
-                            <p class="tst-metric">Lead konsisten 3x lipat dari bulan ke-2</p>
-                        </div>
-                    </div>
-                </article>
-                <article class="tst-card" style="animation-delay: 200ms;">
-                    <div class="tst-quote-mark">"</div>
-                    <p class="tst-body">Karakteristik funnel B2B berbeda signifikan dari FMCG. Beriklan memahami hal ini dan menyusun strategi yang relevan. Qualified leads naik 180% di Q3.</p>
-                    <div class="tst-author">
-                        <div class="tst-avatar bg-gradient-to-br from-blue-500 to-indigo-500">💼</div>
-                        <div>
-                            <p class="tst-name">Sarah Nathania</p>
-                            <p class="tst-role">Head of Growth · SaaS B2B, Jakarta</p>
-                            <p class="tst-metric">Qualified leads +180% di Q3 2025</p>
-                        </div>
-                    </div>
-                </article>
             </div>
         </div>
     </section>
 
     <!-- ====================== FAQ ====================== -->
-    <section id="faq" class="py-20 md:py-28 bg-soft relative overflow-hidden">
+    <section id="faq" class="py-12 md:py-28 bg-soft relative overflow-hidden">
         <svg class="absolute -left-12 top-16 w-40 h-40 opacity-40 hidden md:block" viewBox="0 0 100 100" aria-hidden="true">
             <defs>
                 <linearGradient id="faqGradFb" x1="0" x2="1" y1="0" y2="1">
@@ -440,7 +405,7 @@ import ServiceArticleLinks from '../components/ServiceArticleLinks.astro';
     <RelatedServices items={relatedItems} pillarHref="/jasa-pembuatan-landing-page/pilar/" pillarLabel="Panduan Lengkap Pembuatan Landing Page" client:visible />
 
     <!-- ====================== FINAL CTA ====================== -->
-    <section class="py-20 md:py-28 bg-gradient-to-br from-ink via-primary-2 to-ink text-white relative overflow-hidden">
+    <section class="py-12 md:py-28 bg-gradient-to-br from-ink via-primary-2 to-ink text-white relative overflow-hidden">
         <div class="absolute inset-0 pointer-events-none opacity-[0.08] cta-grid"></div>
         <div class="abs-radaial-2"></div>
 
@@ -458,7 +423,7 @@ import ServiceArticleLinks from '../components/ServiceArticleLinks.astro';
                     <span class="text-accent">dampaknya terasa di kuartal depan.</span>
                 </h2>
                 <p class="text-white/70 text-base md:text-lg leading-relaxed max-w-2xl mx-auto mb-8">
-                    Bukan sekadar landing page dan iklan. Kami bangun sistem yang menghasilkan leads dari hari pertama — agar setiap klik menjadi peluang pelanggan baru.
+                    Konsultasi via WhatsApp · tanpa kontrak minimum. Kami bantu pilih paket yang tepat untuk objective bisnis Anda.
                 </p>
                 <div class="flex flex-col sm:flex-row gap-3 justify-center">
                     <a href={waLink} target="_blank" rel="noopener" class="group inline-flex items-center justify-center gap-2 bg-accent text-ink px-8 py-4 rounded-full font-bold shadow-lg hover:shadow-pop transition-all btn-shine-accent">
@@ -471,7 +436,7 @@ import ServiceArticleLinks from '../components/ServiceArticleLinks.astro';
                         Lihat Paket & Harga
                     </a>
                 </div>
-                <p class="text-white/50 text-xs mt-6">Konsultasi via WhatsApp</p>
+                <p class="text-white/50 text-xs mt-6">Konsultasi via WhatsApp · tanpa kontrak minimum</p>
             </div>
         </div>
     </section>
@@ -480,6 +445,7 @@ import ServiceArticleLinks from '../components/ServiceArticleLinks.astro';
     <ServiceArticleLinks service="jasa-pembuatan-landing-page" serviceName="Landing Page" limit={8} />
 
     <Footer />
+
     <LocalSchema
         type="service-only"
         service={{

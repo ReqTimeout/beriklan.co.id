@@ -114,14 +114,14 @@
     });
 </script>
 
-<section id="audit" class="py-20 md:py-28 bg-gradient-to-br from-ink via-primary-2 to-ink text-white relative overflow-hidden">
+<section id="audit" class="py-12 md:py-28 bg-gradient-to-br from-ink via-primary-2 to-ink text-white relative overflow-hidden">
     <!-- Static radial accent (cheaper than animated blur orbs) -->
     <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(circle at 15% 25%, rgba(245, 158, 11, 0.12) 0%, transparent 40%), radial-gradient(circle at 85% 75%, rgba(14, 165, 233, 0.10) 0%, transparent 40%);"></div>
     <!-- Pattern -->
     <div class="absolute inset-0 opacity-[0.04] pointer-events-none" style="background-image: radial-gradient(circle at 2px 2px, white 1px, transparent 0); background-size: 32px 32px;"></div>
 
     <div class="container mx-auto px-6 relative">
-        <div class="text-center max-w-2xl mx-auto mb-10">
+        <div class="text-center max-w-2xl mx-auto mb-7 md:mb-10">
             <p class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-accent mb-4">
                 <span class="w-8 h-px bg-accent"></span>
                 AI Audit · 60 detik
@@ -135,7 +135,7 @@
         </div>
 
         <!-- Progress bar -->
-        <div class="max-w-3xl mx-auto mb-8">
+        <div class="max-w-3xl mx-auto mb-6 md:mb-8">
             <div class="flex items-center justify-between mb-2 text-xs text-white/60">
                 <span>Step {!done ? currentStep + 1 : questions.length} / {questions.length}</span>
                 <span>{Math.round(progress)}% selesai</span>
@@ -146,7 +146,7 @@
         </div>
 
         <!-- Card -->
-        <div class="max-w-3xl mx-auto bg-white/5 backdrop-blur-md border border-white/10 rounded-3xl p-6 md:p-10 min-h-[420px] flex flex-col">
+        <div class="max-w-3xl mx-auto bg-white/5 backdrop-blur-md border border-white/10 rounded-3xl p-4 md:p-10 min-h-[320px] md:min-h-[420px] flex flex-col">
 
             {#if !done}
                 {#key currentStep}
@@ -201,7 +201,8 @@
                         </div>
                         <p class="text-white/60 text-sm mb-2">Berdasarkan jawaban Anda, kami rekomendasikan:</p>
                         <h3 class="font-display font-extrabold text-4xl md:text-5xl text-accent mb-2">Paket {recommendation.pkg}</h3>
-                        <p class="text-white/70 text-sm">Estimasi biaya: <span class="font-bold text-white">Rp {recommendation.price}</span> / bulan</p>
+                        <p class="text-white/70 text-sm">Estimasi fee pengelolaan: <span class="font-bold text-white">Rp {recommendation.price}</span> / bulan</p>
+                        <p class="text-white/50 text-xs mt-1">Fee flat — budget iklan terpisah, dibayar langsung ke platform.</p>
                     </div>
 
                     <div class="bg-white/5 border border-white/10 rounded-2xl p-5 mb-6">

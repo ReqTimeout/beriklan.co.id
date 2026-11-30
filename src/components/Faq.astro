@@ -1,0 +1,92 @@
+---
+/* Faq.astro — SSR (pengganti Faq.svelte island, khusus homepage).
+ * Accordion native <details>/<summary> (NOL JS): jawaban selalu ada di HTML
+ * → cocok dengan schema FAQPage di index.astro (8 item, substansi identik).
+ * Buka-tutup smooth via grid-rows; ikon plus berputar saat open. */
+const faqs = [
+    {
+        q: 'Apakah fee sudah termasuk budget iklan?',
+        a: 'BELUM. Fee = biaya jasa pengelolaan. Budget iklan Anda bayar langsung ke platform di akun milik Anda sendiri — tanpa markup, tanpa biaya tersembunyi.'
+    },
+    {
+        q: 'Berapa fee pengelolaan di Beriklan?',
+        a: 'Mulai Rp 2.500.000 per bulan (floor retainer ads). Meta Ads Rp 3.500.000, Google Ads Rp 2.500.000–5.000.000, TikTok/YouTube Rp 2.500.000–4.000.000, Combo Meta+Google Rp 6.000.000. Budget iklan selalu terpisah.'
+    },
+    {
+        q: 'Kenapa fee-nya flat, bukan persen dari budget?',
+        a: 'Agency lazim memungut 10–20% dari budget iklan — makin besar spend, makin besar fee mereka. Kami flat: fee naik hanya kalau scope kerja bertambah, bukan kalau dompet Anda terbuka.'
+    },
+    {
+        q: 'Berapa lama dari brief sampai iklan tayang?',
+        a: 'Rata-rata 7–14 hari: Hari 1 dengar (brief 30 menit), Hari 2–4 diagnosa (audit + Brief Strategi), Hari 5–10 bangun (kreatif/copy/LP/tracking), Hari 11+ jalan dan rawat. Maksimal 30 hari.'
+    },
+    {
+        q: 'Apa bedanya dengan agency lain?',
+        a: 'Tiga hal: (1) Anda pegang akun Meta/Google/TikTok — kami hanya yang manage; (2) laporan tiap Senin dalam bahasa manusia, bukan jargon; (3) tidak ada lock 6-12 bulan — bulanan saja, berhenti kapan saja.'
+    },
+    {
+        q: 'Perlu siapkan apa saja?',
+        a: 'Cukup business profile singkat Anda + akses ke akun iklan (kalau sudah ada). Kalau belum ada, kami setup dari nol — Meta Pixel, Google Tag, TikTok Pixel, semuanya diurus.'
+    },
+    {
+        q: 'Bagaimana jika hasil tidak sesuai target?',
+        a: 'Kami melakukan evaluasi terbuka pada bulan kedua dan ketiga. Apabila pendekatan kami terbukti tidak sesuai dengan karakter bisnis Anda, kami akan merekomendasikan pergantian strategi. Kasus ini jarang terjadi — namun kami transparan mengenai kemungkinan tersebut sejak awal.'
+    },
+    {
+        q: 'Kenapa tidak kasih guaranteed ROAS?',
+        a: 'Karena ROAS tergantung banyak faktor di luar kuasa kami (produk, harga, funnel, landing page). Tidak ada agency jujur yang bisa janji ranking 1 dalam 30 hari. Yang kami jamin: effort maksimal + optimasi berdasarkan data + laporan yang jujur.'
+    },
+];
+---
+
+<div class="reveal-stagger max-w-3xl mx-auto space-y-3">
+    {faqs.map((item) => (
+        <details class="faq-item group bg-white border border-gray-100 rounded-xl overflow-hidden shadow-soft transition-all duration-300 hover:shadow-pop hover:border-accent/30 open:border-accent/40 open:shadow-pop">
+            <summary class="w-full text-left px-6 py-5 flex items-center justify-between gap-4 cursor-pointer list-none">
+                <span class="font-display font-bold text-base md:text-lg text-ink group-hover:text-accent transition-colors leading-snug">
+                    {item.q}
+                </span>
+                <span class="faq-toggle shrink-0 w-8 h-8 rounded-full bg-soft flex items-center justify-center group-hover:bg-accent group-hover:text-ink transition-all">
+                    <svg class="w-4 h-4 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4" />
+                    </svg>
+                </span>
+            </summary>
+            <div class="faq-a">
+                <div>
+                    <div class="px-6 pb-5 pt-0 text-muted leading-relaxed text-sm md:text-base border-t border-gray-50">
+                        <p class="pt-4">{item.a}</p>
+                    </div>
+                </div>
+            </div>
+        </details>
+    ))}
+</div>
+
+<style>
+    /* Hilangkan marker bawaan <summary> */
+    summary { list-style: none; }
+    summary::-webkit-details-marker { display: none; }
+    summary::marker { content: none; }
+
+    /* Buka-tutup smooth tanpa JS */
+    .faq-a {
+        display: grid;
+        grid-template-rows: 0fr;
+        transition: grid-template-rows 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .faq-a > div { overflow: hidden; min-height: 0; }
+    details[open] .faq-a { grid-template-rows: 1fr; }
+
+    /* Ikon plus → × + aksen saat open */
+    .faq-toggle svg { transition: transform 0.3s ease; }
+    details[open] .faq-toggle { background: #f59e0b; color: #0f1e3d; }
+    details[open] .faq-toggle svg { transform: rotate(45deg); }
+
+    /* Fokus keyboard jelas */
+    summary:focus-visible { outline: 2px solid #f59e0b; outline-offset: -2px; border-radius: 12px; }
+
+    @media (prefers-reduced-motion: reduce) {
+        .faq-a { transition: none; }
+    }
+</style>

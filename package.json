@@ -9,9 +9,10 @@
     "test:build-meta": "node --test tests/build-meta.test.mjs",
     "build": "python3 scripts/gen_keyword_stats.py && node scripts/embed_redirects.mjs && astro build && python3 scripts/build_sitemaps.py && python3 scripts/validate_local_schema.py && python3 scripts/validate_sitemaps.py",
     "preview": "astro preview",
-    "pretest:source-policy": "node scripts/generate_build_meta.mjs",
-    "test:source-policy": "node --test tests/p4ef-worker.test.mjs tests/p4ef-source-policy.test.mjs && python3 scripts/test_validate_local_schema.py && python3 ../scripts/test_offer_contract.py OfferContractTests",
+    "pretest:publication": "node scripts/generate_build_meta.mjs",
+    "test:publication": "node --test tests/publication-policy.test.mjs",
     "test:sitemaps": "python3 scripts/test_validate_sitemaps.py",
+    "test:source-policy": "node --test tests/p4ef-source-policy.test.mjs && python3 scripts/test_validate_local_schema.py && python3 ../scripts/test_offer_contract.py",
     "astro": "astro",
     "sitemap": "python3 scripts/build_sitemaps.py",
     "validate:local-schema": "python3 scripts/validate_local_schema.py",
@@ -21,8 +22,6 @@
     "@astrojs/sitemap": "^3.7.3",
     "@astrojs/svelte": "^7.2.5",
     "@astrojs/tailwind": "^6.0.2",
-    "@fontsource-variable/inter": "^5.2.8",
-    "@fontsource-variable/plus-jakarta-sans": "^5.2.8",
     "astro": "^5.17.1",
     "lucide-svelte": "^1.0.1",
     "svelte": "^5.49.1",
@@ -30,6 +29,7 @@
     "typescript": "^5.9.3"
   },
   "devDependencies": {
+    "playwright-core": "^1.61.1",
     "wrangler": "^4.110.0"
   }
 }

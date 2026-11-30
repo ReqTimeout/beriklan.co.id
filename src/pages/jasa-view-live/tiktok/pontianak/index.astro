@@ -2,7 +2,7 @@
 import Layout from '../../../../layouts/Layout.astro';
 import Navbar from '../../../../components/Navbar.svelte';
 import StickyCTA from '../../../../components/StickyCTA.svelte';
-import PricingCards from '../../../../components/PricingCards.svelte';
+import PricingCards from '../../../../components/PricingCards.astro';
 import FaqAccordion from '../../../../components/FaqAccordion.svelte';
 import RelatedServices from '../../../../components/RelatedServices.svelte';
 import FeatureGrid from '../../../../components/FeatureGrid.svelte';
@@ -80,12 +80,12 @@ const relatedItems = [
         areaServed: "Pontianak, Indonesia",
         provider: { name: "Beriklan.co.id", url: "https://beriklan.co.id" }
     }}
->
+>>>
 
     <Navbar client:only="svelte" />
     <StickyCTA client:only="svelte" />
 
-    <header class="hero relative pt-28 md:pt-44 pb-16 md:pb-24 overflow-hidden">
+    <header class="hero relative pt-24 md:pt-44 pb-12 md:pb-24 overflow-hidden">
         <div class="absolute inset-0 bg-gradient-to-br from-black via-[#1a0a2e] to-[#0a1a3e]"></div>
         <div class="absolute inset-0 opacity-30 pointer-events-none" style="background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px); background-size: 48px 48px;"></div>
 
@@ -244,7 +244,7 @@ const relatedItems = [
     </section>
 
     <!-- ====================== WHY TIKTOK ====================== -->
-    <section class="py-20 md:py-28 bg-gradient-to-br from-black via-[#1a0a2e] to-black text-white relative overflow-hidden" cv-auto>
+    <section class="py-12 md:py-28 bg-gradient-to-br from-black via-[#1a0a2e] to-black text-white relative overflow-hidden" cv-auto>
         <div class="absolute inset-0 opacity-20 pointer-events-none" style="background: radial-gradient(circle at 30% 30%, rgba(255,0,80,0.15) 0%, transparent 50%), radial-gradient(circle at 70% 70%, rgba(0,242,234,0.15) 0%, transparent 50%);"></div>
 
         <div class="container mx-auto px-6 relative">
@@ -289,7 +289,7 @@ const relatedItems = [
         </div>
     </section>
 
-    <section id="fitur" class="py-20 md:py-28 bg-gradient-to-br from-soft via-white to-beige relative overflow-hidden" cv-auto>
+    <section id="fitur" class="py-12 md:py-28 bg-gradient-to-br from-soft via-white to-beige relative overflow-hidden" cv-auto>
         <div class="container mx-auto px-6">
             <div class="text-center max-w-2xl mx-auto mb-12 reveal">
                 <p class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-accent">
@@ -307,7 +307,7 @@ const relatedItems = [
         </div>
     </section>
 
-    <section class="py-20 md:py-28 bg-gradient-to-br from-black via-[#1a0a2e] to-black text-white relative overflow-hidden" cv-auto>
+    <section class="py-12 md:py-28 bg-gradient-to-br from-black via-[#1a0a2e] to-black text-white relative overflow-hidden" cv-auto>
         <div class="container mx-auto px-6 relative">
             <div class="max-w-2xl mx-auto text-center mb-14 reveal">
                 <p class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-pink-400">
@@ -325,7 +325,7 @@ const relatedItems = [
         </div>
     </section>
 
-    <section id="pricing" class="py-20 md:py-28 bg-gradient-to-br from-soft via-white to-beige relative overflow-hidden" cv-auto>
+    <section id="pricing" class="py-12 md:py-28 bg-gradient-to-br from-soft via-white to-beige relative overflow-hidden" cv-auto>
         <div class="abs-blob abs-blob-3"></div>
         <div class="container mx-auto px-6 relative">
             <div class="text-center max-w-2xl mx-auto mb-12 reveal">
@@ -343,7 +343,7 @@ const relatedItems = [
                 </p>
             </div>
 
-            <PricingCards tiers={tiers} pageSlug="View Live TikTok" highlightIndex={1} columns={3} client:only="svelte" />
+            <PricingCards tiers={tiers} pageSlug="View Live TikTok" highlightIndex={1} columns={3} />
 
             <div class="mt-10 max-w-2xl mx-auto reveal">
                 <div class="bg-white rounded-2xl border border-gray-100 p-5 md:p-6 shadow-soft">
@@ -365,7 +365,7 @@ const relatedItems = [
         </div>
     </section>
 
-    <section class="py-20 md:py-28 bg-gradient-to-br from-black via-[#1a0a2e] to-black text-white relative overflow-hidden" cv-auto>
+    <section class="py-12 md:py-28 bg-gradient-to-br from-black via-[#1a0a2e] to-black text-white relative overflow-hidden" cv-auto>
         <div class="absolute inset-0 opacity-30 pointer-events-none" style="background: radial-gradient(circle at 30% 30%, rgba(255,0,80,0.15) 0%, transparent 50%), radial-gradient(circle at 70% 70%, rgba(0,242,234,0.15) 0%, transparent 50%);"></div>
 
         <div class="container mx-auto px-6 relative">
@@ -434,7 +434,7 @@ const relatedItems = [
         </div>
     </section>
 
-    <section id="faq" class="py-20 md:py-28 bg-gradient-to-br from-soft via-white to-beige relative overflow-hidden" cv-auto>
+    <section id="faq" class="py-12 md:py-28 bg-gradient-to-br from-soft via-white to-beige relative overflow-hidden" cv-auto>
         <div class="container mx-auto px-6 relative">
             <div class="text-center max-w-2xl mx-auto mb-12 reveal">
                 <p class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-accent">
@@ -454,7 +454,7 @@ const relatedItems = [
 
     <RelatedServices items={relatedItems} client:visible />
 
-    <section class="py-20 md:py-28 bg-gradient-to-br from-black via-[#1a0a2e] to-black text-white relative overflow-hidden" cv-auto>
+    <section class="py-12 md:py-28 bg-gradient-to-br from-black via-[#1a0a2e] to-black text-white relative overflow-hidden" cv-auto>
         <div class="absolute inset-0 pointer-events-none opacity-[0.08]" style="background-image: linear-gradient(rgba(255,255,255,.4) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.4) 1px, transparent 1px); background-size: 48px 48px;"></div>
         <div class="absolute top-1/4 right-1/4 w-96 h-96 rounded-full pointer-events-none" style="background: radial-gradient(circle, rgba(255,0,80,0.15) 0%, transparent 60%); filter: blur(60px);"></div>
 

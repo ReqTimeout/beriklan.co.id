@@ -1,0 +1,35 @@
+---
+/**
+ * FeeVsPercent — tabel perbandingan wedge copy (plan §1.5).
+ * "Agency % of spend vs Beriklan flat". Data dari offer.json (single source).
+ * Zero-JS (.astro). Mobile: card-stack otomatis via .price-table.
+ */
+import offer from '../data/offer.json';
+const { headline, rows } = offer.feeVsPercent;
+---
+<figure>
+    <blockquote class="border-l-4 border-[#f59e0b] bg-[#fffbeb] px-4 py-3 text-base italic leading-relaxed text-[#0f1e3d] md:text-lg">
+        “{headline}”
+    </blockquote>
+    <div class="mt-4 overflow-x-auto">
+        <table class="price-table">
+            <caption class="sr-only">Perbandingan fee agency persen vs Beriklan flat</caption>
+            <thead>
+                <tr>
+                    <th scope="col">Budget iklan/bln</th>
+                    <th scope="col">Agency % of spend (10–20%)</th>
+                    <th scope="col">Beriklan (flat)</th>
+                </tr>
+            </thead>
+            <tbody>
+                {rows.map((r) => (
+                    <tr class="row-pick">
+                        <td data-th="Budget iklan/bln" class="num font-bold text-[#0f1e3d]">{r.budgetLabel}</td>
+                        <td data-th="Agency % of spend" class="num text-[#5b6478]">{r.percent}</td>
+                        <td data-th="Beriklan (flat)" class="num font-extrabold text-[#0f1e3d]">{r.flat}</td>
+                    </tr>
+                ))}
+            </tbody>
+        </table>
+    </div>
+</figure>

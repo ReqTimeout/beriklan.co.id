@@ -439,6 +439,17 @@ export default {
     if (path === "/api/admin/drafts/commit" || path === "/api/admin/drafts/commit/") {
       return await handleAdminDraftsCommit(request, env);
     }
+    // JSON compat endpoints untuk dedupe/cannibalization gate di VPS.
+    // Ketiganya hilang dari Worker → dedupe-coid mati (404) sejak itu.
+    if (path === "/api/admin/drafts/export" || path === "/api/admin/drafts/export/") {
+      return await handleAdminDraftsExport(request, env);
+    }
+    if (path === "/api/admin/drafts/mark" || path === "/api/admin/drafts/mark/") {
+      return await handleAdminDraftsMark(request, env);
+    }
+    if (path === "/api/admin/content/export" || path === "/api/admin/content/export/") {
+      return await handleAdminContentExport(request, env);
+    }
     if (path === "/api/admin/email/queue/reset" || path === "/api/admin/email/reset/") {
       return await handleEmailQueueReset(request, env);
     }
@@ -880,13 +891,23 @@ export default {
       // 1. Check _redirects (compiled at build time, inlined)
       const redirectTarget = matchRedirect(path);
       if (redirectTarget) {
-        return new Response(null, {
-          status: 301,
-          headers: {
-            "Location": redirectTarget,
-            "Cache-Control": "public, max-age=3600",
-           },
-        });
+        // Guard 2026-12-07: jangan redirect path yang halamannya benar-benar ada di assets.
+        // Insiden 29 Nov: /jasa-iklan-google/ (dan 2 lainnya) 301 ke /blog/<slug>/ karena
+        // peta redirect lama menang atas halaman live → deploy Phase 4 di-rollback.
+        let pageExists = false;
+        try {
+          const probe = await env.ASSETS.fetch(new Request(new URL(path, request.url).toString(), { method: "HEAD" }));
+          pageExists = probe.status !== 404;
+        } catch { pageExists = true; }
+        if (!pageExists) {
+          return new Response(null, {
+            status: 301,
+            headers: {
+              "Location": redirectTarget,
+              "Cache-Control": "public, max-age=3600",
+             },
+          });
+        }
       }
       // Handle 301 redirects for legacy/invalid URL patterns
       const legacyRedirect = await handleGenericCityRedirect(request, env);
@@ -1853,6 +1874,87 @@ async function commitAll() {
   } catch (e) {
     return new Response(JSON.stringify({ ok: false, error: String(e) }), { status: 500, headers: { "Content-Type": "application/json" } });
   }
+}
+
+// ─── Admin JSON export/mark (compat untuk dedupe gate VPS) ───
+// Kontrak dipakai /opt/seo-pipeline/dedupe/gate.py:
+//   GET  /api/admin/content/export?fields=slug&limit=2000&after=<slug>  -> {slugs,next_after,done}
+//   GET  /api/admin/content/export?slugs=a,b,c                          -> {items:[{slug,title,content}]}
+//   GET  /api/admin/drafts/export?limit=200&after_id=0&status=draft      -> {items,next_after_id,done}
+//   POST /api/admin/drafts/mark  {items:[{id,verdict,...}],dry:bool}     -> {updated,skipped,audits}
+function _jsonResp(obj, status = 200) {
+  return new Response(JSON.stringify(obj), { status, headers: { "Content-Type": "application/json" } });
+}
+
+async function handleAdminContentExport(request, env) {
+  const url = new URL(request.url);
+  if (url.searchParams.get("token") !== env.ADMIN_TOKEN) return _jsonResp({ ok: false, error: "Unauthorized" }, 401);
+  if (!env.DB) return _jsonResp({ ok: false, error: "DB not available" }, 503);
+
+  const slugsParam = url.searchParams.get("slugs");
+  if (slugsParam) {
+    const slugs = slugsParam.split(",").map(s => s.trim()).filter(Boolean).slice(0, 200);
+    const items = [];
+    for (let i = 0; i < slugs.length; i += 50) {
+      const chunk = slugs.slice(i, i + 50);
+      const ph = chunk.map(() => "?").join(",");
+      const meta = await env.DB.prepare(`SELECT slug, title FROM posts_meta WHERE slug IN (${ph})`).bind(...chunk).all();
+      const cont = await env.DB.prepare(`SELECT slug, content FROM posts_content WHERE slug IN (${ph})`).bind(...chunk).all();
+      const cmap = new Map((cont.results || []).map(r => [r.slug, r.content]));
+      for (const r of (meta.results || [])) items.push({ slug: r.slug, title: r.title || "", content: cmap.get(r.slug) || "" });
+    }
+    return _jsonResp({ ok: true, items });
+  }
+
+  const limit = Math.min(2000, Math.max(1, parseInt(url.searchParams.get("limit") || "2000", 10) || 2000));
+  const after = url.searchParams.get("after") || "";
+  const rows = await env.DB.prepare("SELECT slug FROM posts_meta WHERE slug > ? ORDER BY slug LIMIT ?").bind(after, limit).all();
+  const slugs = (rows.results || []).map(r => r.slug);
+  return _jsonResp({ ok: true, slugs, next_after: slugs.length ? slugs[slugs.length - 1] : after, done: slugs.length < limit });
+}
+
+async function handleAdminDraftsExport(request, env) {
+  const url = new URL(request.url);
+  if (url.searchParams.get("token") !== env.ADMIN_TOKEN) return _jsonResp({ ok: false, error: "Unauthorized" }, 401);
+  if (!env.DB) return _jsonResp({ ok: false, error: "DB not available" }, 503);
+  const limit = Math.min(500, Math.max(1, parseInt(url.searchParams.get("limit") || "200", 10) || 200));
+  const after = Math.max(0, parseInt(url.searchParams.get("after_id") || "0", 10) || 0);
+  const wanted = url.searchParams.get("status") || "draft";
+  const status = ["draft", "pending", "needs_review"].includes(wanted) ? wanted : "draft";
+  const rows = await env.DB.prepare(
+    "SELECT id, slug, title, content, service, city, status FROM generated_drafts WHERE id > ? AND status = ? ORDER BY id LIMIT ?"
+  ).bind(after, status, limit).all();
+  const items = rows.results || [];
+  return _jsonResp({ ok: true, items, next_after_id: items.length ? items[items.length - 1].id : after, done: items.length < limit });
+}
+
+async function handleAdminDraftsMark(request, env) {
+  const url = new URL(request.url);
+  if (url.searchParams.get("token") !== env.ADMIN_TOKEN) return _jsonResp({ ok: false, error: "Unauthorized" }, 401);
+  if (!env.DB) return _jsonResp({ ok: false, error: "DB not available" }, 503);
+  if (request.method !== "POST") return _jsonResp({ ok: false, error: "POST required" }, 405);
+  let body = {};
+  try { body = await request.json(); } catch { return _jsonResp({ ok: false, error: "invalid JSON" }, 400); }
+  const items = Array.isArray(body.items) ? body.items.slice(0, 500) : [];
+  const dry = !!body.dry;
+  let updated = 0, skipped = 0;
+  const errors = [];
+  for (const it of items) {
+    const id = parseInt(it && it.id, 10);
+    const verdict = String((it && it.verdict) || "");
+    const status = verdict === "rejected" ? "rejected" : verdict === "needs_review" ? "needs_review" : null;
+    if (!id || !status) { skipped++; continue; }
+    if (dry) { updated++; continue; }
+    try {
+      const r = await env.DB.prepare(
+        "UPDATE generated_drafts SET status = ? WHERE id = ? AND status IN ('draft','pending')"
+      ).bind(status, id).run();
+      if ((r.meta && r.meta.changes) > 0) updated++; else skipped++;
+    } catch (e) {
+      errors.push({ id, error: String(e).slice(0, 120) });
+    }
+  }
+  return _jsonResp({ ok: errors.length === 0, updated, skipped, audits: 0, dry, errors });
 }
 
 // ─── WIB (Asia/Jakarta) publish timestamp — display date never ahead of "now" ───
@@ -16185,6 +16287,10 @@ async function _getBlogTpl(env) {
 
 function _injectPageExtras(prefix, islands, bodyPre) {
   let p = prefix;
+  // Shell homepage membawa FAQPage JSON-LD milik homepage. renderBlogPost menambahkan
+  // FAQPage artikel sendiri → tanpa strip ini setiap artikel punya 2 FAQPage
+  // (temuan audit 7 Des: verifikasi pabrik selalu gagal karena mensyaratkan tepat 1).
+  p = p.replace(/<script type="application\/ld\+json">(?:(?!<\/script>)[\s\S])*?"@type"\s*:\s*"FAQPage"(?:(?!<\/script>)[\s\S])*?<\/script>\s*/g, "");
   if (!p.includes('pagead2.googlesyndication.com')) {
     p = p.replace('</head>', '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4438184351486735" crossorigin="anonymous"></script>\n</head>');
   }

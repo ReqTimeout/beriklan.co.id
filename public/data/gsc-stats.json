@@ -1,62 +1,62 @@
 {
-  "generated_at": "2026-12-13T08:00:06.128Z",
+  "generated_at": "2026-12-14T08:00:04.966Z",
   "period_days": 28,
   "site_url": "sc-domain:beriklan.co.id",
   "totals": {
-    "clicks": 138,
-    "impressions": 16444,
-    "ctr": 0.0084,
-    "position": 30.669301873023596
+    "clicks": 139,
+    "impressions": 16429,
+    "ctr": 0.0085,
+    "position": 30.949114370929454
   },
   "top_pages": [
     {
       "url": "https://id.beriklan.co.id/",
       "clicks": 47,
-      "impressions": 819,
-      "ctr": 0.0574,
-      "position": 21.6
+      "impressions": 798,
+      "ctr": 0.0589,
+      "position": 21.5
     },
     {
       "url": "https://beriklan.co.id/jasa-view-live",
-      "clicks": 17,
-      "impressions": 315,
-      "ctr": 0.054,
+      "clicks": 18,
+      "impressions": 321,
+      "ctr": 0.0561,
       "position": 10.7
     },
     {
       "url": "https://id.beriklan.co.id/tag/pasang-iklan-baris-gratis-langsung-tayang-di-google-urutan-teratas",
-      "clicks": 6,
-      "impressions": 356,
-      "ctr": 0.0169,
+      "clicks": 7,
+      "impressions": 339,
+      "ctr": 0.0206,
       "position": 2.7
     },
     {
       "url": "https://beriklan.co.id/jasa-view-live/instagram/",
       "clicks": 3,
-      "impressions": 54,
-      "ctr": 0.0556,
-      "position": 35.8
+      "impressions": 53,
+      "ctr": 0.0566,
+      "position": 35.4
     },
     {
       "url": "https://beriklan.co.id/jasa-view-live/tiktok/",
       "clicks": 3,
-      "impressions": 60,
-      "ctr": 0.05,
-      "position": 36.2
+      "impressions": 57,
+      "ctr": 0.0526,
+      "position": 37.5
     },
     {
       "url": "https://beriklan.co.id/riset/laporan-industri-iklan-digital-indonesia-2026/",
       "clicks": 3,
-      "impressions": 48,
-      "ctr": 0.0625,
-      "position": 13.8
+      "impressions": 47,
+      "ctr": 0.0638,
+      "position": 14
     },
     {
       "url": "https://beriklan.co.id/",
       "clicks": 2,
-      "impressions": 209,
-      "ctr": 0.0096,
-      "position": 36.1
+      "impressions": 215,
+      "ctr": 0.0093,
+      "position": 36.7
     },
     {
       "url": "https://beriklan.co.id/blog/biaya-jasa-digital-marketing/",
@@ -75,16 +75,9 @@
     {
       "url": "https://beriklan.co.id/jasa-buzzer-live/",
       "clicks": 2,
-      "impressions": 8,
-      "ctr": 0.25,
+      "impressions": 11,
+      "ctr": 0.1818,
       "position": 7.5
-    },
-    {
-      "url": "https://beriklan.co.id/jasa-iklan-tiktok/yogyakarta/",
-      "clicks": 2,
-      "impressions": 9,
-      "ctr": 0.2222,
-      "position": 3.8
     },
     {
       "url": "https://beriklan.co.id/jasa-view-live/shopee/cimahi/",
@@ -99,13 +92,6 @@
       "impressions": 6,
       "ctr": 0.1667,
       "position": 1.2
-    },
-    {
-      "url": "https://beriklan.co.id/blog/agency-digital-yogyakarta/",
-      "clicks": 1,
-      "impressions": 2,
-      "ctr": 0.5,
-      "position": 4.5
     },
     {
       "url": "https://beriklan.co.id/blog/berapa-biaya-jasa-digital-marketing-di-jakarta/",
@@ -136,6 +122,13 @@
       "position": 1
     },
     {
+      "url": "https://beriklan.co.id/blog/biaya-jasa-digital-marketing-untuk-real-estate-di-malang/",
+      "clicks": 1,
+      "impressions": 1,
+      "ctr": 1,
+      "position": 1
+    },
+    {
       "url": "https://beriklan.co.id/blog/biaya-jasa-iklan-google-untuk-travel/",
       "clicks": 1,
       "impressions": 1,
@@ -152,9 +145,9 @@
     {
       "url": "https://beriklan.co.id/blog/biaya-jasa-iklan-instagram-untuk-restoran-di-bogor/",
       "clicks": 1,
-      "impressions": 7,
-      "ctr": 0.1429,
-      "position": 3.9
+      "impressions": 6,
+      "ctr": 0.1667,
+      "position": 3.8
     },
     {
       "url": "https://beriklan.co.id/blog/biaya-jasa-kelola-instagram-untuk-jasa-profesional-di-jakarta/",
@@ -183,6 +176,13 @@
       "impressions": 1,
       "ctr": 1,
       "position": 2
+    },
+    {
+      "url": "https://beriklan.co.id/blog/jasa-iklan-facebook-untuk-konsultan-murah-di-tangerang/",
+      "clicks": 1,
+      "impressions": 1,
+      "ctr": 1,
+      "position": 3
     }
   ],
   "top_queries": [
@@ -196,37 +196,37 @@
     {
       "query": "pasang iklan gratis",
       "clicks": 8,
-      "impressions": 132,
-      "ctr": 0.0606,
+      "impressions": 131,
+      "ctr": 0.0611,
       "position": 10.4
     },
     {
       "query": "iklan baris gratis",
       "clicks": 2,
-      "impressions": 14,
-      "ctr": 0.1429,
-      "position": 39.2
+      "impressions": 13,
+      "ctr": 0.1538,
+      "position": 39.1
     },
     {
       "query": "jasa penonton live tiktok",
       "clicks": 2,
-      "impressions": 7,
-      "ctr": 0.2857,
-      "position": 5.6
+      "impressions": 12,
+      "ctr": 0.1667,
+      "position": 5.7
     },
     {
       "query": "pasang iklan baris gratis langsung tayang di google urutan teratas",
       "clicks": 2,
-      "impressions": 350,
-      "ctr": 0.0057,
+      "impressions": 332,
+      "ctr": 0.006,
       "position": 3.5
     },
     {
       "query": "pasang iklan gratis tanpa daftar langsung tayang",
       "clicks": 2,
-      "impressions": 22,
-      "ctr": 0.0909,
-      "position": 22.3
+      "impressions": 21,
+      "ctr": 0.0952,
+      "position": 22.5
     },
     {
       "query": "boost view ig",
@@ -238,9 +238,9 @@
     {
       "query": "booster live tiktok",
       "clicks": 1,
-      "impressions": 11,
-      "ctr": 0.0909,
-      "position": 9.2
+      "impressions": 12,
+      "ctr": 0.0833,
+      "position": 9.1
     },
     {
       "query": "caisen",
@@ -259,30 +259,30 @@
     {
       "query": "iklan baris gratis tanpa daftar",
       "clicks": 1,
-      "impressions": 5,
-      "ctr": 0.2,
-      "position": 41.4
+      "impressions": 4,
+      "ctr": 0.25,
+      "position": 40.5
     },
     {
       "query": "iklan mania",
       "clicks": 1,
-      "impressions": 88,
-      "ctr": 0.0114,
+      "impressions": 87,
+      "ctr": 0.0115,
       "position": 3.2
     },
     {
       "query": "jasa google ads",
       "clicks": 1,
-      "impressions": 331,
+      "impressions": 330,
       "ctr": 0.003,
-      "position": 47.7
+      "position": 47.8
     },
     {
       "query": "jasa kelola instagram",
       "clicks": 1,
-      "impressions": 125,
-      "ctr": 0.008,
-      "position": 28.5
+      "impressions": 127,
+      "ctr": 0.0079,
+      "position": 29
     },
     {
       "query": "jasa views youtube",
@@ -303,7 +303,7 @@
       "clicks": 1,
       "impressions": 39,
       "ctr": 0.0256,
-      "position": 15.9
+      "position": 16.1
     },
     {
       "query": "pasang iklan baris gratis tanpa daftar langsung tayang di google",
@@ -350,9 +350,9 @@
     {
       "query": "ads budget",
       "clicks": 0,
-      "impressions": 35,
+      "impressions": 34,
       "ctr": 0,
-      "position": 23.1
+      "position": 23.2
     },
     {
       "query": "ads instagram harga",
@@ -365,8 +365,8 @@
   "by_country": [
     {
       "country": "idn",
-      "clicks": 134,
-      "impressions": 15644
+      "clicks": 135,
+      "impressions": 15635
     },
     {
       "country": "mys",
@@ -406,7 +406,7 @@
     {
       "country": "aus",
       "clicks": 0,
-      "impressions": 15
+      "impressions": 16
     },
     {
       "country": "aze",
@@ -417,28 +417,21 @@
   "by_device": [
     {
       "device": "MOBILE",
-      "clicks": 85,
-      "impressions": 6331
+      "clicks": 84,
+      "impressions": 6266
     },
     {
       "device": "DESKTOP",
-      "clicks": 52,
-      "impressions": 9494
+      "clicks": 54,
+      "impressions": 9520
     },
     {
       "device": "TABLET",
       "clicks": 1,
-      "impressions": 619
+      "impressions": 643
     }
   ],
   "daily": [
-    {
-      "date": "2026-11-15",
-      "clicks": 2,
-      "impressions": 592,
-      "ctr": 0.0034,
-      "position": 25.9
-    },
     {
       "date": "2026-11-16",
       "clicks": 2,
@@ -620,6 +613,13 @@
       "impressions": 571,
       "ctr": 0.0018,
       "position": 35.1
+    },
+    {
+      "date": "2026-12-12",
+      "clicks": 3,
+      "impressions": 577,
+      "ctr": 0.0052,
+      "position": 33.7
     }
   ],
   "freshness_alerts": []

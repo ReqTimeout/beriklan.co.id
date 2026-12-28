@@ -1,62 +1,55 @@
 {
-  "generated_at": "2026-12-27T08:00:07.485Z",
+  "generated_at": "2026-12-28T08:00:06.447Z",
   "period_days": 28,
   "site_url": "sc-domain:beriklan.co.id",
   "totals": {
-    "clicks": 104,
-    "impressions": 15494,
-    "ctr": 0.0067,
-    "position": 30.851361817477734
+    "clicks": 99,
+    "impressions": 15327,
+    "ctr": 0.0065,
+    "position": 31.03223070398643
   },
   "top_pages": [
     {
       "url": "https://id.beriklan.co.id/",
       "clicks": 21,
-      "impressions": 404,
-      "ctr": 0.052,
-      "position": 20.8
+      "impressions": 385,
+      "ctr": 0.0545,
+      "position": 21.3
     },
     {
       "url": "https://beriklan.co.id/jasa-view-live",
       "clicks": 19,
-      "impressions": 290,
-      "ctr": 0.0655,
-      "position": 10.7
+      "impressions": 270,
+      "ctr": 0.0704,
+      "position": 10.5
     },
     {
       "url": "https://beriklan.co.id/jasa-view-live/",
       "clicks": 5,
-      "impressions": 83,
-      "ctr": 0.0602,
-      "position": 12.3
+      "impressions": 93,
+      "ctr": 0.0538,
+      "position": 12.2
     },
     {
       "url": "https://beriklan.co.id/jasa-view-live/tiktok/",
       "clicks": 5,
-      "impressions": 41,
-      "ctr": 0.122,
-      "position": 26.8
-    },
-    {
-      "url": "https://id.beriklan.co.id/tag/pasang-iklan-baris-gratis-langsung-tayang-di-google-urutan-teratas",
-      "clicks": 4,
-      "impressions": 394,
-      "ctr": 0.0102,
-      "position": 4.7
+      "impressions": 39,
+      "ctr": 0.1282,
+      "position": 25.2
     },
     {
       "url": "https://beriklan.co.id/jasa-buzzer-live/",
       "clicks": 3,
-      "impressions": 25,
-      "ctr": 0.12,
-      "position": 7.7
+      "impressions": 26,
+      "ctr": 0.1154,
+      "position": 7.5
     },
     {
-      "url": "https://beriklan.co.id/jasa-iklan-google/",
+      "url": "https://id.beriklan.co.id/tag/pasang-iklan-baris-gratis-langsung-tayang-di-google-urutan-teratas",
       "clicks": 3,
-      "impressions": 640,
-      "ctr": 0.0047,
-      "position": 84.8
+      "impressions": 409,
+      "ctr": 0.0073,
+      "position": 4.8
     },
     {
       "url": "https://beriklan.co.id/blog/biaya-jasa-digital-marketing/",
@@ -66,25 +59,25 @@
       "position": 7.1
     },
     {
-      "url": "https://beriklan.co.id/jasa-view-live/instagram/",
+      "url": "https://beriklan.co.id/jasa-iklan-google/",
       "clicks": 2,
-      "impressions": 44,
-      "ctr": 0.0455,
-      "position": 29.1
+      "impressions": 644,
+      "ctr": 0.0031,
+      "position": 85.5
     },
     {
-      "url": "http://beriklan.co.id/",
-      "clicks": 1,
-      "impressions": 31,
-      "ctr": 0.0323,
-      "position": 1.1
+      "url": "https://beriklan.co.id/jasa-view-live/instagram/",
+      "clicks": 2,
+      "impressions": 41,
+      "ctr": 0.0488,
+      "position": 27.5
     },
     {
       "url": "https://beriklan.co.id/blog/berapa-biaya-jasa-digital-marketing-untuk-otomotif-di-jakarta/",
       "clicks": 1,
-      "impressions": 2,
-      "ctr": 0.5,
-      "position": 6.5
+      "impressions": 1,
+      "ctr": 1,
+      "position": 7
     },
     {
       "url": "https://beriklan.co.id/blog/biaya-freelance-digital-marketing/",
@@ -157,17 +150,10 @@
       "position": 6.5
     },
     {
-      "url": "https://beriklan.co.id/blog/paket-jasa-iklan-facebook-untuk-skincare-di-makassar/",
-      "clicks": 1,
-      "impressions": 1,
-      "ctr": 1,
-      "position": 1
-    },
-    {
       "url": "https://beriklan.co.id/blog/tarif-digital-marketing-agency/",
       "clicks": 1,
-      "impressions": 6,
-      "ctr": 0.1667,
+      "impressions": 5,
+      "ctr": 0.2,
       "position": 6
     },
     {
@@ -183,15 +169,29 @@
       "impressions": 2,
       "ctr": 0.5,
       "position": 1
+    },
+    {
+      "url": "https://beriklan.co.id/harga-iklan-instagram/jakarta/",
+      "clicks": 1,
+      "impressions": 8,
+      "ctr": 0.125,
+      "position": 5.3
+    },
+    {
+      "url": "https://beriklan.co.id/harga-iklan-instagram/lombok/",
+      "clicks": 1,
+      "impressions": 2,
+      "ctr": 0.5,
+      "position": 3
     }
   ],
   "top_queries": [
     {
       "query": "pasang iklan gratis",
       "clicks": 5,
-      "impressions": 61,
-      "ctr": 0.082,
-      "position": 8.1
+      "impressions": 59,
+      "ctr": 0.0847,
+      "position": 8.2
     },
     {
       "query": "iklan gratis",
@@ -203,9 +203,9 @@
     {
       "query": "jasa penonton live tiktok",
       "clicks": 4,
-      "impressions": 17,
-      "ctr": 0.2353,
-      "position": 4.3
+      "impressions": 20,
+      "ctr": 0.2,
+      "position": 4.4
     },
     {
       "query": "pasang iklan gratis tanpa daftar langsung tayang",
@@ -213,13 +213,6 @@
       "impressions": 11,
       "ctr": 0.2727,
       "position": 20.1
-    },
-    {
-      "query": "jasa google ads",
-      "clicks": 2,
-      "impressions": 277,
-      "ctr": 0.0072,
-      "position": 63.5
     },
     {
       "query": "jasa view live tiktok",
@@ -259,30 +252,30 @@
     {
       "query": "iklan gratis tanpa daftar langsung tayang selamanya boleh dimodifikasi",
       "clicks": 1,
-      "impressions": 7,
-      "ctr": 0.1429,
-      "position": 13.9
+      "impressions": 3,
+      "ctr": 0.3333,
+      "position": 14.3
     },
     {
       "query": "iklan mania",
       "clicks": 1,
-      "impressions": 59,
-      "ctr": 0.0169,
+      "impressions": 54,
+      "ctr": 0.0185,
       "position": 2.9
+    },
+    {
+      "query": "jasa google ads",
+      "clicks": 1,
+      "impressions": 271,
+      "ctr": 0.0037,
+      "position": 64.1
     },
     {
       "query": "jasa iklan google ads",
       "clicks": 1,
-      "impressions": 116,
-      "ctr": 0.0086,
-      "position": 68.1
-    },
-    {
-      "query": "jasa kelola instagram",
-      "clicks": 1,
-      "impressions": 121,
-      "ctr": 0.0083,
-      "position": 32.1
+      "impressions": 113,
+      "ctr": 0.0088,
+      "position": 70.3
     },
     {
       "query": "jasa views youtube",
@@ -301,9 +294,9 @@
     {
       "query": "pasang iklan baris gratis langsung tayang di google urutan teratas",
       "clicks": 1,
-      "impressions": 387,
-      "ctr": 0.0026,
-      "position": 5.1
+      "impressions": 403,
+      "ctr": 0.0025,
+      "position": 5.2
     },
     {
       "query": "pasang iklan baris gratis tanpa daftar langsung tayang di google",
@@ -355,6 +348,13 @@
       "position": 31
     },
     {
+      "query": "3 juta 500",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 2
+    },
+    {
       "query": "5g resort",
       "clicks": 0,
       "impressions": 1,
@@ -365,13 +365,13 @@
   "by_country": [
     {
       "country": "idn",
-      "clicks": 101,
-      "impressions": 14775
+      "clicks": 97,
+      "impressions": 14599
     },
     {
       "country": "mys",
-      "clicks": 2,
-      "impressions": 48
+      "clicks": 1,
+      "impressions": 47
     },
     {
       "country": "pol",
@@ -411,34 +411,27 @@
     {
       "country": "bgd",
       "clicks": 0,
-      "impressions": 53
+      "impressions": 54
     }
   ],
   "by_device": [
     {
       "device": "MOBILE",
-      "clicks": 73,
-      "impressions": 6038
+      "clicks": 70,
+      "impressions": 5913
     },
     {
       "device": "DESKTOP",
-      "clicks": 29,
-      "impressions": 8544
+      "clicks": 27,
+      "impressions": 8488
     },
     {
       "device": "TABLET",
       "clicks": 2,
-      "impressions": 912
+      "impressions": 926
     }
   ],
   "daily": [
-    {
-      "date": "2026-11-29",
-      "clicks": 5,
-      "impressions": 629,
-      "ctr": 0.0079,
-      "position": 28.1
-    },
     {
       "date": "2026-11-30",
       "clicks": 6,
@@ -620,6 +613,13 @@
       "impressions": 441,
       "ctr": 0.0113,
       "position": 32.3
+    },
+    {
+      "date": "2026-12-26",
+      "clicks": 0,
+      "impressions": 462,
+      "ctr": 0,
+      "position": 33.1
     }
   ],
   "freshness_alerts": []
